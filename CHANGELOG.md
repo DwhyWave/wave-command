@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2 - 2026-12-26
+
+- Static splash screen, no animation, enters home.
+
 ## 1.5.1 - 2026-12-26
 
 - Render count and caller logging for performance measurement.
