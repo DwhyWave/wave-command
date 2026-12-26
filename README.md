@@ -16,6 +16,23 @@ from topic to final video package. The interface is a single HTML file
 embedded in the app; the account engine and room chat are built from
 scratch, with no fork.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.jpg" width="200" alt="Home"><br><sub><b>Home</b> — mission status, agent team, YouTube performance</sub></td>
+    <td align="center"><img src="docs/screenshots/mission.jpg" width="200" alt="Mission pipeline"><br><sub><b>Mission</b> — production pipeline with the agent on each stage</sub></td>
+    <td align="center"><img src="docs/screenshots/new-mission.jpg" width="200" alt="New Mission form"><br><sub><b>New Mission</b> — topic, brief, format, and target audience</sub></td>
+    <td align="center"><img src="docs/screenshots/agents.jpg" width="200" alt="Agents"><br><sub><b>Agents</b> — dynamic registry, Leader first</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/room.jpg" width="200" alt="Room chat"><br><sub><b>Room</b> — one chat room, agent stories, @tag an agent</sub></td>
+    <td align="center"><img src="docs/screenshots/settings.jpg" width="200" alt="Settings"><br><sub><b>Settings</b> — profile, language, room chat, data</sub></td>
+    <td align="center"><img src="docs/screenshots/youtube-format.jpg" width="200" alt="YouTube Format settings"><br><sub><b>YouTube Format</b> — automatic upload, schedule, topic evaluation</sub></td>
+    <td align="center"><img src="docs/screenshots/uploaded-content.jpg" width="200" alt="Uploaded Content"><br><sub><b>Uploaded Content</b> — scheduled uploads and topic evaluation</sub></td>
+  </tr>
+</table>
+
 ## Features
 
 - **Home, Mission, Agents, Room, Settings** — five tabs, one screen per
