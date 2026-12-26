@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-26
+
+- Fix cookie sign-in: cookie is sent to the native session engine before the form clears it.
+
 ## 1.1.0 - 2026-12-26
 
 - Cookie-only agent sign-in; no login screen on open; agent session bar removed.
