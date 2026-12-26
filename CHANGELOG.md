@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3 - 2026-12-26
+
+- Agent rows use circular profiles and the Awake (green) / Idle (gray) segmented switch; profiles sync per agent and show in the room too.
+
 ## 1.3.2 - 2026-12-26
 
 - App renamed to Wave. Profile sync probes are silent now, no repeated cookie-active toast freezing the UI.
