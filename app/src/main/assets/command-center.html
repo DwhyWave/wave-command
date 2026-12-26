@@ -13,7 +13,7 @@ header{display:flex;align-items:center;gap:12px;padding:10px 4px 22px}
 background:radial-gradient(circle at 32% 28%,#fff 0%,#ffd3ec 22%,#f7a8d8 42%,#a8c8ff 72%,#7fe3e0 100%);
 box-shadow:0 6px 18px rgba(190,140,220,.30),inset 0 -6px 14px rgba(120,180,255,.30)}
 
-  /* Premium living orb: clearly flowing gradient, breathing + glow visible on phones */
+  /* Orb hidup premium: gradasi mengalir jelas, napas + glow terlihat di HP */
   .orb{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;box-sizing:border-box;border:1px solid rgba(0,0,0,.88);
     background:#7c3aed;
     box-shadow:inset 0 -10px 18px rgba(88,80,160,.22),inset 0 10px 16px rgba(255,255,255,.55),0 8px 24px rgba(217,70,160,.38),0 4px 14px rgba(56,189,248,.30);
@@ -121,7 +121,7 @@ mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 10px),tra
 .composer input:focus{outline:none}
 .composer .send{width:38px;height:38px;border-radius:50%;border:0;background:var(--blue);color:#fff;flex:none;font-size:17px;cursor:pointer}
 
-  /* chat room file attachments */
+  /* lampiran file ruang obrolan */
   .composer{padding-left:6px}
   .composer .attach-btn{width:38px;height:38px;border-radius:50%;flex:none;cursor:pointer;color:var(--blue);
     background:rgba(255,255,255,.72);
@@ -164,7 +164,7 @@ mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 10px),tra
     box-shadow:none}
   .msg.me .msg-att-file{background:#0071e3;color:#fff}
   .msg-att-file .attach-name{max-width:210px}
-/* Framed chat room: fixed height following the screen, messages scroll inside */
+/* Ruang obrolan ber-frame: tinggi tetap mengikuti layar, pesan scroll di dalam */
 .ruang-grid{display:flex;flex-direction:column;gap:14px}
 .presence-card{background:#fff;border:1px solid rgba(60,60,67,.08);border-radius:20px;padding:16px}
 .presence-card h3{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
@@ -210,7 +210,7 @@ animation:splashOut .5s ease 1.9s forwards;pointer-events:none}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
 
 
-/* Voice Aura-style Settings: grouped list, colored squircle icons, iOS switches */
+/* Pengaturan gaya Voice Aura: grouped list, ikon squircle warna, switch iOS */
 .set-title{font-size:32px;font-weight:750;letter-spacing:-.025em;margin:2px 2px 18px}
 .set-sec{margin-top:26px}.set-sec>h2{font-size:13px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:0 6px 8px}
 .set-group{border-radius:20px;overflow:hidden;margin-bottom:0;padding:0}
@@ -220,7 +220,7 @@ div.set-row{cursor:default}
 .set-row .t{display:block;font-size:16px;font-weight:500;line-height:1.3}
 .set-row .d{display:block;font-size:13px;color:var(--mut);line-height:1.4;margin-top:1px}
 .set-val{color:var(--mut);font-size:15px;flex:none;white-space:nowrap}
-  /* round Leader profile in the center, synced with this account */
+  /* profil Leader bulat di tengah, sinkron akun ini */
   .settings-profile{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;
     padding:8px 16px 22px;background:none;border:0;font:inherit;color:inherit;cursor:pointer;
     -webkit-tap-highlight-color:transparent;transition:transform .24s cubic-bezier(.32,.72,.24,1)}
@@ -232,7 +232,7 @@ div.set-row{cursor:default}
   .sp-status{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:14px;font-weight:600;color:var(--sub,var(--mut))}
   .sp-sync{margin-top:2px;font-size:13px;color:var(--faint,var(--mut))}
   html[data-wc-theme="dark"] .settings-profile .avatar{border-color:rgba(255,255,255,.22);box-shadow:0 10px 28px rgba(0,0,0,.5)}
-  /* Compact Settings: Channel fully visible, not covered by the tab bar */
+  /* Pengaturan ringkas: Channel utuh, tidak tertutup tab bar */
   .wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
   .settings-profile{padding:2px 16px 12px}
   .settings-profile .avatar{width:72px;height:72px;font-size:26px;border-width:2px;box-shadow:0 8px 22px rgba(28,28,30,.14)}
@@ -284,7 +284,7 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
 .eval-stat{padding:10px;border-radius:14px;background:rgba(120,120,128,.1);text-align:center}
 .eval-stat b{display:block;font-size:15px}.eval-stat span{font-size:11px;color:var(--mut)}
 
-/* desktop ≥900px: left sidebar, wide content, large pop-up windows */
+/* desktop ≥900px: sidebar kiri, konten lebar, pop-up jendela besar */
 @media (min-width:900px){
   .wrap{width:calc(100% - 232px);max-width:1080px;margin:0 0 0 232px;padding:34px 44px 64px;box-sizing:border-box}
   nav{left:0;right:auto;top:0;bottom:0;width:232px;justify-content:flex-start;background:rgba(249,249,251,.94);border-top:0;border-right:1px solid rgba(60,60,67,.14)}
@@ -385,7 +385,7 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
   .dot.sleep{background:#8b7fe0}.status.sleep{color:#6a5acd}
 
 
-/* Compact Home pop-ups */
+/* Beranda pop-up ringkas */
 .home-pop{padding:6px}
 .home-pop-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;background:transparent;padding:13px 12px;min-height:66px;cursor:pointer;font:inherit;color:inherit;position:relative}
 .home-pop-row+.home-pop-row::before{content:"";position:absolute;top:0;left:65px;right:12px;height:1px;background:var(--line)}
@@ -401,7 +401,7 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
 .sheet-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 6px 16px rgba(28,28,30,.06);font-size:19px;line-height:1;color:var(--mut);cursor:pointer;z-index:2}
 .sheet h2{padding-right:42px}
 
-/* Home on one phone screen: no scrolling */
+/* Beranda satu layar HP: tanpa scroll */
 .home-fit{display:flex;flex-direction:column;gap:7px}
 .home-card{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;margin:0}
 .home-card .k{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
@@ -423,7 +423,7 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
 
 .home-activity,.home-channel{padding:10px 15px;margin:0}
 .home-activity .k,.home-channel .k{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
-/* YouTube Activity & Performance: its own frame layer */
+/* Aktivitas & Performa YouTube: layer frame tersendiri */
 .home-fit .home-activity,.home-fit .home-channel{position:relative;border-radius:22px;overflow:hidden}
 .home-fit .home-activity{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(28,28,30,.08);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
 .home-fit .home-activity .k{color:#2563eb}
@@ -528,7 +528,7 @@ button.home-channel:active{transform:scale(.99)}
  .home-fit .home-channel .d{display:none}
 }
 
-/* Phone Home: YouTube Performance fully above the tab bar, no scrolling (758px audit) */
+/* Beranda HP: Performa YouTube utuh di atas tab bar, tanpa scroll (audit 758px) */
 @media (max-width:899px){
  body.view-dashboard .wrap{padding:6px 14px calc(88px + env(safe-area-inset-bottom))}
  body.view-dashboard header{padding-bottom:4px}
@@ -576,7 +576,7 @@ button.home-channel:active{transform:scale(.99)}
 .home-decision:first-of-type{border-top:0}
 
 
-/* Minimalist Mission: one focus, details in a pop-up */
+/* Mission minimalis: satu fokus, detail di pop-up */
 .mission-min{max-width:760px;margin:0 auto;padding-top:8px}
 .mission-head{display:flex;align-items:center;gap:16px;margin:4px 2px 24px}
 .mission-head h2{font-size:25px;line-height:1.1;letter-spacing:-.025em;margin:0}
@@ -627,7 +627,7 @@ button.home-channel:active{transform:scale(.99)}
 }
 
 
-  /* realtime @agent tags in the chat room */
+  /* tag @agen realtime ruang obrolan */
   .mention-pop{display:none;margin:0 2px 8px;padding:6px;border-radius:18px;background:rgba(255,255,255,.97);border:1px solid rgba(60,60,67,.12);box-shadow:0 12px 32px rgba(0,0,0,.14);backdrop-filter:blur(10px)}
   .mention-pop.show{display:block}
   .mention-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:13px;font:inherit;cursor:pointer;color:inherit}
@@ -638,7 +638,7 @@ button.home-channel:active{transform:scale(.99)}
   html[data-wc-theme="dark"] .mention-pop{background:rgba(28,28,30,.97);border-color:rgba(255,255,255,.14)}
   html[data-wc-theme="dark"] .mention{color:#64b5ff}
 
-/* Room: round member stories, horizontal swipe */
+/* Ruang: anggota story bulat, swipe horizontal */
 .presence-card{min-height:0!important;padding:12px 14px 10px!important}
 .presence{gap:14px!important;padding:8px 2px 4px!important;scroll-snap-type:x mandatory}
 .presence figure.story{width:74px;flex:0 0 74px;cursor:pointer;padding:0}
@@ -722,7 +722,7 @@ html.wc-paused .orb,html.wc-paused .orb::before,html.wc-paused .pipeline-agent{a
 </style>
 
 <style id="wc-prefs-css">
-/* Language + Appearance (Dark/Light/System) — glossy blur only, smooth 120fps */
+/* Bahasa + Tampilan (Gelap/Terang/Sistem) — blur glossy saja, smooth 120fps */
 .wc-pref-overlay{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(28,28,30,.34);opacity:0;transition:opacity .26s cubic-bezier(.32,.72,.24,1);will-change:opacity}
 .wc-pref-overlay.open{display:flex;opacity:1}
 .wc-pref-window{width:100%;max-width:520px;margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:20px 16px 14px;border-radius:26px;color:var(--ink);
@@ -745,7 +745,7 @@ html.wc-paused .orb,html.wc-paused .orb::before,html.wc-paused .pipeline-agent{a
 .wc-pref-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .wc-ic-globe{background:#0a84ff}.wc-ic-dark{background:#48484a}.wc-ic-light{background:#ff9f0a}.wc-ic-system{background:#8e8e93}.wc-ic-lang{background:#30b0c7}.wc-ic-theme{background:#bf5af2}
 
-/* ---------- Clean dark mode, glossy blurred dark cards ---------- */
+/* ---------- Mode gelap bersih, kartu gelap blur glossy ---------- */
 html[data-wc-theme="dark"]{color-scheme:dark;
   --bg:#000000;--page-bg:#000000;--card:rgba(28,28,30,.72);
   --ink:#f5f5f7;--sub:#aeaeb2;--mut:#98989f;--faint:#8e8e93;
@@ -818,13 +818,13 @@ html[data-wc-theme="dark"] .act-row,html[data-wc-theme="dark"] .home-channel .t{
 html[data-wc-theme="dark"] .act-time,html[data-wc-theme="dark"] .home-channel .d,html[data-wc-theme="dark"] .home-channel .chev{color:var(--sub)}
 </style>
 <style id="wc-fill-space">
-/* Proportional screen content: no empty gaps below/between cards */
+/* Isi layar proporsional: tidak ada jurang kosong di bawah/antara kartu */
 .wrap{min-height:100dvh;display:flex;flex-direction:column;padding:14px 16px calc(84px + env(safe-area-inset-bottom,0px))}
 .wrap>header{flex:none;padding:4px 4px 12px}
 #app{flex:1 0 auto;min-height:0;display:flex;flex-direction:column}
 #app>.card{margin-bottom:10px}
 .subnav{flex:none;margin-bottom:12px}
-/* Home: cards stretch flexibly to fill the remaining height */
+/* Beranda: kartu memanjang fleksibel mengisi sisa tinggi */
 .home-fit{flex:1 0 auto;min-height:0;gap:8px}
 .home-fit .counts{flex:1 1 0;min-height:0;margin:0}
 .home-fit .counts>div{display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -836,7 +836,7 @@ html[data-wc-theme="dark"] .act-time,html[data-wc-theme="dark"] .home-channel .d
 .home-fit .quick-actions button{height:100%;min-height:0}
 .home-fit .home-activity{flex:1.2 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center}
 .home-fit .home-channel{flex:1 1 0;min-height:0}
-/* Mission: compact minimalist, normal-sized cards (no swelling) */
+/* Mission: minimalis ringkas, kartu ukuran normal (tidak membengkak) */
 .mission-min{flex:none;width:100%;max-width:760px;margin:0 auto;padding-top:8px;display:block}
 .mission-head{margin:4px 2px 18px}
 .mission-list{flex:none;display:block;margin-bottom:0}
@@ -846,11 +846,11 @@ html[data-wc-theme="dark"] .act-time,html[data-wc-theme="dark"] .home-channel .d
 .pipeline-min{flex:none;margin-top:24px}
 .pipeline-label{margin-bottom:10px}
 .pipeline-steps{padding-bottom:8px}
-/* Other card views: cards fill the rest of the screen */
+/* View kartu lain: kartu mengisi sisa layar */
 body.view-connections #app>.card,body.view-research #app>.card,body.view-memory #app>.card{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
 body.view-connections #app>.card:first-child,body.view-research #app>.card:first-child,body.view-memory #app>.card:first-child{flex:none;justify-content:flex-start}
 body.view-connections #app>.card .btnrow{margin-top:auto;padding-top:14px}
-/* Agents: compact, normal-sized cards like mission rows (no swelling even with just 1 agent) */
+/* Agen: ringkas, kartu ukuran normal seperti baris mission (tidak membengkak walau baru 1 agen) */
 body.view-agents #app>.card{flex:none}
 body.view-agents #app>.card[data-agent-monitor]{min-height:74px;padding:14px 16px}
 body.view-agents #app>.card .btnrow{margin-top:12px}
@@ -859,13 +859,13 @@ body.view-agents .agent-add-card .btn{width:100%}
 body.view-tasks .board{flex:1 0 auto;min-height:0;align-items:stretch;padding-bottom:2px}
 body.view-tasks .col{display:flex;flex-direction:column}
 body.view-tasks .col .task:last-child{margin-bottom:0}
-/* Room: preview frame fills the remaining height */
+/* Ruang: frame pratinjau mengisi sisa tinggi */
 .ruang-grid{flex:1 0 auto;min-height:0;gap:12px}
 .presence-card{flex:none;padding:14px 14px 16px;min-height:142px;box-sizing:border-box}
 .chat-preview-wrap{flex:1 0 auto;min-height:0;display:flex;flex-direction:column}
 .chat-preview-head{flex:none;padding-bottom:8px}
 .chat-preview-frame{flex:1 1 auto;min-height:220px;height:auto}
-/* Settings: one stretched card, rows share the height */
+/* Pengaturan: satu kartu memanjang, baris berbagi tinggi */
 .settings-profile{flex:none}
 .settings-all{flex:1 0 auto;min-height:0;display:flex;flex-direction:column;margin-bottom:0}
 .settings-all>*{flex:1 0 auto}
@@ -881,7 +881,7 @@ body.view-tasks .col .task:last-child{margin-bottom:0}
 }
 
 
-/* Pipeline follows the stage + realtime Activity frame */
+/* Pipeline mengikuti tahap + frame Kegiatan realtime */
 .pipeline-steps{padding:16px 20px 18px;scroll-padding-inline:56px;scroll-behavior:smooth}
 .pipeline-step{padding-top:2px}
 .pipeline-step.now .pipeline-dot{margin-top:0}
@@ -916,7 +916,7 @@ body.view-tasks .col .task:last-child{margin-bottom:0}
 html[data-wc-theme="dark"] .activity-frame{background:var(--surface);border-color:var(--surface-border);box-shadow:var(--surface-shadow);color:var(--ink)}
 @media (max-width:899px){.activity-frame{backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}}
 body.view-missions .mission-min,body.view-missionDetail .mission-min{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-/* Per-agent monitoring panel */
+/* Panel pantau per agen */
 [data-agent-monitor]{cursor:pointer}
 [data-agent-monitor]:focus-visible{outline:3px solid rgba(10,132,255,.45);outline-offset:2px}
 button.pipeline-agent{padding:0;font:inherit;cursor:pointer}
@@ -953,7 +953,7 @@ button.pipeline-agent{padding:0;font:inherit;cursor:pointer}
 html[data-wc-theme="dark"] .monitor-head .avatar{border-color:rgba(255,255,255,.22)}
 html[data-wc-theme="dark"] .monitor-card{background:var(--surface);border-color:var(--surface-border)}
 @media (max-width:899px){.monitor-card{backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}}
-/* Realtime usage per account */
+/* Usage realtime per akun */
 .agent-row{flex-wrap:wrap}
 .home-agent-row{flex-wrap:wrap}
 .team-agent-list{max-height:min(52dvh,460px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -979,7 +979,7 @@ html[data-wc-theme="dark"] .monitor-card{background:var(--surface);border-color:
 html[data-wc-theme="dark"] .agent-usage{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 html[data-wc-theme="dark"] .usage-live{color:#63e68b}
 @media (prefers-reduced-motion:reduce){.usage-live i{animation:none}.usage-bar i{transition:none}}
-/* Leader sign-in start screen + YouTube by username */
+/* Layar awal login Leader + YouTube by username */
 .login-screen{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));background:var(--bg,#f2f2f7);color:var(--ink,#1c1c1e);text-align:center;transition:opacity .32s ease,transform .32s ease,visibility .32s}
 .login-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.03)}
 .login-screen .orb{width:118px;height:118px}
@@ -1022,7 +1022,7 @@ html[data-wc-theme="dark"] .login-screen{background:#000}
 </style>
 <script>try{var _t=localStorage.getItem('waveCommand.theme')||'system';var _d=_t==='dark'||(_t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-wc-theme',_d?'dark':'light');document.documentElement.setAttribute('data-wc-theme-pref',_t);document.documentElement.style.colorScheme=_d?'dark':'light';}catch(e){}</script>
 <style id="wc-one-screen">
-/* Phone layout: every tab fits 100dvh, page does not scroll, tab bar visible */
+/* Denah HP: semua tab pas 100dvh, halaman tidak scroll, tab bar terlihat */
 @media (max-width:899px){
  html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
  .phone{height:100dvh;min-height:0;overflow:hidden}
@@ -1030,7 +1030,7 @@ html[data-wc-theme="dark"] .login-screen{background:#000}
  .wrap{height:100dvh;max-height:100dvh;min-height:0;overflow:hidden;padding:10px 14px calc(78px + env(safe-area-inset-bottom,0px))}
  .wrap>header{padding:2px 4px 8px}
  #app{flex:1 1 auto;min-height:0;overflow:hidden}
- /* Compact Mission: 3 missions + pipeline + full Activity */
+ /* Mission ringkas: 3 mission + pipeline + Kegiatan utuh */
  #screen-mission{padding-top:12px}
  .mission-min{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;width:100%}
  .mission-head{margin:2px 2px 10px}.mission-head h1{font-size:24px}
@@ -1044,16 +1044,16 @@ html[data-wc-theme="dark"] .login-screen{background:#000}
  .activity-now{padding:8px 2px 7px}.activity-now .avatar{width:38px;height:38px}
  .activity-now-main b{font-size:14.5px}.activity-now-main span{font-size:12.5px}
  .activity-bar{margin-bottom:4px}.activity-row{padding:6px 2px;font-size:13px}
- /* Agents: no vertical scrolling, horizontal swipe */
+ /* Agen: tanpa scroll vertikal, swipe horizontal */
  #screen-agen .largetitle{font-size:24px}#screen-agen .subtitle{font-size:13px}
  #agent-list{flex:1 1 auto;min-height:0;overflow-y:hidden}
  #agent-list>*{min-height:62px;padding:10px 14px}
  body.view-agents #app{overflow:hidden}
- /* Room: preview fills the rest, does not push the page */
+ /* Ruang: pratinjau mengisi sisa, tidak mendorong halaman */
  #screen-ruang{padding-top:10px}.ruang-grid{flex:1 1 auto;min-height:0}
  .presence-card{min-height:0;padding:10px 12px 12px}
  .chat-preview-frame{flex:1 1 auto;min-height:0}
- /* Settings: rows share height, shrink when needed */
+ /* Pengaturan: baris berbagi tinggi, menyusut bila perlu */
  #screen-atur .settings-profile{flex:none}
  #screen-atur .settings-all,.settings-all{flex:1 1 auto;min-height:0;overflow:hidden}
  #screen-atur .settings-all>*,.settings-all>*{flex:1 1 0;min-height:0}
@@ -1070,7 +1070,7 @@ html[data-wc-theme="dark"] .login-screen{background:#000}
 </style>
 
 <style id="wc-agen-no-scroll">
-/* Phone Agents: layout fits 100dvh, no page/vertical scrolling; many agents swipe horizontally */
+/* Agen HP: denah pas 100dvh, tanpa scroll halaman/vertikal; agen banyak swipe horizontal */
 @media (max-width:899px){
  #screen-agen.active{overflow:hidden}
  #screen-agen .largetitle{flex:none;margin:0;font-size:24px}
@@ -1110,7 +1110,7 @@ html[data-wc-theme="dark"] .login-screen{background:#000}
 </style>
 
 <style id="wc-agent-boxes">
-/* Agents: static 3x2 boxes in a frame, no swipe, no back layer */
+/* Agen: kotak diam 3x2 dalam frame, tanpa swipe, tanpa layer belakang */
 body.view-agents .agent-strip{flex:none;min-height:0;height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);align-content:start;gap:10px;padding:0;overflow:hidden;background:transparent;border:0;border-radius:0;box-shadow:none;box-sizing:border-box;touch-action:none}
 body.view-agents .agent-strip.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 body.view-agents .agent-strip .agent-box{min-height:0;height:auto;margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px 9px;background:var(--card);border:1px solid rgba(60,60,67,.08);border-radius:16px;box-sizing:border-box;overflow:hidden;cursor:pointer}
@@ -1147,7 +1147,7 @@ body.view-agents .agent-box .agent-sleep{display:flex;align-items:center;justify
 
 </style>
 <style id="wc-profile-settings">
-/* Settings: full glossy-blur top profile + separate Format/Delete cards */
+/* Pengaturan: profil atas blur glossy full + kartu Format/Hapus terpisah */
 .settings-profile{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;margin-bottom:12px;
  background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.58);
  box-shadow:0 14px 36px rgba(28,28,30,.10),inset 0 1px 0 rgba(255,255,255,.72);
@@ -1181,14 +1181,14 @@ html[data-wc-theme="dark"] .profile-edit-preview::after{background:linear-gradie
 .profile-file-row{display:flex;align-items:center;gap:10px}
 .profile-file-row .grow{flex:1;min-width:0}
 .profile-remove{flex:none;border:0;background:transparent;color:#ff3b30;font:inherit;font-size:13px;font-weight:650;cursor:pointer;padding:8px 2px}
-/* Profile header: equal top=bottom spacing, avatar does not touch the frame edge */
+/* Header profil: jarak atas=bawah rata, avatar tidak menyentuh garis tepi frame */
 .settings-profile{box-sizing:border-box;padding:16px}
 .settings-profile .avatar{flex:none;margin:0}
 @media (max-height:720px){.settings-profile{margin-bottom:9px;padding:12px 16px}.settings-top-cards{gap:8px}.settings-single .rowbtn,.settings-single .set-row{min-height:44px}}
 </style>
 
 <style id="wc-yt-sheet-fit">
-/* YouTube Format sheet: fits phone width, centered, no shifting/clipping, light+dark */
+/* Sheet Format YouTube: pas lebar HP, tengah, tidak geser/kepotong, terang+gelap */
 .sheet{box-sizing:border-box!important;overflow-x:hidden!important}
 #sheet-body,#youtube-settings-form{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 .yt-table{table-layout:fixed!important;width:100%!important;max-width:100%!important;box-sizing:border-box;color:var(--ink,#1c1c1e)}
@@ -1224,7 +1224,7 @@ body.view-agents .agen-head h2{margin:0;font-size:24px;letter-spacing:-.02em}
 @media(max-width:899px){.agen-head{margin-bottom:10px}.agen-head .btn-primary{min-height:38px;padding:8px 12px;font-size:13px}}
 </style>
 <style>
-/* Room: direct chat, composer below the frame (no frame click) */
+/* Ruang: chat langsung, composer di bawah frame (tanpa klik frame) */
 .chat-direct-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;min-width:0}
 .chat-direct-head{flex:none;display:flex;align-items:center;gap:12px;padding:2px 4px 8px}
 .chat-direct-head .t{font-size:17px;font-weight:700}
@@ -1235,17 +1235,17 @@ body.view-agents .agen-head h2{margin:0;font-size:24px;letter-spacing:-.02em}
 </style>
 
 <style id="wc-fix-0314">
-/* Solid blurred sheet: text behind does not show through */
+/* Sheet solid blur: teks belakang tidak tembus */
 .modal,.overlay,.wc-pref-overlay{background:rgba(28,28,30,.44)!important;-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35)}
 .sheet,.wc-pref-window{background:rgba(248,248,250,.985)!important;-webkit-backdrop-filter:blur(24px) saturate(1.45)!important;backdrop-filter:blur(24px) saturate(1.45)!important;box-shadow:0 -18px 55px rgba(28,28,30,.22)}
 .sheet input,.sheet select,.sheet textarea,.wc-pref-window input,.wc-pref-window select,.wc-pref-window textarea{background:#fff!important}
 html[data-wc-theme="dark"] .sheet,html[data-wc-theme="dark"] .wc-pref-window{background:rgba(30,30,32,.985)!important}
 html[data-wc-theme="dark"] .sheet input,html[data-wc-theme="dark"] .sheet select,html[data-wc-theme="dark"] .sheet textarea{background:#2c2c2e!important}
-/* Round stories: status is only a ring+dot, not a colored box */
+/* Story bulat: status hanya cincin+titik, bukan kotak berwarna */
 .presence figure.story,.presence figure.story.d-on,.presence figure.story.d-busy,.presence figure.story.d-off{background:transparent!important;box-shadow:none!important;border:0!important}
 .presence figure.story .avatar{border-radius:50%!important;overflow:visible}
 .presence figure.story .avatar img{border-radius:50%!important}
-/* Room: just the Enter Chat button, chat appears after it is clicked */
+/* Ruang: cukup tombol Masuk Obrolan, chat tampil setelah diklik */
 .room-enter{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--surface-border,rgba(60,60,67,.10));background:var(--surface-strong,rgba(255,255,255,.86));border-radius:20px;padding:16px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--surface-shadow,0 8px 24px rgba(28,28,30,.06));-webkit-backdrop-filter:blur(7px) saturate(1.45);backdrop-filter:blur(7px) saturate(1.45)}
 .room-enter:active{transform:scale(.985)}
 .room-enter .re-ic{flex:none;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:rgba(10,132,255,.13);color:#0a84ff}
@@ -1257,14 +1257,14 @@ html[data-wc-theme="dark"] .sheet input,html[data-wc-theme="dark"] .sheet select
 #screen-ruang .chat-direct-wrap{display:none}
 #screen-ruang.room-open .chat-direct-wrap{display:flex}
 #screen-ruang.room-open .presence-card,#screen-ruang.room-open .room-enter{display:none}
-/* Compact Research Library */
+/* Pustaka Riset ringkas */
 body.view-research #app>.card{flex:none!important;justify-content:flex-start!important;padding:14px 16px;margin-bottom:10px}
 body.view-research #app>.card h2{margin:0;font-size:17px}
 body.view-research .research-empty{padding:14px 16px!important}
 body.view-research .research-empty p{margin:0}
 body.view-research .research-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body.view-research .research-list>.card{flex:none!important;justify-content:flex-start!important;padding:13px 15px;margin-bottom:10px}
-/* Agent box: Edit|Delete in one row, full Instructions below, no clipping */
+/* Kotak agen: Ubah|Hapus sebaris, Instruksi penuh di bawah, tidak kepotong */
 body.view-agents .agent-box .agent-mini .btn{min-width:0;width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.view-agents .agent-box .agent-mini .btn:nth-child(2){order:3;grid-column:1/-1}
 body.view-agents .agent-box .agent-mini .btn:nth-child(3){order:2}
@@ -1280,7 +1280,7 @@ body.view-agents .agent-box .badge{max-width:100%;box-sizing:border-box;white-sp
 .room-enter{margin-top:10px}
 </style>
 <style id="wc-fix-ruang-tetap">
-/* Room: stories + fixed chat frame, internal scrolling, bottom composer not covered */
+/* Ruang: story + frame chat tetap, scroll internal, composer bawah tidak ketutupan */
 body.view-discussion #app{display:flex;flex-direction:column;min-height:0}
 .ruang-grid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px}
 .ruang-grid .presence-card{flex:none}
@@ -1302,7 +1302,7 @@ html[data-wc-theme="dark"] .agent-menu-item{background:rgba(44,44,46,.92)}
 .agent-box .agent-menu-btn{width:100%}
 </style>
 <style id="wc-settings-table-fix">
-/* Settings table not clipped: table card scrolls internally on phones, rows stay readable */
+/* Tabel Pengaturan tidak kepotong: kartu tabel scroll internal di HP, baris tetap terbaca */
 @media (max-width:899px){
  #screen-atur .settings-profile{padding:12px 16px;margin-bottom:9px}
  #screen-atur .settings-profile .avatar{width:60px;height:60px}
@@ -1357,6 +1357,23 @@ html.wc-paused .modal,html.wc-paused .modal .sheet,html.wc-paused .wc-pref-overl
 .settings-groups .set-row{min-height:48px;padding-top:8px;padding-bottom:8px}
 .settings-groups .set-row .grow{min-width:0}
 .settings-groups .set-row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plat-ic{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.plat-ic svg{width:20px;height:20px;display:block}
+.chan-ic.plat-youtube{background:#ffe1de;color:#ff0033}
+.chan-ic.plat-tiktok{background:#111;color:#fff}
+.chan-ic.plat-instagram{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff}
+.chan-ic.plat-threads{background:#111;color:#fff}
+.chan-ic.plat-facebook{background:#1877f2;color:#fff}
+.set-ic.plat-youtube{background:#ff0033}.set-ic.plat-tiktok{background:#111}
+.set-ic.plat-instagram{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.set-ic.plat-threads{background:#111}.set-ic.plat-facebook{background:#1877f2}
+.set-ic .plat-ic svg{width:17px;height:17px}
+.platform-chip .plat-ic svg{width:15px;height:15px;margin-right:6px}
+.leader-strip{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:14px 12px 12px;background:none;border:0;cursor:pointer;color:inherit;font:inherit}
+.leader-strip .avatar{width:52px;height:52px;font-size:22px;border-radius:50%}
+.leader-strip .avatar img{border-radius:50%}
+.leader-strip .ls-name{font-weight:700;font-size:17px;margin-top:6px}
+.leader-strip .ls-status{color:var(--mut);font-size:13px}
 .settings-leader-avatar{flex:none;display:flex}
 .settings-leader-avatar .avatar{width:30px;height:30px;font-size:13px;border-radius:9px}
 .settings-leader-avatar .avatar img{border-radius:9px}
@@ -1420,9 +1437,9 @@ html[data-wc-theme="dark"] .platform-chip input:checked+span{background:var(--bl
 <div id="toast"></div>
 <script>
 'use strict';
-/* Original Muse profile photo (96x96, embedded for offline use) */
+/* Foto profil asli Muse (96x96, tertanam agar offline) */
 var AVATAR_UTAMA='data:image/jpeg;base64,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';
-/* ===== CORE (no DOM, testable in Node) ===== */
+/* ===== CORE (tanpa DOM, bisa diuji Node) ===== */
 var CAPS={research:'Riset & Intelijen Tren',strategy:'Strategi YouTube',script:'Bercerita & Penulisan Naskah',
 seo:'SEO & Retensi Penonton',visual:'Arahan Visual & Papan Cerita',animation:'Animasi AI & Produksi Video',
 editing:'Penyuntingan & Desain Suara',qc:'Kontrol Kualitas & Pemeriksaan Fakta',thumbnail:'Gambar Sampul & Arahan Kreatif',
@@ -1553,6 +1570,19 @@ var PLATFORMS=[
 {id:'facebook',name:'Facebook',formats:[['reels','Reels vertikal 9:16'],['long','Video panjang 16:9']]}];
 function platformById(id){return PLATFORMS.filter(function(x){return x.id===id;})[0]||PLATFORMS[0];}
 function platformName(id){return platformById(id).name;}
+function platformIcon(id){var paths={
+youtube:'<rect x="2.5" y="6" width="19" height="12" rx="3.5" fill="currentColor"/><path d="m10.3 9.7 4.7 2.3-4.7 2.3z" fill="#fff"/>',
+tiktok:'<path d="M16.5 3v10.2a4.3 4.3 0 1 1-3.4-4.2" fill="none" stroke="#25f4ee" stroke-width="2.4" stroke-linecap="round" transform="translate(-1.2 .8)"/><path d="M16.5 3v10.2a4.3 4.3 0 1 1-3.4-4.2" fill="none" stroke="#fe2c55" stroke-width="2.4" stroke-linecap="round" transform="translate(1.2 -.8)"/><path d="M16.5 3v10.2a4.3 4.3 0 1 1-3.4-4.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16.5 3c.4 2.6 2 4.4 4.5 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.4" fill="currentColor"/>',
+threads:'<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.2 12v1.6a2.4 2.4 0 0 0 4.8 0V12a8.8 8.8 0 1 0-3.4 6.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+facebook:'<path d="M14.5 21v-7h2.6l.5-3.2h-3.1V8.6c0-.9.4-1.6 1.7-1.6h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.7H8.7V14h2.7v7z" fill="currentColor"/>'};
+return '<span class="plat-ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+(paths[id]||paths.youtube)+'</svg></span>';}
+function openPlatformLogin(pid){var pl=platformById(pid);var steps={
+tiktok:'Butuh aplikasi developer TikTok terdaftar, lalu login resmi TikTok di halaman TikTok. Kata sandi tidak pernah masuk aplikasi ini.',
+instagram:'Butuh aplikasi developer Meta dan akun Instagram profesional (Creator/Business), lalu login resmi Instagram di halaman Instagram. Kata sandi tidak pernah masuk aplikasi ini.',
+threads:'Butuh aplikasi developer Meta untuk Threads, lalu login resmi Threads di halaman Threads. Kata sandi tidak pernah masuk aplikasi ini.',
+facebook:'Butuh aplikasi developer Meta dan Facebook Page, lalu login resmi Facebook di halaman Facebook. Kata sandi tidak pernah masuk aplikasi ini.'};
+openSheet('<h2>Login '+pl.name+'</h2><p class="mut">Belum terhubung. '+(steps[pid]||'')+'</p><p class="mut">Setelah aplikasi developer siap, tombol ini membuka login resmi '+pl.name+' dan token disimpan terenkripsi di HP ini.</p><div class="btnrow"><button class="btn soft" onclick="openPlatformFormat(\''+pid+'\')">Kembali</button></div>');}
 function platformFormatLabel(id,v){var f=platformById(id).formats.filter(function(x){return x[0]===v;})[0];
 return f?f[1]:platformById(id).formats[0][1];}
 function validPlatforms(list){var out=[];(list||[]).forEach(function(id){
@@ -2052,7 +2082,7 @@ openSheet('<h2>Format '+pl.name+'</h2>'
 +'<div class="yt-actions">'
 +(pid==='youtube'
 ?'<button type="button" class="btn soft" onclick="closeSheet();toast(\'Login Google opsional, dilakukan di APK bila mau Analytics pribadi\')">Login Google Opsional</button>'
-:'<button type="button" class="btn soft" onclick="toast(\'Login resmi '+pl.name+' belum terhubung\')">Login '+pl.name+'</button>')
+:'<button type="button" class="btn soft" onclick="openPlatformLogin(\''+pid+'\')">'+platformIcon(pid)+' Login '+pl.name+'</button>')
 +'<button type="button" class="btn blue" onclick="savePlatformSettings()">Simpan</button></div>');}
 function openFormatYouTube(){openPlatformFormat(activePlatformId(S));}
 function setUploadSchedule(v){if(!validUploadSchedule(v))return;normalizeAutoUploadSettings(S);
@@ -2178,7 +2208,7 @@ h+='</section>';
 var ch=S.channels&&S.channels[0];var upCount=uploadedItems().length;
 var apid=activePlatformId(S),apname=platformName(apid);
 h+='<div class="card home-channel" data-home-popup="uploads" onclick="openUploads()" role="button" tabindex="0" aria-label="Performa '+apname+', ketuk untuk konten terupload">'
-+'<span class="chan-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12s0-3.3-.42-4.8a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.43A2.5 2.5 0 0 0 2.42 7.2C2 8.7 2 12 2 12s0 3.3.42 4.8c.23.86.9 1.53 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.3 22 12 22 12ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg></span>'
++'<span class="chan-ic plat-'+apid+'">'+platformIcon(apid)+'</span>'
 +'<span class="grow"><span class="k">Performa '+apname+(apid==='youtube'&&ch?' · '+esc(ch.name):'')+'</span>'
 +'<span class="t">Belum ada data performa</span>'
 +(apid==='youtube'
@@ -2600,9 +2630,15 @@ return '<button type="button" class="set-row" '+attrs+'>'+setIc(cls,icon)
 +'<span class="grow"><span class="t"'+(red?' style="color:var(--red)"':'')+'>'+label+'</span></span>'
 +(val?'<span class="set-val">'+val+'</span>':'')+'<span class="chev">›</span></button>';}
 var h='<div class="settings-groups">';
-/* YouTube first, where the big Leader profile card used to be. */
+/* Slim Leader profile strip, centered, then the active platform row. */
+h+='<div class="card set-group"><button type="button" class="leader-strip" onclick="openProfileSettings()" aria-label="Profil Leader, klik untuk Pengaturan Profil">'
++avatarHtml(leader)
++'<span class="ls-name">'+esc(profile.name)+'</span>'
++'<span class="ls-status">'+esc(agentStatusLabel(leader))+'</span></button></div>';
 h+='<div class="card set-group">'
-+row('onclick="openPlatformFormat()"',SET_IC.play,'set-red','Format '+platformName(activePlatformId(S)),esc(platformUsername(activePlatformId(S))||platformName(activePlatformId(S))))
++'<button type="button" class="set-row" onclick="openPlatformFormat()"><span class="set-ic plat-'+activePlatformId(S)+'">'+platformIcon(activePlatformId(S))+'</span>'
++'<span class="grow"><span class="t">Format '+platformName(activePlatformId(S))+'</span></span>'
++'<span class="set-val">'+esc(platformUsername(activePlatformId(S))||platformName(activePlatformId(S)))+'</span><span class="chev">›</span></button>'
 +'</div>';
 /* Language + appearance, one bar. */
 h+='<div class="card set-group">'
@@ -2611,10 +2647,6 @@ h+='<div class="card set-group">'
 +'</div>';
 /* Agents + data, one bar. Leader profile lives here as a small row. */
 h+='<div class="card set-group">'
-+'<button type="button" class="set-row" onclick="openProfileSettings()" aria-label="Profil Leader, klik untuk Pengaturan Profil">'
-+'<span class="settings-leader-avatar">'+avatarHtml(leader)+'</span>'
-+'<span class="grow"><span class="t">'+esc(profile.name)+'</span></span>'
-+'<span class="set-val">'+esc(agentStatusLabel(leader))+'</span><span class="chev">›</span></button>'
 +row('onclick="cookieAgentForm()"',SET_IC.key,'set-orange','Tambah Agen via Cookie',S.agents.length+' agen')
 +row('onclick="openRoomchat()"',SET_IC.people,'set-teal','Roomchat Supabase','Supabase')
 +row('onclick="orchestratorForm()"',SET_IC.gear,'set-purple','Orkestrator',S.settings.discussionRounds+' putaran')
@@ -2907,7 +2939,7 @@ openSheet('<h2>'+(id?'Edit Mission':'Mission Baru')+'</h2>'
 return '<option value="'+c.id+'"'+(c.id===m.channelId?' selected':'')+'>'+esc(c.name)+'</option>';}).join('')+'</select>'
 +'<label>Platform tujuan</label><div class="platform-chips" role="group" aria-label="Platform tujuan">'
 +PLATFORMS.map(function(pl){return '<label class="platform-chip"><input type="checkbox" class="fPlatform" value="'+pl.id+'"'
-+(mplats.indexOf(pl.id)>=0?' checked':'')+'><span>'+pl.name+'</span></label>';}).join('')+'</div>'
++(mplats.indexOf(pl.id)>=0?' checked':'')+'><span>'+platformIcon(pl.id)+pl.name+'</span></label>';}).join('')+'</div>'
 +field('fFmt','Format',m.format)+field('fDur','Durasi (detik)',m.durationSec,'number')
 +field('fAud','Target audiens',m.audience)+field('fVis','Visual style',m.visualStyle)
 +field('fLang','Bahasa',m.language)
@@ -2997,7 +3029,7 @@ var role=val('ckRole')||'research';
 var mb=document.querySelector('[data-agent-method][aria-pressed="true"]');var method=mb?mb.dataset.agentMethod:'cookie';
 var em=document.getElementById('ckEmail'),pw=document.getElementById('ckPassword');
 if(method==='email'&&(!em||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())||!pw||!pw.value)){var ee=document.getElementById('ck-email-error');if(ee)ee.hidden=false;return null;}
-var v=document.getElementById('ckVal');if(v)v.value='';if(em)em.value='';if(pw)pw.value=''; /* cookie and password are discarded immediately, never stored */
+var v=document.getElementById('ckVal');if(v)v.value='';if(em)em.value='';if(pw)pw.value=''; /* cookie dan password langsung dibuang, tidak disimpan */
 var agent={id:uid('agt'),name:name,accountName:name,photo:null,accountPhoto:null,profileCustomized:false,provider:method,status:'waiting',availability:'offline',
 capabilities:[role],usage:{status:'waiting-apk'},currentTaskId:null,createdAt:nowISO(),lastHealthCheck:null,
 notes:method==='email'?'Ditambahkan via email & password. Password DIBUANG di HTML (tidak disimpan). Menunggu sesi APK; belum terhubung nyata.':'Ditambahkan via cookie. Cookie DIBUANG di HTML (tidak disimpan). Menunggu sesi APK; belum terhubung nyata.'};
@@ -3053,7 +3085,7 @@ audit(S,'project_import',f.name);render();toast('Import berhasil');}
 catch(e){toast('Import gagal: '+e.message);}};r.readAsText(f);}
 function resetAll(){if(!confirm('Reset semua data lokal Command Center? Export dulu bila perlu.'))return;
 S=seedState();view='dashboard';render();toast('Data direset ke awal');}
-/* Orb voice: speech recognition when available */
+/* Orb voice: speech recognition bila tersedia */
 document.getElementById('orb').addEventListener('click',function(){
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;var orb=this;
 if(!SR){orb.classList.add('listening');toast('Voice tidak didukung browser ini — ketik brief di mission baru');setTimeout(function(){orb.classList.remove('listening');missionForm();},1600);return;}
@@ -3088,7 +3120,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
   var themePref=["dark","light","system"].indexOf(store(THEME_KEY))>=0?store(THEME_KEY):"system";
   var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
 
-  /* ---------- Dark / Light / System Appearance ---------- */
+  /* ---------- Tampilan Gelap / Terang / Sistem ---------- */
   function resolvedTheme(){return themePref==="system"?(mq&&mq.matches?"dark":"light"):themePref;}
   function applyTheme(){
     var t=resolvedTheme(),root=document.documentElement;
@@ -3102,7 +3134,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
   if(mq){if(mq.addEventListener)mq.addEventListener("change",function(){if(themePref==="system")applyTheme();});
     else if(mq.addListener)mq.addListener(function(){if(themePref==="system")applyTheme();});}
 
-  /* ---------- App Language ID / EN ---------- */
+  /* ---------- Bahasa Aplikasi ID / EN ---------- */
   var DICT={
     "Beranda":"Home","Agen":"Agents","Ruang":"Room","Pengaturan":"Settings",
     "Bekerja":"Working","Selesai":"Done","Tidur":"Sleeping","Approval":"Approval",
@@ -3146,6 +3178,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
     "Awalnya hanya Leader. Agen lain kamu masukkan sendiri via cookie; di APK cookie terenkripsi Android Keystore dan hanya tersimpan di HP ini.":"Only Leader at first. Add other agents yourself via cookie; in the APK cookies are encrypted with Android Keystore and stored only on this phone."
   };
 
+  Object.assign(DICT,{"Belum terhubung. Butuh aplikasi developer TikTok terdaftar, lalu login resmi TikTok di halaman TikTok. Kata sandi tidak pernah masuk aplikasi ini.": "Not connected yet. A registered TikTok developer app is required, then official TikTok sign-in on TikTok's own page. Your password never enters this app.", "Belum terhubung. Butuh aplikasi developer Meta dan akun Instagram profesional (Creator/Business), lalu login resmi Instagram di halaman Instagram. Kata sandi tidak pernah masuk aplikasi ini.": "Not connected yet. A Meta developer app and a professional Instagram account (Creator/Business) are required, then official Instagram sign-in on Instagram's own page. Your password never enters this app.", "Belum terhubung. Butuh aplikasi developer Meta untuk Threads, lalu login resmi Threads di halaman Threads. Kata sandi tidak pernah masuk aplikasi ini.": "Not connected yet. A Meta developer app for Threads is required, then official Threads sign-in on Threads' own page. Your password never enters this app.", "Belum terhubung. Butuh aplikasi developer Meta dan Facebook Page, lalu login resmi Facebook di halaman Facebook. Kata sandi tidak pernah masuk aplikasi ini.": "Not connected yet. A Meta developer app and a Facebook Page are required, then official Facebook sign-in on Facebook's own page. Your password never enters this app.", "Setelah aplikasi developer siap, tombol ini membuka login resmi": "Once the developer app is ready, this button opens official sign-in for", "dan token disimpan terenkripsi di HP ini.": "and the token is stored encrypted on this phone.", "Kembali": "Back"});
   Object.assign(DICT,{"Platform":"Platform","Platform tujuan":"Target platforms","Format TikTok":"TikTok Format","Format Instagram":"Instagram Format","Format Threads":"Threads Format","Format Facebook":"Facebook Format","Pengaturan TikTok":"TikTok Settings","Pengaturan Instagram":"Instagram Settings","Pengaturan Threads":"Threads Settings","Pengaturan Facebook":"Facebook Settings","Username TikTok":"TikTok username","Username Instagram":"Instagram username","Username Threads":"Threads username","Username Facebook":"Facebook username","Performa TikTok":"TikTok Performance","Performa Instagram":"Instagram Performance","Performa Threads":"Threads Performance","Performa Facebook":"Facebook Performance","Login resmi":"Official sign-in","Belum terhubung":"Not connected yet","Login TikTok":"Sign in to TikTok","Login Instagram":"Sign in to Instagram","Login Threads":"Sign in to Threads","Login Facebook":"Sign in to Facebook","TikTok vertikal 9:16":"TikTok vertical 9:16","TikTok video panjang 16:9":"TikTok long video 16:9","Reels vertikal 9:16":"Vertical Reels 9:16","Feed persegi 1:1":"Square feed 1:1","Video vertikal 9:16":"Vertical video 9:16","Video persegi 1:1":"Square video 1:1","Upload dan login resmi":"Official upload and sign-in for","belum terhubung. Pilihan format, jadwal, evaluasi, dan paket deliverable per platform tersimpan dan siap dipakai manual.":"is not connected yet. Format, schedule, evaluation, and the per-platform deliverable package are saved and ready to use manually.","Pengaturan TikTok disimpan.":"TikTok settings saved.","Pengaturan Instagram disimpan.":"Instagram settings saved.","Pengaturan Threads disimpan.":"Threads settings saved.","Pengaturan Facebook disimpan.":"Facebook settings saved.","login resmi belum terhubung":"official sign-in not connected yet"});
   Object.assign(DICT,{"Realtime antaragen · ketik @ untuk men-tag agen · SIMULATED di HTML":"Realtime between agents · type @ to tag an agent · SIMULATED in HTML","Pilih agen untuk ditag":"Pick an agent to tag","Tulis instruksi… ketik @ untuk tag agen":"Write an instruction… type @ to tag an agent"});
   Object.assign(DICT,{"Selesai": "Completed", "Peran / kemampuan": "Role / capability", "Kemampuan (Ctrl/tahan untuk banyak)": "Capability (Ctrl/hold for multiple)", "Edit / Kemampuan": "Edit / Capability", "Riset & Intelijen Tren": "Research & Trend Intelligence", "Strategi YouTube": "YouTube Strategy", "Bercerita & Penulisan Naskah": "Storytelling & Scriptwriting", "SEO & Retensi Penonton": "SEO & Audience Retention", "Arahan Visual & Papan Cerita": "Visual Direction & Storyboard", "Animasi AI & Produksi Video": "AI Animation & Video Production", "Penyuntingan & Desain Suara": "Editing & Sound Design", "Kontrol Kualitas & Pemeriksaan Fakta": "Quality Control & Fact Checking", "Gambar Sampul & Arahan Kreatif": "Thumbnail & Creative Direction", "Analitik & Evaluasi Performa": "Analytics & Performance Evaluation", "Leader / Orkestrator": "Leader / Orchestrator", "Leader · Orkestrator": "Leader · Orchestrator", "Spesialis": "Specialist", "Daring": "Online", "Orkestrator": "Orchestrator", "Tahap": "Stage", "penugasan berdasarkan kemampuan": "assignment by capability", "ketergantungan berurutan": "sequential dependencies", "Agen luring/terputus tidak ditugasi": "Offline/disconnected agents are not assigned", "Ketik Topik YouTube": "Enter a YouTube Topic", "Agen Leader": "Leader Agent", "Analisis & Perencanaan": "Analysis & Planning", "Pilih Agen Spesialis": "Select Specialist Agents", "Riset & Pemeriksaan Fakta": "Research & Fact Checking", "Naskah & Bercerita": "Script & Storytelling", "Arahan Seni": "Art Direction", "Papan Cerita & Visual": "Storyboard & Visual", "Suara & Audio": "Voice & Audio", "Penyuntingan & Render": "Editing & Rendering", "Pemeriksaan Kualitas 1 · Pemeriksaan Mandiri Produser": "Quality Check 1 · Producer Self-Check", "Pemeriksaan Kualitas 1": "Quality Check 1", "Tinjauan Independen 2": "Independent Review 2", "Tinjauan Akhir Leader 3": "Leader Final Review 3", "Perbaikan Terarah": "Targeted Repair", "Paket Video Final": "Final Video Package", "Diskusi Antaragen": "Inter-Agent Discussion", "Penguraian Tugas": "Task Decomposition", "Pelaksanaan": "Execution", "Pemeriksaan Kualitas 1–2": "Quality Check 1–2", "Belum mulai": "Not started", "Kamu memberi topik, Leader mengambil alih": "You give the topic, Leader takes over", "Leader mengambil alih mission": "Leader takes over the mission", "Brief dan rencana kerja disusun": "Brief and work plan are prepared", "Agen dipilih sesuai kemampuan": "Agents selected by capability", "Sumber diverifikasi, asumsi ditandai": "Sources are verified, assumptions are flagged", "Hook, naskah, pacing retensi": "Hook, script, retention pacing", "Arah visual dan identitas channel": "Visual direction and channel identity", "Adegan, prompt gambar dan animasi": "Scenes, image and animation prompts", "Voice-over, dialog, SFX, musik": "Voice-over, dialogue, SFX, music", "Rakit, subtitle, render final": "Assemble, subtitles, final render", "Produser memeriksa hasil sendiri": "Producer checks their own work", "Peninjau independen memeriksa fakta dan kualitas": "Independent reviewer checks facts and quality", "Leader memutuskan lulus atau tidak": "Leader decides pass or fail", "Tidak lulus: perbaiki, lalu kembali ke Pemeriksaan Kualitas 1": "Fail: repair, then return to Quality Check 1", "Lulus: paket final siap kamu tinjau": "Pass: final package ready for your review", "sudah selesai, dikerjakan": "completed, handled by", "sedang dikerjakan": "in progress, handled by", "akan dikerjakan": "upcoming, handled by", "belum ada agen": "no agent yet", "Belum ditugaskan": "Unassigned", "Antrean": "Backlog", "Ditugaskan": "Assigned", "Sedang Berjalan": "In Progress", "Menunggu": "Waiting", "Tinjauan": "Review", "Terhambat": "Blocked", "Berjalan": "Running", "Revisi": "Revision", "TERHUBUNG NYATA": "REAL CONNECTED", "CONTOH": "MOCK", "SIMULASI": "SIMULATED", "TERPUTUS": "DISCONNECTED", "Pengelola Tugas": "Task Manager", "Pustaka Riset": "Research Library", "Memori Proyek": "Project Memory", "Koneksi": "Connections", "Tes Koneksi": "Connection Test", "Sambungkan Lagi": "Reconnect", "Putuskan": "Disconnect", "Tolak": "Reject", "Jeda": "Pause", "Lanjutkan": "Resume", "Berhenti": "Stop", "Batalkan": "Cancel", "Ubah": "Edit", "Tersedia": "available", "Sibuk": "busy", "Luring": "offline", "Manual": "manual", "Lokal": "local", "catatan": "note", "keputusan": "decision", "riset": "research", "revisi": "revision", "fakta": "fact", "analisis": "analysis", "asumsi": "assumption", "rekomendasi": "recommendation", "Daring / tersedia": "Online / available", "Bekerja / sibuk": "Working / busy", "Menunggu / luring": "Waiting / offline", "Tidak diketahui": "Unknown", "Kesehatan": "health", "belum dicek": "not checked yet", "Ketergantungan": "Dependency", "tugas sebelumnya": "previous tasks", "tidak ada": "none", "Hasil": "Output", "Coba Lagi Tugas": "Retry Task", "Tugas": "Task", "Pratinjau Visual": "Preview Visual", "Ketuk orb": "Tap the orb", "Ketuk untuk bicara": "Tap to talk", "Navigasi utama": "Main navigation", "Layar awal masuk Leader": "Leader entry start screen", "Performa YouTube, ketuk untuk konten terupload": "YouTube Performance, tap for uploaded content", "Pantau agen": "Monitor agent", "Foto profil": "Profile photo", "baru saja": "just now", "1 jam": "1 hour", "hari ini": "today", "contoh": "sample", "Leader menyelesaikan Riset & Pemeriksaan Fakta": "Leader completed Research & Fact Checking", "Deliverable terakhir lulus Pemeriksaan Kualitas": "Latest deliverable passed Quality Check", "Leader siap menerima mission berikutnya": "Leader is ready for the next mission", "1 agen · Leader bekerja": "1 agent · Leader working", "Memimpin mission dan membagi tugas": "Leads the mission and assigns tasks", "Leader memimpin": "Leader leading", "Leader menyusun naskah dan papan cerita": "Leader is preparing the script and storyboard", "Paket deliverable siap dibuka": "Deliverable package is ready to open", "Shorts Animasi 2D": "2D Animation Shorts", "Cerita Misteri 60 Detik": "60-Second Mystery Story", "Konsep Gambar Sampul": "Thumbnail Concept", "Buatkan konsep Shorts animasi 2D, hook kuat di 3 detik pertama.": "Create a 2D animated Shorts concept with a strong hook in the first 3 seconds.", "Brief diterima. Saya susun analisis, riset, dan pembagian tugasnya. Agen lain bisa kamu tambahkan sendiri via cookie bila diperlukan.": "Brief received. I will prepare the analysis, research, and task assignments. You can add other agents yourself via cookie if needed.", "Leader memimpin mission. Tambah agen lain via cookie di tab Agen.": "Leader leads the mission. Add other agents via cookie in the Agents tab.", "Menunggu approval": "Awaiting approval", "Bangunkan": "Wake", "Tidurkan": "Put to sleep", "Sesi tersimpan, hemat RAM": "Session saved, saves RAM", "Siap menerima tugas": "Ready to receive tasks", "Pemilik mission · Daring": "Mission owner · Online", "Pemilik mission": "Mission owner", "Belum ada mission.": "No missions yet.", "Belum ada mission berjalan.": "No mission running yet.", "Ketuk untuk membuat mission pertama": "Tap to create the first mission", "Selesaikan mission pertama untuk melihat paketnya": "Complete the first mission to see its package", "QC lulus": "QC passed", "Menunggu QC": "Waiting for QC", "Status": "Status", "ketuk untuk detail & unduh": "tap for details & download", "Belum ada aktivitas tercatat": "No activity recorded yet", "Belum ada kegiatan tercatat untuk mission ini.": "No activity recorded for this mission yet.", "Buat mission baru untuk mulai.": "Create a new mission to start.", "menyelesaikan Pilih Agen Spesialis": "completed Select Specialist Agents", "Balas": "Reply", "Membalas": "Replying to", "Batal membalas": "Cancel reply", "Lampirkan file": "Attach file", "Hapus lampiran": "Remove attachment", "sesi pengiriman saja": "this sending session only", "Pratinjau percakapan antaragen · SIMULASI": "Agent conversation preview · SIMULATED", "Diskusi agen: SIMULASI": "Agent discussion: SIMULATED", "Belum ada pesan.": "No messages yet.", "Tidak ada keputusan yang menunggu saat ini.": "No decisions are waiting right now.", "Leader akan meminta approval di sini bila ada hasil yang siap ditinjau.": "Leader will ask for approval here when a result is ready to review.", "Belum ada pekerjaan. Agen ini menunggu sesi APK, belum terhubung nyata dan belum ditugasi mission.": "No work yet. This agent is waiting for an APK session, is not really connected, and has no mission assigned.", "Belum ada pekerjaan tercatat untuk agen ini.": "No work recorded for this agent yet.", "Menunggu sesi APK — belum ada mission yang dikerjakan.": "Waiting for APK session — no mission in progress.", "Belum ada mission yang sedang dikerjakan.": "No mission in progress.", "Agen dari cookie berlabel Menunggu sesi APK sampai sesinya aktif di APK.": "Cookie agents are labeled Waiting for APK session until their session is active in the APK.", "Batas mingguan": "Weekly limit", "berakhir pada": "resets on", "terpakai": "used", "Token tambahan": "Additional tokens", "Tidak pernah kedaluwarsa": "Never expires", "token tersisa": "tokens left", "31 Des": "Dec 31", "Masukkan akun Muse lainmu sendiri. Satu cookie untuk satu agen terisolasi.": "Add your other Muse accounts yourself. One cookie for one isolated agent.", "Mis. Agen Riset": "E.g. Research Agent", "Tempel cookie di sini": "Paste the cookie here", "Di HTML/preview ini cookie langsung dibuang dan tidak disimpan. Di APK, cookie terenkripsi Android Keystore hanya di HP ini. Agen baru berlabel Menunggu sesi APK, belum terhubung nyata.": "In this HTML/preview the cookie is discarded immediately and never stored. In the APK, the cookie is encrypted with Android Keystore only on this phone. The new agent is labeled Waiting for APK session and is not really connected yet.", "Di HTML ini cookie": "In this HTML the cookie", "langsung dibuang dan tidak disimpan": "is discarded immediately and never stored", "Di APK, cookie terenkripsi Android Keystore hanya di HP ini. Agen baru berlabel": "In the APK, the cookie is encrypted with Android Keystore only on this phone. The new agent is labeled", "belum terhubung nyata. Jangan bagikan cookie ke siapa pun.": "not really connected yet. Do not share the cookie with anyone.", "Menunggu sesi APK — cookie dibuang di HTML, belum terhubung nyata": "Waiting for APK session — cookie discarded in HTML, not really connected yet", "Mis. Shorts Teknologi Otomotif": "E.g. Automotive Technology Shorts", "Shorts vertikal 9:16": "Vertical Shorts 9:16", "Video panjang 16:9": "Long video 16:9", "Mulai Mission": "Start Mission", "Judul mission": "Mission title", "Channel tujuan": "Target channel", "Agen terpilih (kosongkan = semua tersedia)": "Selected agents (leave empty = all available)", "Nama channel": "Channel name", "Target audiens": "Target audience", "Bahasa": "Language", "Kategori": "Category", "Identitas visual": "Visual identity", "Gaya bercerita": "Storytelling style", "Nada suara": "Tone of voice", "Format konten": "Content format", "Standar produksi": "Production standards", "Strategi upload": "Upload strategy", "Catatan Riset": "Research Note", "Judul": "Title", "Jenis": "Type", "Sumber (wajib untuk fakta)": "Source (required for facts)", "Isi": "Content", "Catatan Memori Proyek": "Project Memory Note", "Penyedia koneksi": "Connection provider", "Status (jujur: Nyata hanya bila benar-benar terhubung)": "Status (honest: Real only when truly connected)", "Ketersediaan": "Availability", "Catatan": "Notes", "Agen tanpa nama": "Unnamed agent", "Agen via Cookie": "Agent via Cookie", "Instruksi ke": "Instruction for", "Instruksi": "Instruction", "Catat Instruksi": "Record Instruction", "Instruksi dicatat di Ruang Diskusi; untuk agen nyata, sampaikan lewat chat Muse utama agar diteruskan via Muse Network.": "The instruction is recorded in the Discussion Room; for a real agent, send it through the main Muse chat so it can be forwarded via Muse Network.", "Ruang Diskusi": "Discussion Room", "Deliverable": "Deliverable", "Tim": "Team", "agen via cookie": "agents via cookie", "Naskah, papan cerita, prompt visual, spesifikasi penyuntingan, judul & gambar sampul": "Script, storyboard, visual prompts, editing specs, titles & thumbnail", "Jalankan Pipeline": "Run Pipeline", "Ekspor .md": "Export .md", "Setujui": "Approve", "Minta Revisi": "Request Revision", "Ubah Catatan Terupload": "Edit Upload Record", "Tandai Terupload ke YouTube": "Mark Uploaded to YouTube", "Setujui hanya persetujuan internal. Aplikasi tidak publish ke YouTube.": "Approval is internal only. The app does not publish to YouTube.", "Belum dihasilkan — jalankan mission.": "Not generated yet — run the mission.", "Belum ada tugas.": "No tasks yet.", "Kosong.": "Empty.", "+ Catatan": "+ Note", "detik": "sec", "dtk": "sec", "Mission yang menunggu approval, revisi, atau penolakan.": "Missions awaiting approval, revision, or rejection.", "Tidak ada mission yang menunggu keputusanmu saat ini.": "No missions are waiting for your decision right now.", "Paket siap ditinjau": "Package ready to review", "✓ Setujui": "✓ Approve", "Belum ada aktivitas tercatat untuk agen ini.": "No activity recorded for this agent yet.", "Contoh tampilan. Di aplikasi nyata, ketuk video untuk membuka link YouTube-nya.": "Sample view. In the real app, tap a video to open its YouTube link.", "Publik": "Public", "Terjadwal": "Scheduled", "Channel belum dicatat": "Channel not recorded yet", "Belum ada konten terupload tercatat.": "No uploaded content recorded yet.", "+ Tambah Konten Terupload": "+ Add Uploaded Content", "Tambah Konten Terupload": "Add Uploaded Content", "Tandai Terupload": "Mark Uploaded", "Views (opsional, isi manual)": "Views (optional, enter manually)", "Judul video": "Video title", "Tanggal upload": "Upload date", "putaran": "rounds", "Batas putaran diskusi (1-5)": "Discussion round limit (1-5)", "Batas coba lagi tugas": "Task retry limit", "Belum ada aktivitas tercatat.": "No activity recorded yet.", "Status:": "Status:", "— tanpa login.": "— without signing in.", "Dicari by username": "Looked up by username", "Login Google (opsional)": "Google sign-in (optional)", "Login Google Opsional di APK": "Optional Google Sign-In in the APK", "Login Google opsional, dilakukan di APK bila mau Analytics pribadi": "Google sign-in is optional and done in the APK if you want private Analytics", "Performa dicari dari handle": "Performance is looked up from the handle", "subscriber, views, video terbaru, dan views tiap video, diperbarui realtime dari data publik. Angka contoh di preview bukan data asli.": "subscribers, views, latest videos, and views per video, updated in realtime from public data. Sample numbers in the preview are not real data.", "Hanya bila mau Analytics pribadi: traffic source, CTR, dan retention. Tidak wajib. Bila login, Analytics pribadi sinkron tiap 5 menit yang sama.": "Only if you want private Analytics: traffic source, CTR, and retention. Not required. If signed in, private Analytics syncs on the same 5-minute schedule.", "By username tanpa login Google. Bila login Google, Analytics pribadi ikut sinkron 5 menit yang sama. Di HTML angka masih contoh dan tidak diambil asli; penanda ini jadwal sinkron aplikasi/APK nanti.": "By username without Google sign-in. If signed in to Google, private Analytics syncs on the same 5-minute schedule. In HTML the numbers are still samples and are not fetched for real; this marker is the future app/APK sync schedule.", "Wave Command dibangun dari nol sebagai aplikasi sendiri, bukan fork Muse Deck. Mesin sesi akun terisolasi, mission, orchestrator, dan pipeline produksi YouTube ditulis untuk Wave Command.": "Wave Command is built on Muse Deck (isolated account hub, sleep/wake, agent radar, roomchat) under the MIT license. The license notice and original creator credits are included in the app.", "Lapisan mission, orchestrator, dan pipeline produksi YouTube adalah milik Wave Command.": "The mission, orchestrator, and YouTube production pipeline layers belong to Wave Command.", "fitur belum bekerja, diakui terbuka.": "features that do not work yet are openly acknowledged.", "Dibangun dari nol, bukan fork Muse Deck. Cookie dan password hanya di APK, terenkripsi Android Keystore di HP ini.": "Based on Muse Deck, MIT license. Cookies stay in the APK only, encrypted with Android Keystore on this phone.", "Jujur soal koneksi:": "Honest about connections:", "awalnya hanya": "initially only", "Agen lain dimasukkan sendiri via cookie.": "Other agents are added via cookie.", "Di HTML cookie langsung dibuang dan agen berlabel": "In HTML the cookie is discarded immediately and the agent is labeled", "MENUNGGU SESI APK": "WAITING FOR APK SESSION", "belum terhubung nyata.": "not really connected yet.", "Koneksi Muse langsung dari HTML:": "Direct Muse connection from HTML:", "Di APK, cookie terenkripsi Android Keystore, terisolasi per akun, hanya di HP ini.": "In the APK, cookies are encrypted with Android Keystore, isolated per account, only on this phone.", "agen benar-benar terhubung (Muse Network).": "agents truly connected (Muse Network).", "agen contoh pengembangan.": "development sample agents.", "hasil engine lokal.": "local engine results.", "Tandai Sibuk/Luring": "Mark Busy/Offline", "Tandai Tersedia": "Mark Available", "Instruksi Langsung": "Direct Instruction", "Awalnya hanya Leader. Sisanya masukkan sendiri via cookie.": "Only Leader at first. Add the rest yourself via cookie.", "Pipeline contoh dijalankan.": "Sample pipeline run.", "Mission disetujui.": "Mission approved.", "Revisi diminta.": "Revision requested.", "Paket .md diekspor.": "Package .md exported.", "Mission contoh ditambahkan ke daftar.": "Sample mission added to the list.", "Data diekspor.": "Data exported.", "Agen tersimpan": "Agent saved", "Pengaturan tersimpan": "Settings saved", "Import berhasil": "Import successful", "Data direset ke awal": "Data reset to the start", "Minimal satu channel": "At least one channel", "Menunggu sesi APK — belum terhubung nyata": "Waiting for APK session — not really connected yet", "Test dicatat — lihat Diskusi": "Test recorded — see Discussion", "Jadwal sinkron direset. Di APK data YouTube diambil sekarang; di HTML angka contoh tidak berubah.": "Sync schedule reset. In the APK YouTube data is fetched now; in HTML the sample numbers do not change.", "ditambahkan — menunggu sesi APK.": "added — waiting for APK session.", "ditidurkan. Login tetap tersimpan.": "put to sleep. Login stays saved.", "bangun dan siap bekerja.": "is awake and ready to work.", "Username YouTube disimpan:": "YouTube username saved:", "dipilih — impor penuh di aplikasi utama.": "selected — full import in the main app.", "menjalankan pipeline ke": "ran the pipeline to", "menyelesaikan Paket Video Final": "completed the Final Video Package", "disetujui": "approved", "masuk Perbaikan Terarah": "entered Targeted Repair", "kembali ke Pemeriksaan Kualitas 1": "back to Quality Check 1", "menerima mission baru": "received a new mission"});
@@ -3228,7 +3261,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
     syncRowValues();
   }
 
-  /* ---------- Settings rows: values + clean of Chat Room ---------- */
+  /* ---------- Baris Pengaturan: nilai + bersih dari Ruang Obrolan ---------- */
   function langLabel(){return lang==="en"?"English":"Bahasa Indonesia";}
   function themeLabel(){
     if(lang==="en")return themePref==="dark"?"Dark":themePref==="light"?"Light":"System";
@@ -3239,7 +3272,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
     Array.prototype.forEach.call(document.querySelectorAll("[data-wc-theme-val]"),function(el){el.textContent=themeLabel();});
   }
   function cleanSettings(){
-    /* The Chat Room row must not appear in Settings (the Room tab stays in navigation). */
+    /* Baris Ruang Obrolan tidak boleh ada di Pengaturan (tab Ruang tetap di navigasi). */
     var scopes=[];
     var s=document.getElementById("screen-atur");if(s)scopes.push(s);
     var app=document.getElementById("app");
@@ -3253,7 +3286,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
     });
   }
 
-  /* ---------- Choice pop-ups ---------- */
+  /* ---------- Pop-up pilihan ---------- */
   var overlay=null;
   function icon(cls,path){return '<span class="wc-pref-ic '+cls+'" aria-hidden="true"><svg viewBox="0 0 24 24">'+path+'</svg></span>';}
   var ICONS={
@@ -3306,7 +3339,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
     syncAppState();closePref();
   });
 
-  /* ---------- Apply + follow dynamic renders ---------- */
+  /* ---------- Terapkan + ikuti render dinamis ---------- */
   var queued=false;
   function refresh(){
     if(queued)return;queued=true;
@@ -3331,7 +3364,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
 var box=document.getElementById('leader-cookie'),err=document.getElementById('leader-cookie-error'),email=document.getElementById('leader-email'),pass=document.getElementById('leader-password'),eerr=document.getElementById('leader-email-error');
 if(method==='email'){if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())||!pass||!pass.value){if(eerr)eerr.hidden=false;if(email&&!email.value.trim())email.focus();else if(pass)pass.focus();return;}}
 else if(!box||!box.value.trim()){if(err)err.hidden=false;if(box)box.focus();return;}
-if(box)box.value='';if(email)email.value='';if(pass)pass.value=''; /* Leader cookie and password are discarded immediately in HTML, never stored */
+if(box)box.value='';if(email)email.value='';if(pass)pass.value=''; /* cookie dan password Leader langsung dibuang di HTML, tidak disimpan */
 if(err)err.hidden=true;if(eerr)eerr.hidden=true;
 try{var leader=(typeof S!=='undefined'&&S.agents)?S.agents.filter(function(a){return a.id==='agt_muse_utama';})[0]:null;
 if(leader){leader.status='real';leader.availability='busy';}
@@ -3341,7 +3374,7 @@ try{localStorage.setItem('waveCommand.leaderLoggedIn','1');}catch(e3){}
 hideLoginScreen();if(typeof go==='function')go('dashboard');toast('Leader masuk sebagai akun pertama.');});})();</script>
 
 <style id="wc-dropdown-style">
-/* All Wave Command dropdowns: small glossy-blur pop-ups, not black native menus */
+/* Semua dropdown Wave Command: pop-up kecil blur glossy, bukan menu native hitam */
 .wc-dd-native{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
 .wc-dd-btn{width:100%;min-height:38px;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:11px;cursor:pointer;text-align:left;font:inherit;color:inherit;
  background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 14px rgba(28,28,30,.06);
