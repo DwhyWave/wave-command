@@ -139,6 +139,16 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void directLogin(String agentId) {
+            runOnUiThread(() -> {
+                Intent i = new Intent(MainActivity.this, AccountActivity.class);
+                i.putExtra("agentId", agentId);
+                i.putExtra("directLogin", true);
+                startActivityForResult(i, REQ_ACCOUNT);
+            });
+        }
+
+        @JavascriptInterface
         public void deleteSessions(String idsJson) {
             try {
                 JSONArray arr = new JSONArray(idsJson);

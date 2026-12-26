@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 - 2026-12-26
+
+- Direct sign-in per agent: sign in inside the isolated profile, session cookie captured automatically and encrypted, login browser cache/history/form cleared, agent session kept.
+
 ## 1.1.9 - 2026-12-26
 
 - Cookie parser accepts a full URL-encoded hatch value and drops other cookie pairs such as wd, in the Leader form, per-agent cookie entry, and the 8-slot template.

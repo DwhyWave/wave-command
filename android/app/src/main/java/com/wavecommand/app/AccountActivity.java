@@ -38,7 +38,7 @@ public class AccountActivity extends Activity {
     private String baseLabel = "Sesi Agen";
     private boolean profileOk = false;
     /** Dibuka sebagai alur login (tambah agen / Leader): kembali otomatis setelah login. */
-    private boolean autoReturn = false;
+    private boolean autoReturn = getIntent().getBooleanExtra("directLogin", false);
     private boolean pageLoaded = false;
     private boolean captured = false;
     private boolean returning = false;
@@ -61,9 +61,23 @@ public class AccountActivity extends Activity {
                             "Login terdeteksi, cookie sesi tersimpan otomatis terenkripsi.",
                             Toast.LENGTH_SHORT).show();
                 }
-                if (present && autoReturn && pageLoaded && !returning) {
-                    returning = true;
-                    handler.postDelayed(AccountActivity.this::finishWithResult, 1200);
+                if (autoReturn && pageLoaded && !returning && web != null) {
+                    web.evaluateJavascript(
+                        "(function(){try{var pw=!!document.querySelector('input[type=\"password\"]');"
+                        + "var c=!!document.querySelector('textarea,[contenteditable=\"true\"]');"
+                        + "return (c&&!pw)?'1':'0';}catch(e){return '0';}})()",
+                        raw -> {
+                            if (raw != null && raw.contains("1") && !returning
+                                    && engine.captureSessionCookie(agentId)) {
+                                returning = true;
+                                engine.markVerified(agentId);
+                                clearLoginBrowserData();
+                                Toast.makeText(AccountActivity.this,
+                                        "Login berhasil, cookie tersimpan, data browser dibersihkan.",
+                                        Toast.LENGTH_SHORT).show();
+                                handler.postDelayed(AccountActivity.this::finishWithResult, 600);
+                            }
+                        });
                 }
             }
             handler.postDelayed(this, 3000);
@@ -79,7 +93,7 @@ public class AccountActivity extends Activity {
         String title = getIntent().getStringExtra("title");
         String agentName = getIntent().getStringExtra("agentName");
         baseLabel = buildLabel(title, agentName);
-        autoReturn = false;
+        autoReturn = getIntent().getBooleanExtra("directLogin", false);
 
         if (!SessionEngine.profilesSupported()) {
             showUnsupported();
@@ -146,11 +160,11 @@ public class AccountActivity extends Activity {
         setContentView(root);
 
         engine.restoreCookie(agentId);
-        if (!engine.hasSession(agentId)) {
+        if (!engine.hasSession(agentId) && !autoReturn) {
             showNoSession();
             return;
         }
-        showStatus("Memuat sesi agen…");
+        showStatus(autoReturn ? "Login langsung: masuk di halaman ini, cookie diambil otomatis lalu data browser dibersihkan." : "Memuat sesi agen…");
         web.loadUrl(SessionEngine.MUSE_URL);
     }
 
@@ -260,6 +274,17 @@ public class AccountActivity extends Activity {
         Toast.makeText(this, "Sesi agen ini dihapus. Login lagi dengan akun tujuan.",
                 Toast.LENGTH_SHORT).show();
         web.loadUrl(SessionEngine.MUSE_URL);
+    }
+
+    /** Bersihkan cache/history/form browser login ini; cookie sesi agen tetap. */
+    private void clearLoginBrowserData() {
+        if (web == null) return;
+        try { web.stopLoading(); } catch (Throwable ignored) {}
+        try { web.clearCache(true); } catch (Throwable ignored) {}
+        try { web.clearHistory(); } catch (Throwable ignored) {}
+        try { web.clearFormData(); } catch (Throwable ignored) {}
+        try { web.clearMatches(); } catch (Throwable ignored) {}
+        flushProfileCookies();
     }
 
     private void flushProfileCookies() {
