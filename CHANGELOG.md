@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.8 - 2026-12-26
+
+- New profile photos for all eight agents including Leader, tab bar stays visible while typing, mention dock above the composer, sheet black frame removed, warning spacing fixed.
+
 ## 1.3.7 - 2026-12-26
 
 - Cleaner settings groups with clear spacing, sheets without the black frame, roomier invite rows.
