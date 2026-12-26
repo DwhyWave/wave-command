@@ -2084,9 +2084,10 @@ openSheet('<h2>Format '+pl.name+'</h2>'
 +'<p class="mut" id="ytHandleError" hidden style="color:var(--red)"></p>'
 +'<div class="yt-actions">'
 +(pid==='youtube'
-?'<button type="button" class="btn soft" onclick="closeSheet();toast(\'Login Google opsional, dilakukan di APK bila mau Analytics pribadi\')">Login Google Opsional</button>'
+?'<button type="button" class="btn soft" onclick="closeSheet();toast(\'Login Google opsional, dilakukan di APK bila mau Analytics pribadi\')">Login Google Opsional</button><button type="button" class="btn soft" onclick="googleSignOut()">Keluar Google</button>'
 :'<button type="button" class="btn soft" onclick="openPlatformLogin(\''+pid+'\')">'+platformIcon(pid)+' Login '+pl.name+'</button>')
 +'<button type="button" class="btn blue" onclick="savePlatformSettings()">Simpan</button></div>');}
+function googleSignOut(){if(window.WaveNative&&WaveNative.firebaseSignOut){WaveNative.firebaseSignOut();toast('Google keluar. Data lokal tetap di HP ini.');closeSheet();}else toast('Belum login Google di APK.');}
 function openFormatYouTube(){openPlatformFormat(activePlatformId(S));}
 function setUploadSchedule(v){if(!validUploadSchedule(v))return;normalizeAutoUploadSettings(S);
 platformCfg(S,activePlatformId(S)).uploadSchedule=v;normalizeAutoUploadSettings(S);
