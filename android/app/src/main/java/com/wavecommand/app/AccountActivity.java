@@ -115,7 +115,14 @@ public class AccountActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 pageLoaded = true;
                 hideStatus();
-                if (profileOk) engine.captureSessionCookie(agentId);
+                if (profileOk) {
+                    engine.captureSessionCookie(agentId);
+                    view.evaluateJavascript(
+                        "(function(){try{var pw=!!document.querySelector('input[type=\"password\"]');"
+                        + "var c=!!document.querySelector('textarea,[contenteditable=\"true\"]');"
+                        + "return (c&&!pw)?'1':'0';}catch(e){return '0';}})()",
+                        raw -> { if (raw != null && raw.contains("1")) engine.markVerified(agentId); });
+                }
                 flushProfileCookies();
                 handler.removeCallbacks(sessionPoll);
                 handler.post(sessionPoll);

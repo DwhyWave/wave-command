@@ -60,25 +60,6 @@ public class MainActivity extends Activity {
     private static final String BRIDGE_JS =
             "(function(){if(window.__wcNative)return;window.__wcNative=1;"
             + "window.wcUsageStatus=function(id){try{return JSON.parse(WaveNative.usageStatus(id));}catch(e){return{source:'waiting-apk'};}};"
-            + "var f=document.getElementById('leader-cookie-form');"
-            + "if(f){f.addEventListener('submit',function(){try{"
-            + "{var box=document.getElementById('leader-cookie');"
-            + "if(box&&box.value.trim())WaveNative.loginCookie('agt_muse_utama',box.value.trim());}"
-            + "}catch(e){}},true);}"
-            // cookieImport HTML baru return id agen (string) bila valid, null bila gagal.
-            // Login native HANYA dibuka untuk id itu dan hanya bila id benar ada di S.agents;
-            // validasi gagal = tidak ada browser, tidak ada sesi untuk agen terakhir yang salah.
-            + "if(typeof cookieImport==='function'&&!cookieImport.__wc){var origImport=cookieImport;"
-            + "cookieImport=function(){var v=document.getElementById('ckVal');"
-            + "var cookie=v?v.value.trim():'';var email=em?em.value.trim():'';"
-            + "var r=origImport.apply(this,arguments);try{"
-            + "if(typeof r==='string'&&r){"
-            + "var agents=(typeof S!=='undefined'&&S.agents)?S.agents:[];"
-            + "var ag=null;for(var i=0;i<agents.length;i++){if(agents[i]&&agents[i].id===r){ag=agents[i];break;}}"
-            + "if(ag){var nm=ag.name||ag.accountName||'';"
-            + "if(cookie)WaveNative.loginCookie(r,cookie);}}"
-            + "}catch(e){}return r;};"
-            + "cookieImport.__wc=1;}"
             + "if(typeof confirmDeleteSession==='function'&&!confirmDeleteSession.__wc){"
             + "var origDel=confirmDeleteSession;"
             + "confirmDeleteSession=function(){try{var ids=(typeof pendingDeleteSessionIds!=='undefined')"
@@ -121,31 +102,33 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public boolean loginCookie(String agentId, String cookie) {
+            if (!SessionEngine.validCookieFormat(cookie)) {
+                runOnUiThread(() -> {
+                    Toast.makeText(MainActivity.this,
+                            "Cookie tidak valid: tempel nilai hatch utuh dari Chrome laptop.",
+                            Toast.LENGTH_LONG).show();
+                    cookieResultToHtml(agentId, 0);
+                });
+                return false;
+            }
             boolean ok = engine.loginWithCookie(agentId, cookie);
             runOnUiThread(() -> {
-                if (ok) {
-                    synchronized (lastAgentIds) {
-                        if (!lastAgentIds.contains(agentId)) lastAgentIds.add(agentId);
-                    }
-                    syncSessionsToHtml();
+                if (!ok) {
+                    Toast.makeText(MainActivity.this,
+                            !SessionEngine.profilesSupported()
+                                    ? "WebView HP ini tidak mendukung profil terisolasi. "
+                                            + "Login dibatalkan agar akun tidak tercampur."
+                                    : "Cookie ditolak, sesi tidak dibuat.",
+                            Toast.LENGTH_LONG).show();
+                    cookieResultToHtml(agentId, 0);
+                    return;
                 }
-                if (ok) {
-                    new Thread(() -> {
-                        int v = engine.verifyCookie(agentId);
-                        runOnUiThread(() -> Toast.makeText(MainActivity.this,
-                                v == 1 ? "Cookie aktif. Sesi agen terhubung."
-                                        : v == 0 ? "Cookie tidak aktif atau salah. Ambil cookie baru dari Chrome laptop, lalu masukkan lagi."
-                                        : "Cookie tersimpan, tapi belum bisa dicek aktif atau tidak. Periksa internet.",
-                                Toast.LENGTH_LONG).show());
-                    }).start();
+                synchronized (lastAgentIds) {
+                    if (!lastAgentIds.contains(agentId)) lastAgentIds.add(agentId);
                 }
                 Toast.makeText(MainActivity.this,
-                        ok ? "Mengecek cookie aktif atau tidak…"
-                                : (!SessionEngine.profilesSupported()
-                                        ? "WebView HP ini tidak mendukung profil terisolasi. "
-                                                + "Login dibatalkan agar akun tidak tercampur."
-                                        : "Cookie kosong, sesi tidak dibuat."),
-                        Toast.LENGTH_LONG).show();
+                        "Mengecek cookie aktif atau tidak\u2026", Toast.LENGTH_LONG).show();
+                probeSession(agentId);
             });
             return ok;
         }
@@ -349,6 +332,98 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void cookieResultToHtml(String agentId, int code) {
+        if (web == null) return;
+        web.evaluateJavascript("window.wcCookieResult&&window.wcCookieResult("
+                + JSONObject.quote(agentId) + "," + code + ");", null);
+    }
+
+    /** Verifikasi sesi dari halaman muse.ai di profil agen: form login = ditolak,
+     *  kotak chat = terhubung. Belum terbukti = belum masuk. */
+    private void probeSession(String agentId) {
+        final android.webkit.WebView probe = new android.webkit.WebView(this);
+        if (!SessionEngine.attachProfile(probe, agentId)) {
+            probe.destroy();
+            cookieResultToHtml(agentId, -1);
+            return;
+        }
+        probe.getSettings().setJavaScriptEnabled(true);
+        probe.getSettings().setDomStorageEnabled(true);
+        final boolean[] done = {false};
+        final int[] tries = {0};
+        final Runnable[] check = new Runnable[1];
+        check[0] = () -> {
+            if (done[0]) return;
+            String js = "(function(){try{"
+                    + "var email=!!document.querySelector('input[type=\"email\"],input[autocomplete=\"username\"],input[placeholder*=\"email\" i],input[placeholder*=\"mobile\" i]');"
+                    + "var pw=!!document.querySelector('input[type=\"password\"]');"
+                    + "var composer=!!document.querySelector('textarea,[contenteditable=\"true\"]');"
+                    + "var signin=false;var els=document.querySelectorAll('button,a,[role=\"button\"]');"
+                    + "for(var i=0;i<els.length&&i<200;i++){var tx=(els[i].innerText||els[i].textContent||'').trim().toLowerCase();"
+                    + "if(tx==='sign in'||tx==='log in'||tx==='login'||tx==='masuk'||tx.indexOf('continue with')===0){signin=true;break;}}"
+                    + "return [email?1:0,pw?1:0,signin?1:0,composer?1:0].join(',');"
+                    + "}catch(e){return '';}})()";
+            probe.evaluateJavascript(js, raw -> {
+                if (done[0]) return;
+                String v = raw == null ? "" : raw.replace("\"", "");
+                String[] parts = v.split(",");
+                if (parts.length == 4) {
+                    boolean loginForm = "1".equals(parts[1])
+                            || ("1".equals(parts[0]) && "1".equals(parts[2]));
+                    boolean composer = "1".equals(parts[3]);
+                    if (loginForm || composer) {
+                        done[0] = true;
+                        if (composer && !loginForm) {
+                            engine.markVerified(agentId);
+                            engine.captureSessionCookie(agentId);
+                            Toast.makeText(this, "Cookie aktif. Sesi agen terhubung.",
+                                    Toast.LENGTH_LONG).show();
+                            cookieResultToHtml(agentId, 1);
+                        } else {
+                            engine.deleteSession(agentId);
+                            Toast.makeText(this,
+                                    "Cookie tidak aktif atau salah. Ambil cookie baru dari Chrome laptop, lalu masukkan lagi.",
+                                    Toast.LENGTH_LONG).show();
+                            cookieResultToHtml(agentId, 0);
+                        }
+                        syncSessionsToHtml();
+                        probe.destroy();
+                        return;
+                    }
+                }
+                if (++tries[0] >= 8) {
+                    done[0] = true;
+                    Toast.makeText(this,
+                            "Cookie belum bisa diverifikasi. Periksa internet, lalu coba lagi.",
+                            Toast.LENGTH_LONG).show();
+                    cookieResultToHtml(agentId, -1);
+                    syncSessionsToHtml();
+                    probe.destroy();
+                } else {
+                    handler.postDelayed(check[0], 1500);
+                }
+            });
+        };
+        probe.setWebViewClient(new android.webkit.WebViewClient() {
+            @Override public void onPageFinished(android.webkit.WebView view, String url) {
+                handler.postDelayed(check[0], 1200);
+            }
+            @Override public void onReceivedError(android.webkit.WebView view,
+                    android.webkit.WebResourceRequest req,
+                    android.webkit.WebResourceError err) {
+                if (req.isForMainFrame() && !done[0]) {
+                    done[0] = true;
+                    cookieResultToHtml(agentId, -1);
+                    probe.destroy();
+                }
+            }
+        });
+        handler.postDelayed(() -> {
+            if (!done[0]) { done[0] = true; cookieResultToHtml(agentId, -1); probe.destroy(); }
+        }, 25000);
+        probe.loadUrl(SessionEngine.MUSE_URL);
+    }
+
     private void openAccount(String agentId, String title, String agentName) {
         Intent i = new Intent(this, AccountActivity.class);
         i.putExtra("agentId", agentId);
@@ -368,7 +443,7 @@ public class MainActivity extends Activity {
                     // (tersimpan terenkripsi Keystore) sebelum lapor status.
                     agents.put(new JSONObject()
                             .put("agentId", id)
-                            .put("sessionPresent", engine.captureSessionCookie(id)));
+                            .put("sessionPresent", engine.captureSessionCookie(id) && engine.isVerified(id)));
                 }
             }
             JSONObject payload = new JSONObject()

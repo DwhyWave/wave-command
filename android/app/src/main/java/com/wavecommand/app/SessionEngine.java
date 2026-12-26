@@ -77,10 +77,27 @@ final class SessionEngine {
      * Cookie dipasang ke profil terisolasi agen ini dan disimpan terenkripsi Keystore.
      * Return false (tanpa menyimpan apa pun) bila profil tidak tersedia.
      */
+    /** Nilai hatch dari tempelan: header hatch=... atau nilai mentah utuh. */
+    static String extractHatch(String raw) {
+        if (raw == null) return "";
+        String v = raw.trim();
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("(?:^|;\\s*)hatch=([^;\\s]+)").matcher(v);
+        return m.find() ? m.group(1) : v;
+    }
+
+    /** Format hatch asli: panjang, ada titik, tanpa spasi, charset cookie. */
+    static boolean validCookieFormat(String raw) {
+        String v = extractHatch(raw);
+        return v.length() >= 64 && v.indexOf('.') > 0
+                && v.matches("[A-Za-z0-9._~%+/=\\-]+");
+    }
+
     boolean loginWithCookie(String agentId, String raw) {
-        if (raw == null || raw.trim().isEmpty()) return false;
+        if (!validCookieFormat(raw)) return false;
         CookieManager cm = cookieManager(agentId);
         if (cm == null) return false;
+        secrets.remove(agentId + "__verified");
         String value = raw.trim();
         cm.setAcceptCookie(true);
         boolean header = value.startsWith("hatch=") || value.contains("; hatch=") || value.contains(";hatch=");
@@ -141,7 +158,7 @@ final class SessionEngine {
         if (cm == null) return false;
         try {
             String c = cm.getCookie(MUSE_URL);
-            if (c == null || !c.contains("hatch=")) return false;
+            if (c == null || !validCookieFormat(c)) return false;
             String stored = secrets.get(agentId);
             if (!c.equals(stored)) secrets.put(agentId, c);
             cm.flush();
@@ -181,8 +198,12 @@ final class SessionEngine {
      * Agen lain aman. TIDAK PERNAH removeAllCookies global: bila profil
      * tidak didukung, tidak ada sesi profil yang perlu dihapus.
      */
+    void markVerified(String agentId) { secrets.put(agentId + "__verified", "1"); }
+    boolean isVerified(String agentId) { return "1".equals(secrets.get(agentId + "__verified")); }
+
     void deleteSession(String agentId) {
         secrets.remove(agentId);
+        secrets.remove(agentId + "__verified");
         if (!profilesSupported()) return;
         try {
             ProfileStore.getInstance().deleteProfile(profileName(agentId));

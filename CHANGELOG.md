@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.8 - 2026-12-26
+
+- Strict cookie validation: a short or malformed cookie is rejected with a clear notice and never signs in.
+- Session proof like Muse Deck: the agent session page is checked on muse.ai; a login page means inactive, a chat composer means active. Status only rises after verification.
+- Usage numbers no longer show before a verified real session; old seeded numbers removed.
+
 ## 1.1.7 - 2026-12-26
 
 - Add all 8 agents in one form: name, preset role, and cookie per slot; empty slots are skipped with per-slot errors.
