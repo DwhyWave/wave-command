@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 - 2026-12-26
+
+- Solid iOS-style surfaces instead of blur, animations off, for low-end performance.
+
 ## 1.4.9 - 2026-12-26
 
 - Heavy effects removed, remaining blur capped at 5px for low-end phones.
