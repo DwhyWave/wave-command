@@ -43,6 +43,7 @@ public class AccountActivity extends Activity {
     private boolean captured = false;
     private boolean returning = false;
     private int stableLoginPolls = 0;
+    private boolean sawComposer = false;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     /**
@@ -65,12 +66,13 @@ public class AccountActivity extends Activity {
                 if (autoReturn && pageLoaded && !returning && web != null) {
                     web.evaluateJavascript(
                         "(function(){try{var pw=!!document.querySelector('input[type=\"password\"]');"
-                        + "var c=!!document.querySelector('textarea,[contenteditable=\"true\"]');"
+                        + "var c=!!document.querySelector('textarea,[contenteditable=\"true\"],[role=\"textbox\"]');"
                         + "return (c&&!pw&&document.readyState==='complete')?'1':'0';}catch(e){return '0';}})()",
                         raw -> {
                             // Wait until post-login page fully rendered: composer
                             // stable across 2 polls (6s) before closing/clearing.
-                            if (raw != null && raw.contains("1")) stableLoginPolls++; else stableLoginPolls = 0;
+                            if (raw != null && raw.contains("1")) { stableLoginPolls++; sawComposer = true; }
+                            else stableLoginPolls = 0;
                             if (stableLoginPolls >= 2 && !returning
                                     && engine.captureSessionCookie(agentId)) {
                                 returning = true;
@@ -84,7 +86,7 @@ public class AccountActivity extends Activity {
                         });
                 }
             }
-            handler.postDelayed(this, 3000);
+            handler.postDelayed(this, 1500);
         }
     };
 
@@ -98,6 +100,11 @@ public class AccountActivity extends Activity {
         String agentName = getIntent().getStringExtra("agentName");
         baseLabel = buildLabel(title, agentName);
         autoReturn = getIntent().getBooleanExtra("directLogin", false);
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    this::onBackPressed);
+        }
 
         if (!SessionEngine.profilesSupported()) {
             showUnsupported();
@@ -137,9 +144,12 @@ public class AccountActivity extends Activity {
                     engine.captureSessionCookie(agentId);
                     view.evaluateJavascript(
                         "(function(){try{var pw=!!document.querySelector('input[type=\"password\"]');"
-                        + "var c=!!document.querySelector('textarea,[contenteditable=\"true\"]');"
+                        + "var c=!!document.querySelector('textarea,[contenteditable=\"true\"],[role=\"textbox\"]');"
                         + "return (c&&!pw)?'1':'0';}catch(e){return '0';}})()",
-                        raw -> { if (raw != null && raw.contains("1")) engine.markVerified(agentId); });
+                        raw -> { if (raw != null && raw.contains("1")) {
+                            sawComposer = true; engine.markVerified(agentId);
+                            engine.captureSessionCookie(agentId);
+                        } });
                 }
                 flushProfileCookies();
                 handler.removeCallbacks(sessionPoll);
@@ -159,6 +169,15 @@ public class AccountActivity extends Activity {
                 return true;
             }
         });
+        // Tombol kembali jelas selalu tampil di atas browser login.
+        Button backBtn = new Button(this);
+        backBtn.setText("\u2039 Kembali ke aplikasi");
+        backBtn.setTextSize(16);
+        backBtn.setAllCaps(false);
+        backBtn.setOnClickListener(v -> onBackPressed());
+        root.addView(backBtn, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(web, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
@@ -300,6 +319,9 @@ public class AccountActivity extends Activity {
     private void finishWithResult() {
         // Ambil cookie sesi profil ini otomatis sebelum kembali ke HTML.
         boolean present = profileOk && engine.captureSessionCookie(agentId);
+        if (present && sawComposer) engine.markVerified(agentId);
+        // Data browser login dibersihkan sebelum keluar; cookie sesi tetap.
+        clearLoginBrowserData();
         flushProfileCookies();
         Intent data = new Intent();
         data.putExtra("agentId", agentId);
@@ -343,9 +365,12 @@ public class AccountActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack();
-        else if (profileOk) finishWithResult();
-        else super.onBackPressed();
+        // Back/gestur selalu keluar ke aplikasi. Riwayat WebView muse.ai
+        // (SPA) tidak pernah ditelusuri mundur: itu yang membuat back
+        // tertahan di browser dan tidak kembali ke aplikasi.
+        if (returning) return;
+        returning = true;
+        finishWithResult();
     }
 
     @Override

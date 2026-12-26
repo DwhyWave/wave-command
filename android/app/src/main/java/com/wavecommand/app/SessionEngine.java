@@ -88,6 +88,20 @@ final class SessionEngine {
         return semi >= 0 ? v.substring(0, semi) : v;
     }
 
+    /**
+     * Cookie sesi muse.ai asli bernama hatch_sess (bukan hatch polos).
+     * Sesi diakui bila header cookie profil ini memuat hatch_sess= atau
+     * hatch= dengan nilai panjang. Tanpa ini login langsung tidak pernah
+     * terdeteksi: capture/hasSession selalu false walau sudah login.
+     */
+    static boolean hasSessionCookie(String header) {
+        if (header == null) return false;
+        String v = header.replaceAll("\\s+", "");
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("(?:^|;)(?:hatch_sess|hatch)=([^;]{32,})").matcher(v);
+        return m.find();
+    }
+
     /** Format hatch asli: panjang, ada titik, tanpa spasi, charset cookie. */
     static boolean validCookieFormat(String raw) {
         String v = extractHatch(raw);
@@ -114,7 +128,7 @@ final class SessionEngine {
         if (cm == null) return -1;
         try {
             String c = cm.getCookie(MUSE_URL);
-            if (c == null || !c.contains("hatch=")) return 0;
+            if (!hasSessionCookie(c)) return 0;
             java.net.HttpURLConnection conn = (java.net.HttpURLConnection)
                     new java.net.URL(MUSE_URL).openConnection();
             conn.setInstanceFollowRedirects(false);
@@ -150,7 +164,7 @@ final class SessionEngine {
         if (cm == null) return false;
         try {
             String c = cm.getCookie(MUSE_URL);
-            if (c == null || !validCookieFormat(c)) return false;
+            if (!hasSessionCookie(c)) return false;
             String stored = secrets.get(agentId);
             if (!c.equals(stored)) secrets.put(agentId, c);
             cm.flush();
@@ -166,7 +180,7 @@ final class SessionEngine {
         if (cm == null) return false;
         try {
             String c = cm.getCookie(MUSE_URL);
-            return c != null && c.contains("hatch=");
+            return hasSessionCookie(c);
         } catch (Throwable t) {
             return false;
         }
