@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2 - 2026-12-26
+
+- Default numbered agent avatars, grouped settings frames for platform, export and import, and other items.
+
 ## 1.4.1 - 2026-12-26
 
 - Design system tokens for radius and spacing, 44dp touch targets, reduced-motion support, following UI UX Pro Max guidelines.
