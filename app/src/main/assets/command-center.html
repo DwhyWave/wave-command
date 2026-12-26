@@ -76,9 +76,9 @@ pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14p
 .task{background:#fff;border-radius:13px;padding:13px;margin-bottom:9px;font-size:14px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.32);display:none;z-index:50}
 .modal.open{display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:24px 18px 34px;animation:up .28s ease}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:24px 18px calc(34px + env(safe-area-inset-bottom));animation:up .28s ease}
 .sheet h2{font-size:20px;letter-spacing:-.02em;margin:0 0 16px}
-@keyframes up{from{transform:translateY(36px);opacity:.5}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(36px)}to{transform:none}}
 @media(min-width:640px){.modal{align-items:center;padding:20px}.sheet{border-radius:22px}}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:100;background:#1c1c1e;color:#fff;
 padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
@@ -628,14 +628,14 @@ button.home-channel:active{transform:scale(.99)}
 
 
   /* realtime @agent tags in the chat room */
-  .mention-pop{display:none;margin:0 2px 8px;padding:6px;border-radius:18px;background:rgba(255,255,255,.92);border:1px solid rgba(60,60,67,.12);box-shadow:0 12px 32px rgba(0,0,0,.14);backdrop-filter:blur(10px)}
+  .mention-pop{display:none;margin:0 2px 8px;padding:6px;border-radius:18px;background:rgba(255,255,255,.97);border:1px solid rgba(60,60,67,.12);box-shadow:0 12px 32px rgba(0,0,0,.14);backdrop-filter:blur(10px)}
   .mention-pop.show{display:block}
   .mention-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:13px;font:inherit;cursor:pointer;color:inherit}
   .mention-opt:active,.mention-opt:hover{background:rgba(10,132,255,.12)}
   .mention-opt .mn{font-weight:800}.mention-opt .mr{font-size:12.5px;opacity:.65}
   .mention{display:inline-block;padding:0 7px;border-radius:999px;background:rgba(10,132,255,.16);color:#0066d6;font-weight:800;white-space:nowrap}
   .msg.me .mention{background:rgba(255,255,255,.28);color:#fff}
-  html[data-wc-theme="dark"] .mention-pop{background:rgba(28,28,30,.94);border-color:rgba(255,255,255,.14)}
+  html[data-wc-theme="dark"] .mention-pop{background:rgba(28,28,30,.97);border-color:rgba(255,255,255,.14)}
   html[data-wc-theme="dark"] .mention{color:#64b5ff}
 
 /* Room: round member stories, horizontal swipe */
@@ -690,7 +690,7 @@ button:active,.rowbtn:active,.quick-actions button:active,.upload-row:active{tra
 /* Pop-up / sheet / backdrop */
 .overlay{transition:opacity .26s var(--wc-ease)!important;will-change:opacity}
 .sheet{transition:transform .30s var(--wc-ease)!important;will-change:transform}
-@keyframes wcUp{from{opacity:.4;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wcUp{from{transform:translateY(26px)}to{transform:translateY(0)}}
 .modal.open .sheet{animation:wcUp .30s var(--wc-ease) both}
 @keyframes wcFade{from{opacity:0}to{opacity:1}}
 .modal.open{animation:wcFade .24s var(--wc-ease) both}
@@ -775,7 +775,7 @@ html[data-wc-theme="dark"] .attach-chip,html[data-wc-theme="dark"] .wc-pref-wind
   html[data-wc-theme="dark"] .group,html[data-wc-theme="dark"] .card,html[data-wc-theme="dark"] .sheet,
   html[data-wc-theme="dark"] .tabbar,html[data-wc-theme="dark"] nav,html[data-wc-theme="dark"] .chat-frame,
   html[data-wc-theme="dark"] .wc-pref-window{backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}}
-html[data-wc-theme="dark"] .wc-pref-list{background:rgba(58,58,60,.55);border-color:rgba(255,255,255,.10)}
+html[data-wc-theme="dark"] .wc-pref-list{background:rgba(58,58,60,.92);border-color:rgba(255,255,255,.10)}
 html[data-wc-theme="dark"] .room-popup{background:#000}
 @media(min-width:900px){html[data-wc-theme="dark"] .room-window{background:var(--surface);border-color:var(--surface-border)}}
 html[data-wc-theme="dark"] input,html[data-wc-theme="dark"] select,html[data-wc-theme="dark"] textarea{
@@ -1319,7 +1319,7 @@ html[data-wc-theme="dark"] .agent-menu-item{background:rgba(44,44,46,.92)}
    no longer re-reads the backdrop behind every card on every frame. */
 @media(max-width:899px){
   *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  nav,.tabbar,.sheet,.wc-pref-window,.toast,.mention-pop,.composer,.reply-bar,.sheet-close{
+  nav,.tabbar,.sheet,.wc-pref-window,.toast,.mention-pop,.composer,.reply-bar,.sheet-close,.wc-dd-pop,.wc-dd-btn,.room-popup{
     -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
   .modal,.overlay,.wc-pref-overlay{
     -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
@@ -1341,7 +1341,9 @@ html[data-wc-theme="dark"] .agent-menu-item{background:rgba(44,44,46,.92)}
 @keyframes pipelineAgentPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.82}}
 @keyframes flash{0%,35%{opacity:.55}100%{opacity:1}}
 .orb{box-shadow:inset 0 -10px 18px rgba(88,80,160,.22),inset 0 10px 16px rgba(255,255,255,.55),0 9px 26px rgba(217,70,160,.42),0 4px 16px rgba(56,189,248,.34)}
-html.wc-paused *,html.wc-paused *::before,html.wc-paused *::after{animation-play-state:paused!important}
+html.wc-paused .orb,html.wc-paused .orb::before,html.wc-paused .pipeline-agent,html.wc-paused .flash{animation-play-state:paused!important}
+html.wc-paused .modal,html.wc-paused .modal .sheet,html.wc-paused .wc-pref-overlay,html.wc-paused .wc-pref-window,html.wc-paused .room-popup{animation-play-state:running!important}
+.modal.open .sheet,.wc-pref-overlay.open .wc-pref-window{opacity:1}
 /* Progress bars animate transform, never layout width. */
 .usage-bar>span,.home-progress>span,.activity-bar>span,.mission-progress>span,.monitor-progress>span{
   width:100%!important;transform-origin:left center;transition:transform .45s var(--wc-ease-out,ease)!important}
@@ -2733,7 +2735,7 @@ app.innerHTML=subNavHtml()+(map[view]||vDashboard)();if(window.wcRefreshLang)win
 if(view==='missions'||view==='missionDetail')requestAnimationFrame(function(){scrollPipeline(document.getElementById('app'));});
 if(view==='discussion'){renderAttachTray();if(replyToId)setReply(replyToId);requestAnimationFrame(function(){markPresenceRun();scrollChatBottom(false);});}}
 function openSheet(html){document.getElementById('sheet').innerHTML='<button type="button" class="sheet-close" onclick="closeSheet()" aria-label="Tutup pop-up">×</button>'+html;
-document.getElementById('modal').classList.add('open');renderYtSync();requestAnimationFrame(function(){scrollPipeline(document.getElementById('sheet'));});}
+document.getElementById('modal').classList.add('open');if(window.wcRefreshLang)window.wcRefreshLang();renderYtSync();requestAnimationFrame(function(){scrollPipeline(document.getElementById('sheet'));});}
 function closeSheet(){document.getElementById('modal').classList.remove('open');}
 document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal')closeSheet();});
 function openHomeDecisions(){var decisions=decisionMissions();
@@ -3164,6 +3166,21 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
     return out;
   }
   Object.assign(DICT,{"Satu-satunya agen awal. Leader / Orkestrator. Agen lain dimasukkan sendiri via cookie dan menunggu sesi APK sampai benar-benar terhubung.":"The only initial agent. Leader / Orchestrator. Other agents are added via cookie and wait for an APK session until truly connected.","Registry awal: 1 agen (Leader). Agen lain dimasukkan sendiri via cookie.":"Initial registry: 1 agent (Leader). Other agents are added via cookie.","Mission tidak ditemukan":"Mission not found","Task tidak ditemukan":"Task not found","Gagal upload — jadwal upload tidak valid":"Upload failed — invalid upload schedule","Upload gagal: jadwal upload tidak valid. Perlu keputusanmu.":"Upload failed: invalid upload schedule. Your decision is needed.","Jadwal upload tidak valid":"Invalid upload schedule","Upload setelah persetujuan manual":"Upload after manual approval","Tidak ada agen tersedia":"No agents available","Mission berhenti: tidak ada agen tersedia. Aktifkan/tambah agen lalu Retry.":"Mission stopped: no agents available. Activate/add an agent, then Retry.","Registry diselaraskan: awal hanya Leader; agen lain via cookie.":"Registry aligned: Leader only at first; other agents via cookie.","Jadwal sinkron direset. Di APK data YouTube diambil sekarang; di HTML angka belum diambil asli.":"Sync schedule reset. In the APK YouTube data is fetched now; in HTML the numbers are not fetched for real yet.","Profil Leader disimpan lokal":"Leader profile saved locally","Profil Leader kembali sinkron akun":"Leader profile synced with the account again","pesan ruang":"room messages","agen mendengarkan":"agents listening","belum ada agen mendengarkan":"no agent listening yet","belum mendengarkan":"not listening yet","Belum terhubung (HTML)":"Not connected (HTML)","Belum terkonfigurasi di APK":"Not configured in the APK","owner belum terdaftar":"owner not registered yet","Terhubung · room":"Connected · room","Terkirim ke roomchat, agen mendengarkan.":"Sent to roomchat, agent is listening.","Terkirim ke roomchat, menunggu agen mendengarkan.":"Sent to roomchat, waiting for an agent to listen.","Gagal mengirim ke roomchat. Agen belum menerima pesan ini, jadi belum ada balasan.":"Failed to send to roomchat. The agent has not received this message, so there is no reply yet.","Roomchat terkonfigurasi, tapi owner Leader belum terdaftar. Agen belum mendengarkan, jadi belum ada balasan.":"Roomchat is configured, but the Leader owner is not registered yet. No agent is listening, so there is no reply yet.","Roomchat belum terhubung. Agen belum mendengarkan, jadi belum ada balasan.":"Roomchat is not connected yet. No agent is listening, so there is no reply yet.","menunggu sesi APK":"waiting for APK session","terhubung nyata":"really connected","Tersimpan di APK — kosongkan bila tidak diganti":"Saved in the APK — leave empty to keep it","Belum terhubung (HTML) — roomchat hanya bisa dikonfigurasi di APK.":"Not connected (HTML) — roomchat can only be configured in the APK.","Belum terhubung (HTML) — undangan roomchat hanya bisa dibuat di APK.":"Not connected (HTML) — roomchat invites can only be created in the APK.","Belum ada setup undangan untuk disalin.":"No invite setup to copy yet.","Tulis pesan ke ruang diskusi":"Write a message to the discussion room","Pengaturan disimpan":"Settings saved","Agen email & password":"Email & password agent","Sesi akun terpilih dihapus. Leader tetap masuk.":"Selected account sessions deleted. Leader stays signed in.","Perlu keputusan":"Decision needed","Belum ada task tercatat untuk agen ini.":"No tasks recorded for this agent yet.","Belum ada mission yang sedang dikerjakan agen ini.":"No mission is being worked on by this agent yet.","Judul dan URL YouTube wajib diisi.":"YouTube title and URL are required.","Konten terupload dicatat.":"Uploaded content recorded.","Mission tanpa nama":"Untitled mission","Mission tersimpan":"Mission saved","Hapus mission ini beserta task-nya?":"Delete this mission and its tasks?","Mission berhenti":"Mission stopped","Lihat pesan asal":"View original message","Mission aktif, buka tab Mission":"Active mission, open the Mission tab","Deliverable terakhir, buka detail":"Latest deliverable, open details","Belum ada deliverable, buka Mission":"No deliverable yet, open Mission","agen · Leader bekerja ·":"agents · Leader working ·","mission terupload":"missions uploaded","mission langsung terupload terjadwal.":"missions directly uploaded as scheduled.","views/hari":"views/day","evaluasi":"evaluation","belum ada":"none yet","Agen:":"Agent:"});
+  Object.assign(DICT,{
+    "Tambah Agen":"Add Agent","Nama agen":"Agent name","Peran / kemampuan":"Role / capability",
+    "Cookie akunmu sendiri":"Your own account cookie","Tempel cookie di sini":"Paste the cookie here",
+    "Password akun Muse":"Muse account password","Email dan password wajib diisi.":"Email and password are required.",
+    "Pilihan cara masuk agen":"Agent sign-in method options","Tutup pop-up":"Close pop-up",
+    "Masukkan akun Muse lainmu sendiri. Pilih cookie atau email & password, satu akun untuk satu agen terisolasi.":"Add your other Muse accounts yourself. Choose cookie or email & password, one account for one isolated agent.",
+    "Cara ambil cookie":"How to get the cookie",
+    "Di Chrome laptop, login muse.ai lalu tekan F12 → Application → Cookies → https://muse.ai → klik baris hatch → klik kotak Cookie Value → Ctrl+A lalu Ctrl+C. Tempel utuh di sini. Jangan screenshot cookie dan jangan tempel di chat.":"In Chrome on your laptop, sign in to muse.ai, then press F12 → Application → Cookies → https://muse.ai → click the hatch row → click the Cookie Value box → Ctrl+A then Ctrl+C. Paste it here in full. Do not screenshot the cookie and do not paste it in chat.",
+    "Di HTML ini cookie dan password":"In this HTML, the cookie and password",
+    "langsung dibuang dan tidak disimpan":"are discarded immediately and never stored",
+    ". Di APK, keduanya terenkripsi Android Keystore hanya di HP ini. Agen baru berlabel":". In the APK, both are encrypted with Android Keystore only on this phone. The new agent is labeled",
+    "Menunggu sesi APK":"Waiting for APK session",
+    ", belum terhubung nyata. Jangan bagikan cookie atau password ke siapa pun.":", not really connected yet. Never share your cookie or password with anyone.",
+    "Di HTML cookie dan password langsung dibuang dan tidak disimpan. Di APK keduanya terenkripsi Android Keystore hanya di HP ini dan sesinya tersimpan di profil terisolasi. Agen lain juga bisa masuk via cookie atau email & password.":"In this HTML, the cookie and password are discarded immediately and never stored. In the APK, both are encrypted with Android Keystore only on this phone and the session stays in an isolated profile. Other agents can also sign in via cookie or email & password."
+  });
   var PHRASES=Object.keys(DICT).filter(function(k){return k.length>6&&DICT[k].length>6;}).sort(function(a,b){return b.length-a.length;});
   function phraseTranslate(s){
     var out=s, saved=[];
@@ -3327,13 +3344,13 @@ hideLoginScreen();if(typeof go==='function')go('dashboard');toast('Leader masuk 
 /* All Wave Command dropdowns: small glossy-blur pop-ups, not black native menus */
 .wc-dd-native{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
 .wc-dd-btn{width:100%;min-height:38px;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:11px;cursor:pointer;text-align:left;font:inherit;color:inherit;
- background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 14px rgba(28,28,30,.06);
+ background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 14px rgba(28,28,30,.06);
  backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35);transition:transform .16s ease,background .16s ease}
 .wc-dd-btn:active{transform:scale(.985)}
 .wc-dd-btn .wc-dd-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wc-dd-btn .wc-dd-chev{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#636366;background:rgba(120,120,128,.13)}
 .wc-dd-pop{position:fixed;z-index:99999;box-sizing:border-box;max-height:min(58dvh,430px);overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:18px;
- color:#1c1c1e;background:rgba(250,250,252,.72);border:1px solid rgba(255,255,255,.78);
+ color:#1c1c1e;background:rgba(250,250,252,.97);border:1px solid rgba(255,255,255,.78);
  box-shadow:0 22px 55px rgba(28,28,30,.22),inset 0 1px 0 rgba(255,255,255,.85);
  backdrop-filter:blur(22px) saturate(1.55);-webkit-backdrop-filter:blur(22px) saturate(1.55);
  opacity:0;transform:translateY(-5px) scale(.985);transform-origin:top center;transition:opacity .16s ease,transform .16s ease}
@@ -3347,7 +3364,7 @@ hideLoginScreen();if(typeof go==='function')go('dashboard');toast('Leader masuk 
 .wc-dd-sep{height:1px;margin:0 10px;background:rgba(60,60,67,.10)}
 html[data-wc-theme="dark"] .wc-dd-btn{color:#f5f5f7;background:rgba(58,58,60,.55);border-color:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 18px rgba(0,0,0,.22)}
 html[data-wc-theme="dark"] .wc-dd-btn .wc-dd-chev{color:#d1d1d6;background:rgba(255,255,255,.11)}
-html[data-wc-theme="dark"] .wc-dd-pop{color:#f5f5f7;background:rgba(38,38,42,.68);border-color:rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.16)}
+html[data-wc-theme="dark"] .wc-dd-pop{color:#f5f5f7;background:rgba(38,38,42,.97);border-color:rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.16)}
 html[data-wc-theme="dark"] .wc-dd-opt:active,html[data-wc-theme="dark"] .wc-dd-opt.sel{background:rgba(10,132,255,.20)}
 html[data-wc-theme="dark"] .wc-dd-radio{border-color:rgba(235,235,245,.48)}
 html[data-wc-theme="dark"] .wc-dd-sep{background:rgba(255,255,255,.10)}
@@ -3376,10 +3393,14 @@ html[data-wc-theme="dark"] .wc-dd-sep{background:rgba(255,255,255,.10)}
     if(!openPop||!openBtn)return;
     var r=openBtn.getBoundingClientRect(),w=Math.min(Math.max(r.width,220),window.innerWidth-24);
     openPop.style.width=w+"px";
-    var h=openPop.offsetHeight,top=r.bottom+7;
-    if(top+h>window.innerHeight-12&&r.top-h-7>8)top=r.top-h-7;
+    var below=window.innerHeight-r.bottom-19,above=r.top-19;
+    var room=Math.max(below,above);
+    openPop.style.maxHeight=Math.max(120,Math.min(430,window.innerHeight*0.58,room))+"px";
+    var h=openPop.offsetHeight,top;
+    if(below>=above||h<=below)top=r.bottom+7;else top=r.top-h-7;
+    top=Math.max(8,Math.min(top,window.innerHeight-h-8));
     openPop.style.left=Math.max(12,Math.min(r.left,window.innerWidth-w-12))+"px";
-    openPop.style.top=Math.max(8,top)+"px";
+    openPop.style.top=top+"px";
   }
   function open(sel,btn){
     if(openSel===sel){close();return;}
@@ -3433,7 +3454,7 @@ html[data-wc-theme="dark"] .wc-dd-sep{background:rgba(255,255,255,.10)}
   },true);
   document.addEventListener("keydown",function(ev){if(ev.key==="Escape")close();});
   window.addEventListener("resize",place);
-  window.addEventListener("scroll",function(){if(openPop)place();},true);
+  window.addEventListener("scroll",function(ev){if(!openPop)return;if(openPop.contains(ev.target))return;close();},true);
   scan(document);
   if(window.MutationObserver){
     new MutationObserver(function(muts){
