@@ -237,6 +237,13 @@ final class SessionEngine {
     void markVerified(String agentId) { secrets.put(agentId + "__verified", "1"); }
     boolean isVerified(String agentId) { return "1".equals(secrets.get(agentId + "__verified")); }
 
+    /** Header cookie sesi agen ini untuk ekspor cadangan. Null bila belum ada sesi. */
+    String exportCookie(String agentId) {
+        captureSessionCookie(agentId);
+        String v = secrets.get(agentId);
+        return hasSessionCookie(v) ? v : null;
+    }
+
     void deleteSession(String agentId) {
         secrets.remove(agentId);
         secrets.remove(agentId + "__verified");

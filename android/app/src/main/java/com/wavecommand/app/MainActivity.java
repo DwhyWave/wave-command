@@ -143,6 +143,41 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void exportCookie(String agentId, String agentName) {
+            runOnUiThread(() -> {
+                String cookie = engine.exportCookie(agentId);
+                if (cookie == null) {
+                    Toast.makeText(MainActivity.this,
+                            "Belum ada sesi cookie untuk agen ini.", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                String safe = (agentName == null ? "agent" : agentName)
+                        .replaceAll("[^A-Za-z0-9_-]", "_");
+                String fileName = "WaveCommand-" + safe + "-cookie.txt";
+                try {
+                    android.content.ContentValues cv = new android.content.ContentValues();
+                    cv.put(android.provider.MediaStore.Downloads.DISPLAY_NAME, fileName);
+                    cv.put(android.provider.MediaStore.Downloads.MIME_TYPE, "text/plain");
+                    cv.put(android.provider.MediaStore.Downloads.RELATIVE_PATH,
+                            android.os.Environment.DIRECTORY_DOWNLOADS);
+                    Uri uri = getContentResolver().insert(
+                            android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                    if (uri == null) throw new Exception("no uri");
+                    try (java.io.OutputStream os = getContentResolver().openOutputStream(uri)) {
+                        os.write(cookie.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    }
+                    Toast.makeText(MainActivity.this,
+                            "Cookie tersimpan di Download/" + fileName
+                                    + ". File ini rahasia seperti password, jangan dibagikan.",
+                            Toast.LENGTH_LONG).show();
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this,
+                            "Ekspor cookie gagal: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
         public void openAccount(String agentId) {
             runOnUiThread(() -> MainActivity.this.openAccount(agentId, "Sesi Agen", null));
         }

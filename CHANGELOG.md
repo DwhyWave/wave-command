@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.9 - 2026-12-26
+
+- Export Cookie in each agent menu: saves that agent session cookie header to Downloads as a backup file, with a warning that the file is secret like a password.
+
 ## 1.2.8 - 2026-12-26
 
 - Roomchat invite setup now includes the download command for the agent script, so invited agents can actually join and listen.
