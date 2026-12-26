@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.5 - 2026-12-26
+
+- Fix blank screen from an unescaped quote in the composer focus handler; all scripts syntax-checked.
+
 ## 1.3.4 - 2026-12-26
 
 - Room chat gets more space: compact member strip, header and tab bar hide while typing, mention picker is a smooth floating dock that follows the app theme.
