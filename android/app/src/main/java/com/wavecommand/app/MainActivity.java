@@ -62,28 +62,21 @@ public class MainActivity extends Activity {
             + "window.wcUsageStatus=function(id){try{return JSON.parse(WaveNative.usageStatus(id));}catch(e){return{source:'waiting-apk'};}};"
             + "var f=document.getElementById('leader-cookie-form');"
             + "if(f){f.addEventListener('submit',function(){try{"
-            + "var m=document.querySelector('[data-login-method][aria-pressed=\"true\"]');"
-            + "var method=m?m.dataset.loginMethod:'cookie';"
-            + "if(method==='email'){var em=document.getElementById('leader-email');"
-            + "if(em&&em.value.trim())WaveNative.openEmailLogin('agt_muse_utama',em.value.trim(),'Leader');}"
-            + "else{var box=document.getElementById('leader-cookie');"
+            + "{var box=document.getElementById('leader-cookie');"
             + "if(box&&box.value.trim())WaveNative.loginCookie('agt_muse_utama',box.value.trim());}"
             + "}catch(e){}},true);}"
             // cookieImport HTML baru return id agen (string) bila valid, null bila gagal.
             // Login native HANYA dibuka untuk id itu dan hanya bila id benar ada di S.agents;
             // validasi gagal = tidak ada browser, tidak ada sesi untuk agen terakhir yang salah.
             + "if(typeof cookieImport==='function'&&!cookieImport.__wc){var origImport=cookieImport;"
-            + "cookieImport=function(){var v=document.getElementById('ckVal');var em=document.getElementById('ckEmail');"
-            + "var mb=document.querySelector('[data-agent-method][aria-pressed=\"true\"]');"
-            + "var method=mb?mb.dataset.agentMethod:'cookie';"
+            + "cookieImport=function(){var v=document.getElementById('ckVal');"
             + "var cookie=v?v.value.trim():'';var email=em?em.value.trim():'';"
             + "var r=origImport.apply(this,arguments);try{"
             + "if(typeof r==='string'&&r){"
             + "var agents=(typeof S!=='undefined'&&S.agents)?S.agents:[];"
             + "var ag=null;for(var i=0;i<agents.length;i++){if(agents[i]&&agents[i].id===r){ag=agents[i];break;}}"
             + "if(ag){var nm=ag.name||ag.accountName||'';"
-            + "if(method==='email'&&email)WaveNative.openEmailLogin(r,email,nm);"
-            + "else if(cookie)WaveNative.loginCookie(r,cookie);}}"
+            + "if(cookie)WaveNative.loginCookie(r,cookie);}}"
             + "}catch(e){}return r;};"
             + "cookieImport.__wc=1;}"
             + "if(typeof confirmDeleteSession==='function'&&!confirmDeleteSession.__wc){"
@@ -148,15 +141,8 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void openEmailLogin(String agentId, String email, String name) {
-            // Password tidak diterima/disimpan aplikasi: login di halaman muse.ai
-            // dalam profil terisolasi agen ini (termasuk kode & lupa password).
-            runOnUiThread(() -> MainActivity.this.openAccount(agentId, "Login Agen", email, name));
-        }
-
-        @JavascriptInterface
         public void openAccount(String agentId) {
-            runOnUiThread(() -> MainActivity.this.openAccount(agentId, "Sesi Agen", null, null));
+            runOnUiThread(() -> MainActivity.this.openAccount(agentId, "Sesi Agen", null));
         }
 
         @JavascriptInterface
@@ -353,11 +339,10 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void openAccount(String agentId, String title, String email, String agentName) {
+    private void openAccount(String agentId, String title, String agentName) {
         Intent i = new Intent(this, AccountActivity.class);
         i.putExtra("agentId", agentId);
         i.putExtra("title", title);
-        if (email != null) i.putExtra("email", email);
         if (agentName != null) i.putExtra("agentName", agentName);
         startActivityForResult(i, REQ_ACCOUNT);
     }

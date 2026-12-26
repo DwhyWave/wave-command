@@ -23,8 +23,8 @@ import android.widget.Toast;
 
 /**
  * Layar sesi satu akun Muse di profil WebView terisolasi agen ini.
- * Login email & password / kode / lupa password terjadi di halaman muse.ai
- * di dalam aplikasi; password tidak pernah disimpan aplikasi.
+ * Login hanya lewat cookie: tanpa sesi cookie, muse.ai tidak dimuat
+ * (halaman login email tidak pernah ditampilkan), status jujur + Kembali.
  *
  * Fail-closed: bila profil terisolasi tidak bisa dipasang, muse.ai TIDAK
  * dimuat sama sekali — layar pesan + tombol Kembali, agar akun tidak tercampur.
@@ -46,7 +46,7 @@ public class AccountActivity extends Activity {
 
     /**
      * Polling ringan: begitu cookie hatch= muncul di profil terisolasi ini
-     * (login email/password berhasil), cookie otomatis diambil + disimpan
+     * (sesi cookie terdeteksi), cookie otomatis diambil + disimpan
      * terenkripsi Keystore. Alur login lalu kembali sendiri ke aplikasi
      * utama agar status agen naik Terhubung Nyata; Buka Sesi tetap di sini.
      */
@@ -77,11 +77,9 @@ public class AccountActivity extends Activity {
         agentId = getIntent().getStringExtra("agentId");
         if (agentId == null) agentId = "agt_muse_utama";
         String title = getIntent().getStringExtra("title");
-        String email = getIntent().getStringExtra("email");
         String agentName = getIntent().getStringExtra("agentName");
-        baseLabel = buildLabel(title, agentName, email);
-        autoReturn = (email != null && !email.trim().isEmpty())
-                || (title != null && title.startsWith("Login"));
+        baseLabel = buildLabel(title, agentName);
+        autoReturn = false;
 
         if (!SessionEngine.profilesSupported()) {
             showUnsupported();
@@ -89,6 +87,7 @@ public class AccountActivity extends Activity {
         }
 
         LinearLayout root = new LinearLayout(this);
+        rootLayout = root;
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.parseColor("#f2f2f7"));
 
@@ -115,12 +114,14 @@ public class AccountActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 pageLoaded = true;
+                hideStatus();
                 if (profileOk) engine.captureSessionCookie(agentId);
                 flushProfileCookies();
                 handler.removeCallbacks(sessionPoll);
                 handler.post(sessionPoll);
             }
         });
+        webClientErrors();
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
@@ -138,15 +139,65 @@ public class AccountActivity extends Activity {
         setContentView(root);
 
         engine.restoreCookie(agentId);
+        if (!engine.hasSession(agentId)) {
+            showNoSession();
+            return;
+        }
+        showStatus("Memuat sesi agen…");
         web.loadUrl(SessionEngine.MUSE_URL);
     }
 
-    private static String buildLabel(String title, String agentName, String email) {
+    private TextView statusView;
+    private LinearLayout rootLayout;
+    private void showStatus(String text) {
+        if (rootLayout == null) return;
+        if (statusView == null) {
+            statusView = new TextView(this);
+            statusView.setTextSize(15);
+            statusView.setTextColor(Color.parseColor("#1c1c1e"));
+            statusView.setGravity(Gravity.CENTER);
+            int pad = (int) (20 * getResources().getDisplayMetrics().density);
+            statusView.setPadding(pad, pad, pad, pad);
+            rootLayout.addView(statusView, 0);
+        }
+        statusView.setText(text);
+        statusView.setVisibility(android.view.View.VISIBLE);
+    }
+    private void hideStatus() {
+        if (statusView != null) statusView.setVisibility(android.view.View.GONE);
+    }
+    private void webClientErrors() {
+        // Error muat halaman: status jujur + jalan kembali, bukan layar putih.
+        handler.postDelayed(() -> {
+            if (!pageLoaded && web != null) {
+                showStatus("Sesi belum termuat. Periksa internet, lalu kembali dan coba Buka Sesi lagi.");
+            }
+        }, 20000);
+    }
+    private void showNoSession() {
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setGravity(Gravity.CENTER);
+        root.setBackgroundColor(Color.parseColor("#f2f2f7"));
+        int pad = (int) (24 * getResources().getDisplayMetrics().density);
+        root.setPadding(pad, pad, pad, pad);
+        TextView msg = new TextView(this);
+        msg.setText("Belum ada sesi cookie untuk agen ini.\n\n"
+                + "Login hanya lewat cookie: kembali, buka Menu agen, "
+                + "lalu masukkan cookie akunnya.");
+        msg.setTextSize(16);
+        msg.setTextColor(Color.parseColor("#1c1c1e"));
+        msg.setGravity(Gravity.CENTER);
+        Button back = new Button(this);
+        back.setText("Kembali");
+        back.setOnClickListener(v -> finishWithResult());
+        root.addView(msg);
+        root.addView(back);
+        setContentView(root);
+    }
+    private static String buildLabel(String title, String agentName) {
         String name = agentName != null && !agentName.trim().isEmpty() ? agentName.trim() : null;
-        String mail = email != null && !email.trim().isEmpty() ? email.trim() : null;
-        if (name != null && mail != null) return "Login " + name + " · " + mail;
-        if (name != null) return "Login " + name + " · sesi terisolasi";
-        if (mail != null) return "Login · " + mail;
+        if (name != null) return "Sesi " + name + " · cookie terisolasi";
         return (title != null && !title.isEmpty() ? title : "Sesi Agen") + " · sesi terisolasi";
     }
 
