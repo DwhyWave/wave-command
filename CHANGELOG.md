@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.9 - 2026-12-26
+
+- Cookie parser accepts a full URL-encoded hatch value and drops other cookie pairs such as wd, in the Leader form, per-agent cookie entry, and the 8-slot template.
+
 ## 1.1.8 - 2026-12-26
 
 - Strict cookie validation: a short or malformed cookie is rejected with a clear notice and never signs in.

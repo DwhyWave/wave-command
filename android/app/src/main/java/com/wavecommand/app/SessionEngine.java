@@ -80,10 +80,12 @@ final class SessionEngine {
     /** Nilai hatch dari tempelan: header hatch=... atau nilai mentah utuh. */
     static String extractHatch(String raw) {
         if (raw == null) return "";
-        String v = raw.trim();
+        String v = raw.replaceAll("\\s+", "");
         java.util.regex.Matcher m = java.util.regex.Pattern
-                .compile("(?:^|;\\s*)hatch=([^;\\s]+)").matcher(v);
-        return m.find() ? m.group(1) : v;
+                .compile("(?:^|;)hatch=([^;]+)").matcher(v);
+        if (m.find()) return m.group(1);
+        int semi = v.indexOf(';');
+        return semi >= 0 ? v.substring(0, semi) : v;
     }
 
     /** Format hatch asli: panjang, ada titik, tanpa spasi, charset cookie. */
@@ -98,19 +100,9 @@ final class SessionEngine {
         CookieManager cm = cookieManager(agentId);
         if (cm == null) return false;
         secrets.remove(agentId + "__verified");
-        String value = raw.trim();
+        String value = extractHatch(raw);
         cm.setAcceptCookie(true);
-        boolean header = value.startsWith("hatch=") || value.contains("; hatch=") || value.contains(";hatch=");
-        if (header) {
-            for (String part : value.split(";")) {
-                String pair = part.trim();
-                if (pair.startsWith("hatch=")) {
-                    cm.setCookie(MUSE_URL, pair + "; Domain=.muse.ai; Path=/; Secure; HttpOnly");
-                }
-            }
-        } else {
-            cm.setCookie(MUSE_URL, "hatch=" + value + "; Domain=.muse.ai; Path=/; Secure; HttpOnly");
-        }
+        cm.setCookie(MUSE_URL, "hatch=" + value + "; Domain=.muse.ai; Path=/; Secure; HttpOnly");
         cm.flush();
         secrets.put(agentId, value);
         return true;
