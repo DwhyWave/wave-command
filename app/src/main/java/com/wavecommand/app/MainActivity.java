@@ -1,0 +1,597 @@
+package com.wavecommand.app;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialException;
+
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Wave Command versi Muse, dibangun dari nol.
+ * UI utama persis command-center.html terbaru yang tertanam sebagai aset;
+ * mesin sesi akun terisolasi ditulis sendiri (SessionEngine).
+ */
+public class MainActivity extends Activity {
+    private static final int REQ_ACCOUNT = 91;
+
+    private WebView web;
+    private ValueCallback<Uri[]> fileCallback;
+    private SessionEngine engine;
+    private FirebaseClient firebase;
+    private RoomchatClient room;
+    /** Daftar id agen terakhir dari HTML (bridge syncSessions), untuk balas status sesi. */
+    private final List<String> lastAgentIds = new ArrayList<>();
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private boolean roomPollInFlight = false;
+
+    private static final String BRIDGE_JS =
+            "(function(){if(window.__wcNative)return;window.__wcNative=1;"
+            + "window.wcUsageStatus=function(id){try{return JSON.parse(WaveNative.usageStatus(id));}catch(e){return{source:'waiting-apk'};}};"
+            + "var f=document.getElementById('leader-cookie-form');"
+            + "if(f){f.addEventListener('submit',function(){try{"
+            + "var m=document.querySelector('[data-login-method][aria-pressed=\"true\"]');"
+            + "var method=m?m.dataset.loginMethod:'cookie';"
+            + "if(method==='email'){var em=document.getElementById('leader-email');"
+            + "if(em&&em.value.trim())WaveNative.openEmailLogin('agt_muse_utama',em.value.trim(),'Leader');}"
+            + "else{var box=document.getElementById('leader-cookie');"
+            + "if(box&&box.value.trim())WaveNative.loginCookie('agt_muse_utama',box.value.trim());}"
+            + "}catch(e){}},true);}"
+            // cookieImport HTML baru return id agen (string) bila valid, null bila gagal.
+            // Login native HANYA dibuka untuk id itu dan hanya bila id benar ada di S.agents;
+            // validasi gagal = tidak ada browser, tidak ada sesi untuk agen terakhir yang salah.
+            + "if(typeof cookieImport==='function'&&!cookieImport.__wc){var origImport=cookieImport;"
+            + "cookieImport=function(){var v=document.getElementById('ckVal');var em=document.getElementById('ckEmail');"
+            + "var mb=document.querySelector('[data-agent-method][aria-pressed=\"true\"]');"
+            + "var method=mb?mb.dataset.agentMethod:'cookie';"
+            + "var cookie=v?v.value.trim():'';var email=em?em.value.trim():'';"
+            + "var r=origImport.apply(this,arguments);try{"
+            + "if(typeof r==='string'&&r){"
+            + "var agents=(typeof S!=='undefined'&&S.agents)?S.agents:[];"
+            + "var ag=null;for(var i=0;i<agents.length;i++){if(agents[i]&&agents[i].id===r){ag=agents[i];break;}}"
+            + "if(ag){var nm=ag.name||ag.accountName||'';"
+            + "if(method==='email'&&email)WaveNative.openEmailLogin(r,email,nm);"
+            + "else if(cookie)WaveNative.loginCookie(r,cookie);}}"
+            + "}catch(e){}return r;};"
+            + "cookieImport.__wc=1;}"
+            + "if(typeof confirmDeleteSession==='function'&&!confirmDeleteSession.__wc){"
+            + "var origDel=confirmDeleteSession;"
+            + "confirmDeleteSession=function(){try{var ids=(typeof pendingDeleteSessionIds!=='undefined')"
+            + "?pendingDeleteSessionIds.slice():[];"
+            + "if(ids.length)WaveNative.deleteSessions(JSON.stringify(ids));}catch(e){}"
+            + "return origDel.apply(this,arguments);};confirmDeleteSession.__wc=1;}"
+            // Firestore HANYA sinkron YouTube: format, upload otomatis, jadwal,
+            // evaluasi topik, channel/handle, dan konten terupload. Bukan mission/agen/rahasia.
+            + "window.wcYouTubeSubset=function(){var c=(S.channels&&S.channels[0])||{};"
+            + "return{youtube:{format:S.settings.youtubeFormat,autoUpload:S.settings.autoUpload,"
+            + "uploadSchedule:S.settings.uploadSchedule,topicEvaluation:S.settings.topicEvaluation,"
+            + "channel:{name:c.name,handle:c.handle,url:c.url},uploads:S.uploads||[]}};};"
+            + "if(typeof save==='function'&&!save.__wc){var origSave=save;var wcSyncTimer=null;"
+            + "save=function(){var r=origSave.apply(this,arguments);try{"
+            + "var st=JSON.parse(WaveNative.firebaseStatus());"
+            + "if(st.configured&&st.signedIn&&typeof S!=='undefined'){"
+            + "clearTimeout(wcSyncTimer);wcSyncTimer=setTimeout(function(){"
+            + "try{WaveNative.syncFirestore(JSON.stringify(window.wcYouTubeSubset()));}catch(e){}},1500);}}catch(e){}"
+            + "return r;};save.__wc=1;}"
+            // Tombol Login Google di Format YouTube -> Firebase Auth ala Voice Aura.
+            + "function wcHookGoogleBtn(){document.querySelectorAll('button').forEach(function(b){"
+            + "if(b.__wcGoogle)return;var t=(b.textContent||'').trim();"
+            + "if(t.indexOf('Login Google')===0||t.indexOf('Google Sign-In')>=0){b.__wcGoogle=1;"
+            + "try{var st=JSON.parse(WaveNative.firebaseStatus());"
+            + "b.textContent=st.signedIn?'Google Terhubung · Sinkron YouTube':'Login Google';}catch(e){}"
+            + "b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();"
+            + "try{WaveNative.googleSignInPrompt();}catch(e){}},true);}});}"
+            + "wcHookGoogleBtn();new MutationObserver(wcHookGoogleBtn)"
+            + ".observe(document.body,{childList:true,subtree:true});"
+            // Daftarkan id agen ke native agar status sesi bisa dibalas kapan pun.
+            + "try{if(typeof S!=='undefined'&&S.agents){"
+            + "WaveNative.syncSessions(JSON.stringify(S.agents.map(function(a){return a.id;})));}}catch(e){}"
+            + "})();";
+
+    public class Bridge {
+        @JavascriptInterface
+        public boolean loginCookie(String agentId, String cookie) {
+            boolean ok = engine.loginWithCookie(agentId, cookie);
+            runOnUiThread(() -> {
+                if (ok) {
+                    synchronized (lastAgentIds) {
+                        if (!lastAgentIds.contains(agentId)) lastAgentIds.add(agentId);
+                    }
+                    syncSessionsToHtml();
+                }
+                Toast.makeText(MainActivity.this,
+                        ok ? "Sesi agen tersimpan terisolasi di HP ini."
+                                : (!SessionEngine.profilesSupported()
+                                        ? "WebView HP ini tidak mendukung profil terisolasi. "
+                                                + "Login dibatalkan agar akun tidak tercampur."
+                                        : "Cookie kosong, sesi tidak dibuat."),
+                        Toast.LENGTH_LONG).show();
+            });
+            return ok;
+        }
+
+        @JavascriptInterface
+        public void openEmailLogin(String agentId, String email, String name) {
+            // Password tidak diterima/disimpan aplikasi: login di halaman muse.ai
+            // dalam profil terisolasi agen ini (termasuk kode & lupa password).
+            runOnUiThread(() -> MainActivity.this.openAccount(agentId, "Login Agen", email, name));
+        }
+
+        @JavascriptInterface
+        public void openAccount(String agentId) {
+            runOnUiThread(() -> MainActivity.this.openAccount(agentId, "Sesi Agen", null, null));
+        }
+
+        @JavascriptInterface
+        public void deleteSessions(String idsJson) {
+            try {
+                JSONArray arr = new JSONArray(idsJson);
+                for (int i = 0; i < arr.length(); i++) {
+                    engine.deleteSession(arr.optString(i));
+                }
+            } catch (Exception ignored) {
+            }
+            runOnUiThread(() -> syncSessionsToHtml());
+        }
+
+        @JavascriptInterface
+        public String usageStatus(String agentId) {
+            return engine.usageStatusJson(agentId);
+        }
+
+        @JavascriptInterface
+        public boolean hasSession(String agentId) {
+            return engine.hasSession(agentId);
+        }
+
+        /**
+         * HTML mendaftarkan daftar id agen; native simpan lalu langsung balas
+         * window.wcSyncSessions({profilesSupported, agents:[{agentId,sessionPresent}]}).
+         */
+        @JavascriptInterface
+        public void syncSessions(String idsJson) {
+            List<String> ids = new ArrayList<>();
+            try {
+                JSONArray arr = new JSONArray(idsJson);
+                for (int i = 0; i < arr.length(); i++) {
+                    Object o = arr.opt(i);
+                    String id = o instanceof JSONObject
+                            ? ((JSONObject) o).optString("id", "")
+                            : arr.optString(i, "");
+                    if (!id.isEmpty()) ids.add(id);
+                }
+            } catch (Exception ignored) {
+            }
+            synchronized (lastAgentIds) {
+                lastAgentIds.clear();
+                lastAgentIds.addAll(ids);
+            }
+            runOnUiThread(() -> syncSessionsToHtml());
+        }
+
+        // Login Google Firebase Auth + Firestore. Cookie/password tidak masuk Firestore.
+        @JavascriptInterface
+        public String firebaseStatus() {
+            return firebase.statusJson();
+        }
+
+        /** Tombol Login Google di sheet Format YouTube (ala Voice Aura). */
+        @JavascriptInterface
+        public void googleSignInPrompt() {
+            runOnUiThread(() -> {
+                if (!firebase.configured()) {
+                    Toast.makeText(MainActivity.this,
+                            "Login Google Firebase belum terkonfigurasi: isi apiKey, projectId, "
+                                    + "dan webClientId di firebase-config.json. "
+                                    + "Sinkron hanya data YouTube; cookie/password tidak masuk Firestore.",
+                            Toast.LENGTH_LONG).show();
+                } else if (firebase.signedIn()) {
+                    Toast.makeText(MainActivity.this,
+                            "Google sudah terhubung. Hanya data YouTube yang disinkron ke Firestore.",
+                            Toast.LENGTH_SHORT).show();
+                    loadFirestore();
+                } else {
+                    startGoogleSignIn();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void googleSignIn(String googleIdToken) {
+            firebase.signInWithGoogleIdToken(googleIdToken, (ok, msg, payload) ->
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this, msg,
+                            Toast.LENGTH_LONG).show()));
+        }
+
+        @JavascriptInterface
+        public void syncFirestore(String stateJson) {
+            firebase.syncState(stateJson, (ok, msg, payload) -> {
+                if (!ok) runOnUiThread(() -> Toast.makeText(MainActivity.this, msg,
+                        Toast.LENGTH_SHORT).show());
+            });
+        }
+
+        @JavascriptInterface
+        public void loadFirestore() {
+            MainActivity.this.loadFirestore();
+        }
+
+        @JavascriptInterface
+        public void firebaseSignOut() {
+            firebase.signOut();
+            runOnUiThread(() -> refreshGoogleButton());
+        }
+
+        // ---- Roomchat (Supabase) ----
+
+        @JavascriptInterface
+        public String roomStatus() {
+            return room.statusJson();
+        }
+
+        @JavascriptInterface
+        public void roomConfigure(String url, String anon, String roomSlug) {
+            room.configure(url, anon, roomSlug, (ok, msg, payload) ->
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this, msg,
+                            Toast.LENGTH_LONG).show()));
+        }
+
+        /**
+         * Undang agen (async network). Bridge JS sinkron tidak bisa menunggu,
+         * jadi return "menyiapkan…" dan hasil setup dikirim ke HTML lewat
+         * window.wcRoomSetup(name, setupText) — atau wcRoomSetup(name, null, pesanError).
+         */
+        @JavascriptInterface
+        public String roomInvite(String name) {
+            room.invite(name, (ok, msg, payload) -> runOnUiThread(() -> {
+                Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show();
+                if (web == null) return;
+                String js = ok
+                        ? "window.wcRoomSetup&&window.wcRoomSetup("
+                                + JSONObject.quote(name) + "," + JSONObject.quote(payload) + ");"
+                        : "window.wcRoomSetup&&window.wcRoomSetup("
+                                + JSONObject.quote(name) + ",null," + JSONObject.quote(msg) + ");";
+                web.evaluateJavascript(js, null);
+            }));
+            return "menyiapkan…";
+        }
+
+        /**
+         * roomPost(json): {"text","clientId","replyTo","media":[...]} ke room
+         * wave sendiri. Toast hanya bila gagal; sukses diam (poll yang
+         * mengonfirmasi pesan + presence agen mendengarkan).
+         */
+        @JavascriptInterface
+        public void roomPost(String json) {
+            String text = "";
+            String clientId = null;
+            long replyTo = 0;
+            String mediaJson = null;
+            try {
+                JSONObject o = new JSONObject(json);
+                text = o.optString("text", o.optString("body", ""));
+                clientId = o.optString("clientId", o.optString("client_id", ""));
+                replyTo = o.optLong("replyTo", o.optLong("reply_to", 0));
+                JSONArray media = o.optJSONArray("media");
+                if (media != null && media.length() > 0) mediaJson = media.toString();
+            } catch (Exception ignored) {
+                text = json == null ? "" : json;
+            }
+            if (clientId == null || clientId.isEmpty()) {
+                clientId = "wc-" + System.currentTimeMillis();
+            }
+            room.post(text, clientId, replyTo, mediaJson, (ok, msg, payload) -> {
+                if (!ok) runOnUiThread(() -> Toast.makeText(MainActivity.this, msg,
+                        Toast.LENGTH_LONG).show());
+            });
+        }
+    }
+
+    private void openAccount(String agentId, String title, String email, String agentName) {
+        Intent i = new Intent(this, AccountActivity.class);
+        i.putExtra("agentId", agentId);
+        i.putExtra("title", title);
+        if (email != null) i.putExtra("email", email);
+        if (agentName != null) i.putExtra("agentName", agentName);
+        startActivityForResult(i, REQ_ACCOUNT);
+    }
+
+    /** Balas status sesi semua agen terdaftar ke HTML. Panggil dari UI thread. */
+    private void syncSessionsToHtml() {
+        if (web == null) return;
+        try {
+            JSONArray agents = new JSONArray();
+            synchronized (lastAgentIds) {
+                for (String id : lastAgentIds) {
+                    // Auto-ambil cookie dari profil terisolasi agen ini
+                    // (tersimpan terenkripsi Keystore) sebelum lapor status.
+                    agents.put(new JSONObject()
+                            .put("agentId", id)
+                            .put("sessionPresent", engine.captureSessionCookie(id)));
+                }
+            }
+            JSONObject payload = new JSONObject()
+                    .put("profilesSupported", SessionEngine.profilesSupported())
+                    .put("agents", agents);
+            web.evaluateJavascript(
+                    "window.wcSyncSessions&&window.wcSyncSessions(" + payload + ");", null);
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** Credential Manager: pilih akun Google -> ID token -> Firebase Auth. */
+    private void startGoogleSignIn() {
+        try {
+            GetGoogleIdOption option = new GetGoogleIdOption.Builder()
+                    .setServerClientId(firebase.webClientId())
+                    .setFilterByAuthorizedAccounts(false)
+                    .setAutoSelectEnabled(false)
+                    .build();
+            GetCredentialRequest request = new GetCredentialRequest.Builder()
+                    .addCredentialOption(option)
+                    .build();
+            CredentialManager.create(this).getCredentialAsync(
+                    this, request, null, r -> runOnUiThread(r),
+                    new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                        @Override
+                        public void onResult(GetCredentialResponse response) {
+                            handleGoogleCredential(response);
+                        }
+
+                        @Override
+                        public void onError(GetCredentialException e) {
+                            String type = e.getType() == null ? "" : e.getType();
+                            CharSequence detail = e.getErrorMessage();
+                            String msg = type.contains("CANCELED") || type.contains("CANCELLED")
+                                    ? "Login Google dibatalkan."
+                                    : "Login Google gagal"
+                                            + (detail != null && detail.length() > 0
+                                                    ? ": " + detail : " (" + type + ")");
+                            Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show();
+                        }
+                    });
+        } catch (Exception e) {
+            Toast.makeText(this, "Login Google gagal: " + e.getMessage(),
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void handleGoogleCredential(GetCredentialResponse response) {
+        Credential credential = response.getCredential();
+        if (credential instanceof CustomCredential
+                && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+                        .equals(credential.getType())) {
+            try {
+                String idToken = GoogleIdTokenCredential
+                        .createFrom(credential.getData()).getIdToken();
+                firebase.signInWithGoogleIdToken(idToken, (ok, msg, payload) ->
+                        runOnUiThread(() -> {
+                            Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show();
+                            refreshGoogleButton();
+                            if (ok) loadFirestore();
+                        }));
+                return;
+            } catch (Exception e) {
+                Toast.makeText(this, "Login Google gagal: token Google tidak terbaca ("
+                        + e.getMessage() + ")", Toast.LENGTH_LONG).show();
+                return;
+            }
+        }
+        Toast.makeText(this, "Login Google gagal: tipe credential tidak dikenal ("
+                + credential.getType() + ")", Toast.LENGTH_LONG).show();
+    }
+
+    /** Samakan teks tombol Login Google dengan status Firebase sekarang. */
+    private void refreshGoogleButton() {
+        if (web == null) return;
+        String text = firebase.signedIn()
+                ? "Google Terhubung · Sinkron YouTube" : "Login Google";
+        web.evaluateJavascript(
+                "document.querySelectorAll('button').forEach(function(b){"
+                        + "var t=(b.textContent||'').trim();"
+                        + "if(t.indexOf('Login Google')===0||t.indexOf('Google Terhubung')===0"
+                        + "||t.indexOf('Google Sign-In')>=0)b.textContent="
+                        + JSONObject.quote(text) + ";});", null);
+    }
+
+    private void loadFirestore() {
+        firebase.loadState((ok, msg, payload) -> runOnUiThread(() -> {
+            Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
+            if (ok && payload != null && !payload.isEmpty() && web != null) {
+                // Terapkan HANYA data YouTube dari Firestore, bukan seluruh state.
+                String js = "try{var d=JSON.parse("
+                        + JSONObject.quote(payload)
+                        + ");var y=d&&d.youtube;if(y&&typeof S!=='undefined'){"
+                        + "if(y.format)S.settings.youtubeFormat=y.format;"
+                        + "if(y.autoUpload!==undefined)S.settings.autoUpload=y.autoUpload;"
+                        + "if(y.uploadSchedule)S.settings.uploadSchedule=y.uploadSchedule;"
+                        + "if(y.topicEvaluation)S.settings.topicEvaluation=y.topicEvaluation;"
+                        + "if(y.channel&&S.channels&&S.channels[0]){"
+                        + "if(y.channel.handle)S.channels[0].handle=y.channel.handle;"
+                        + "if(y.channel.url)S.channels[0].url=y.channel.url;"
+                        + "if(y.channel.name)S.channels[0].name=y.channel.name;}"
+                        + "if(y.uploads)S.uploads=y.uploads;"
+                        + "if(typeof save==='function')save();"
+                        + "if(typeof render==='function')render();}}catch(e){}";
+                web.evaluateJavascript(js, null);
+            }
+        }));
+    }
+
+    // ---- Polling roomchat: pesan tiap 4 detik, heartbeat tiap 30 detik ----
+
+    private final Runnable roomPollLoop = new Runnable() {
+        @Override
+        public void run() {
+            if (room != null && room.configured() && room.hasOwner() && !roomPollInFlight) {
+                roomPollInFlight = true;
+                room.poll((ok, msg, payload) -> runOnUiThread(() -> {
+                    roomPollInFlight = false;
+                    if (!ok || payload == null || web == null) return;
+                    try {
+                        JSONObject data = new JSONObject(payload);
+                        JSONArray messages = data.optJSONArray("messages");
+                        JSONArray members = data.optJSONArray("members");
+                        boolean hasMessages = messages != null && messages.length() > 0;
+                        boolean hasMembers = members != null && members.length() > 0;
+                        if (!hasMessages && !hasMembers) return;
+                    } catch (Exception e) {
+                        return;
+                    }
+                    web.evaluateJavascript(
+                            "window.wcRoomIncoming&&window.wcRoomIncoming(" + payload + ");",
+                            null);
+                }));
+            }
+            handler.postDelayed(this, 4000);
+        }
+    };
+
+    private final Runnable roomHeartbeatLoop = new Runnable() {
+        @Override
+        public void run() {
+            if (room != null) room.heartbeat(null);
+            handler.postDelayed(this, 30000);
+        }
+    };
+
+    @Override
+    protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        engine = new SessionEngine(this);
+        firebase = new FirebaseClient(this);
+        room = new RoomchatClient(this);
+        web = new WebView(this);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setAllowFileAccess(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        // Tanpa CookieManager global di mana pun: UI utama file aset lokal,
+        // sesi akun agen hanya di profil terisolasi (SessionEngine fail-closed).
+        web.addJavascriptInterface(new Bridge(), "WaveNative");
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+                String url = req.getUrl().toString();
+                if (url.startsWith("file:///android_asset/")) return false;
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Exception ignored) {
+                }
+                return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                view.evaluateJavascript(BRIDGE_JS, null);
+                syncSessionsToHtml();
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                                             FileChooserParams params) {
+                fileCallback = callback;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.setType("*/*");
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                startActivityForResult(Intent.createChooser(i, "Pilih file"), 88);
+                return true;
+            }
+        });
+        setContentView(web);
+        if (saved != null) web.restoreState(saved);
+        else web.loadUrl("file:///android_asset/command-center.html");
+        handler.postDelayed(roomPollLoop, 4000);
+        handler.postDelayed(roomHeartbeatLoop, 30000);
+        // Config Supabase tertanam: buat room + owner Leader otomatis bila
+        // belum ada, supaya Undang agen/posting langsung bisa tanpa isi sheet.
+        room.ensureOwner();
+        if (room.configured() && room.hasOwner()) room.heartbeat(null);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        syncSessionsToHtml();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (web != null) web.saveState(out);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_ACCOUNT) {
+            if (resultCode == RESULT_OK && data != null
+                    && data.getBooleanExtra("sessionPresent", false)) {
+                Toast.makeText(this, "Sesi agen terdeteksi dan tersimpan terisolasi.",
+                        Toast.LENGTH_SHORT).show();
+            }
+            syncSessionsToHtml();
+            return;
+        }
+        if (requestCode == 88 && fileCallback != null) {
+            Uri[] result = null;
+            if (resultCode == RESULT_OK && data != null) {
+                if (data.getClipData() != null) {
+                    result = new Uri[data.getClipData().getItemCount()];
+                    for (int i = 0; i < result.length; i++) {
+                        result[i] = data.getClipData().getItemAt(i).getUri();
+                    }
+                } else if (data.getData() != null) {
+                    result = new Uri[]{data.getData()};
+                }
+            }
+            fileCallback.onReceiveValue(result);
+            fileCallback = null;
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web != null && web.canGoBack()) web.goBack();
+        else super.onBackPressed();
+    }
+
+    @Override
+    protected void onDestroy() {
+        handler.removeCallbacks(roomPollLoop);
+        handler.removeCallbacks(roomHeartbeatLoop);
+        if (web != null) {
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
+    }
+}

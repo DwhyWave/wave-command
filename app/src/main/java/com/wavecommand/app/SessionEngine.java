@@ -1,0 +1,168 @@
+package com.wavecommand.app;
+
+import android.content.Context;
+import android.webkit.CookieManager;
+import android.webkit.WebView;
+
+import androidx.webkit.Profile;
+import androidx.webkit.ProfileStore;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+
+import org.json.JSONObject;
+
+/**
+ * Mesin akun terisolasi buatan sendiri Wave Command.
+ * Satu agen = satu profil WebView (AndroidX WebKit ProfileStore):
+ * cookie, localStorage, dan sesi login tidak pernah tercampur antar akun.
+ *
+ * FAIL-CLOSED: bila MULTI_PROFILE tidak didukung WebView HP ini, semua
+ * operasi sesi menolak jalan. Tidak ada fallback ke CookieManager global
+ * di mana pun — lebih baik login dibatalkan daripada akun tercampur.
+ */
+final class SessionEngine {
+    static final String MUSE_URL = "https://muse.ai/";
+    private final SecretStore secrets;
+
+    SessionEngine(Context ctx) {
+        secrets = new SecretStore(ctx);
+    }
+
+    static String profileName(String agentId) {
+        String s = agentId == null ? "agent" : agentId.replaceAll("[^A-Za-z0-9_\\-]", "_");
+        return "wc_" + s;
+    }
+
+    static boolean profilesSupported() {
+        try {
+            return WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /**
+     * Pasang profil terisolasi agen ini ke WebView sebelum loadUrl.
+     * Return false bila profil tidak bisa dipasang (tidak didukung / gagal):
+     * pemanggil WAJIB membatalkan login, jangan load muse.ai.
+     */
+    static boolean attachProfile(WebView web, String agentId) {
+        if (!profilesSupported()) return false;
+        try {
+            ProfileStore.getInstance().getOrCreateProfile(profileName(agentId));
+            WebViewCompat.setProfile(web, profileName(agentId));
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /**
+     * CookieManager milik profil agen ini saja.
+     * Return null bila profil terisolasi tidak didukung/gagal — tidak pernah
+     * CookieManager global.
+     */
+    CookieManager cookieManager(String agentId) {
+        if (!profilesSupported()) return null;
+        try {
+            Profile p = ProfileStore.getInstance().getOrCreateProfile(profileName(agentId));
+            return p.getCookieManager();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
+     * Login cookie: terima nilai hatch utuh atau header cookie lengkap.
+     * Cookie dipasang ke profil terisolasi agen ini dan disimpan terenkripsi Keystore.
+     * Return false (tanpa menyimpan apa pun) bila profil tidak tersedia.
+     */
+    boolean loginWithCookie(String agentId, String raw) {
+        if (raw == null || raw.trim().isEmpty()) return false;
+        CookieManager cm = cookieManager(agentId);
+        if (cm == null) return false;
+        String value = raw.trim();
+        cm.setAcceptCookie(true);
+        if (value.contains("=")) {
+            for (String part : value.split(";")) {
+                String pair = part.trim();
+                if (pair.contains("=")) {
+                    cm.setCookie(MUSE_URL, pair + "; Domain=.muse.ai; Path=/; Secure; HttpOnly");
+                }
+            }
+        } else {
+            cm.setCookie(MUSE_URL, "hatch=" + value + "; Domain=.muse.ai; Path=/; Secure; HttpOnly");
+        }
+        cm.flush();
+        secrets.put(agentId, value);
+        return true;
+    }
+
+    /** Pulihkan cookie tersimpan (terenkripsi) ke profil, mis. setelah profil dibuat ulang. */
+    void restoreCookie(String agentId) {
+        String v = secrets.get(agentId);
+        if (v != null && !hasSession(agentId)) loginWithCookie(agentId, v);
+    }
+
+    /**
+     * Auto-ambil cookie setelah login (perintah Aldi 26 Des 2026): baca cookie
+     * sesi dari profil terisolasi agen ini sendiri, simpan terenkripsi
+     * AES/GCM Android Keystore per akun, flush. Tanpa paste manual.
+     * Fail-closed: profil tidak didukung = false, tidak ada cookie global
+     * yang dibaca dan cookie bersama lama tidak pernah dimigrasi.
+     * Return true hanya bila cookie hatch= benar ada di profil ini.
+     */
+    boolean captureSessionCookie(String agentId) {
+        CookieManager cm = cookieManager(agentId);
+        if (cm == null) return false;
+        try {
+            String c = cm.getCookie(MUSE_URL);
+            if (c == null || !c.contains("hatch=")) return false;
+            String stored = secrets.get(agentId);
+            if (!c.equals(stored)) secrets.put(agentId, c);
+            cm.flush();
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** Sesi hanya diakui dari cookie profil agen ini. Tanpa profil = tidak ada sesi. */
+    boolean hasSession(String agentId) {
+        CookieManager cm = cookieManager(agentId);
+        if (cm == null) return false;
+        try {
+            String c = cm.getCookie(MUSE_URL);
+            return c != null && c.contains("hatch=");
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /**
+     * Status Usage jujur: angka Usage hanya dibaca dari sesi akun itu sendiri.
+     * Tanpa endpoint resmi yang terverifikasi, aplikasi tidak mengarang angka:
+     * status sesi dilaporkan apa adanya, angka tampil dari data HTML/panel agen.
+     */
+    String usageStatusJson(String agentId) {
+        boolean session = hasSession(agentId);
+        return "{\"agentId\":" + JSONObject.quote(agentId == null ? "" : agentId)
+                + ",\"sessionPresent\":" + session
+                + ",\"profilesSupported\":" + profilesSupported()
+                + ",\"source\":\"" + (session ? "session" : "waiting-apk") + "\"}";
+    }
+
+    /**
+     * Hapus sesi satu agen saja: profil WebView + cookie terenkripsi.
+     * Agen lain aman. TIDAK PERNAH removeAllCookies global: bila profil
+     * tidak didukung, tidak ada sesi profil yang perlu dihapus.
+     */
+    void deleteSession(String agentId) {
+        secrets.remove(agentId);
+        if (!profilesSupported()) return;
+        try {
+            ProfileStore.getInstance().deleteProfile(profileName(agentId));
+        } catch (Throwable ignored) {
+        }
+    }
+}

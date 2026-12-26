@@ -1,0 +1,23 @@
+# Build output
+*.apk
+*.aab
+manual/work/
+manual/deps/
+build/
+
+# Signing — jangan pernah commit keystore
+*.keystore
+*.jks
+key.properties
+
+# Config asli — pakai file .example sebagai acuan
+app/src/main/assets/firebase-config.json
+google-services.json
+.env
+*.env
+
+# OS / editor
+.DS_Store
+.idea/
+*.iml
+.vscode/
