@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.8 - 2026-12-26
+
+- Roomchat invite setup now includes the download command for the agent script, so invited agents can actually join and listen.
+
 ## 1.2.7 - 2026-12-26
 
 - Cookie sign-in now runs profile access on the Android UI thread, fixing "cookie rejected, session not created" from the JavaScript bridge thread.
