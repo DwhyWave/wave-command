@@ -83,10 +83,11 @@ final class SessionEngine {
         if (cm == null) return false;
         String value = raw.trim();
         cm.setAcceptCookie(true);
-        if (value.contains("=")) {
+        boolean header = value.startsWith("hatch=") || value.contains("; hatch=") || value.contains(";hatch=");
+        if (header) {
             for (String part : value.split(";")) {
                 String pair = part.trim();
-                if (pair.contains("=")) {
+                if (pair.startsWith("hatch=")) {
                     cm.setCookie(MUSE_URL, pair + "; Domain=.muse.ai; Path=/; Secure; HttpOnly");
                 }
             }

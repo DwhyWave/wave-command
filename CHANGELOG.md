@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.7 - 2026-12-26
+
+- Add all 8 agents in one form: name, preset role, and cookie per slot; empty slots are skipped with per-slot errors.
+- Cookie parser accepts a raw hatch value or a hatch= header without guessing from '='.
+
 ## 1.1.1 - 2026-12-26
 
 - Fix cookie sign-in: cookie is sent to the native session engine before the form clears it.
