@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 - 2026-12-26
+
+- UI cleanup pass: removed stacked settings label hack, consistent spacing, agent profile photos, room and settings cleaned up.
+
 ## 1.3.9 - 2026-12-26
 
 - Settings groups get clear labels and spacing: Platform, Agents and Room, Other, About.
