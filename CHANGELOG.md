@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.4 - 2026-12-26
+
+- Room chat gets more space: compact member strip, header and tab bar hide while typing, mention picker is a smooth floating dock that follows the app theme.
+
 ## 1.3.3 - 2026-12-26
 
 - Agent rows use circular profiles and the Awake (green) / Idle (gray) segmented switch; profiles sync per agent and show in the room too.
