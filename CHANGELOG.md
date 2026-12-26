@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1 - 2026-12-26
+
+- Render count and caller logging for performance measurement.
+
 ## 1.5.0 - 2026-12-26
 
 - Solid iOS-style surfaces instead of blur, animations off, for low-end performance.
