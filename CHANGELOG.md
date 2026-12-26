@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.9 - 2026-12-26
+
+- Settings groups get clear labels and spacing: Platform, Agents and Room, Other, About.
+
 ## 1.3.8 - 2026-12-26
 
 - New profile photos for all eight agents including Leader, tab bar stays visible while typing, mention dock above the composer, sheet black frame removed, warning spacing fixed.
