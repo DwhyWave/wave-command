@@ -182,6 +182,7 @@ public class AccountActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
 
+        if (autoReturn) clearLoginBrowserData();
         engine.restoreCookie(agentId);
         if (!engine.hasSession(agentId) && !autoReturn) {
             showNoSession();

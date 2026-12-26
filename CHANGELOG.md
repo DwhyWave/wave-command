@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4 - 2026-12-26
+
+- Direct sign-in clears login browser data first; Add Agent offers Cookie or Direct Sign-In in its own isolated browser.
+
 ## 1.2.3 - 2026-12-26
 
 - Direct sign-in fix: clear back button on the login browser, phone back/gesture always returns to the app, session detection reads the real hatch_sess cookie so the agent is detected after sign-in, and login browser cache/history/form data is cleared before leaving while the agent session is kept.
