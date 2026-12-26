@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.8 - 2026-12-26
+
+- Room story strip removed, heavy effects off for low-end phones, chat stays on newest.
+
 ## 1.4.7 - 2026-12-26
 
 - Room stays focused on the newest chat, mention dock shows agent profiles to tap.
