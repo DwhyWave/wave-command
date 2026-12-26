@@ -1579,6 +1579,13 @@ threads:'<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strok
 facebook:'<path d="M14.5 21v-7h2.6l.5-3.2h-3.1V8.6c0-.9.4-1.6 1.7-1.6h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.7H8.7V14h2.7v7z" fill="currentColor"/>'};
 return '<span class="plat-ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+(paths[id]||paths.youtube)+'</svg></span>';}
 function platformAuthStatus(){try{if(window.WaveNative&&WaveNative.platformAuthStatus)return JSON.parse(WaveNative.platformAuthStatus());}catch(e){}return{};}
+function leaderSocialLine(){var st=platformAuthStatus();var ids=['youtube'];var ap=activePlatformId(S);if(ids.indexOf(ap)<0)ids.push(ap);
+return ids.map(function(id){var x=st[id]||{};return platformName(id)+': '+(x.connected?('login'+(x.username?' @'+x.username:'')):'wajib login');}).join(' · ');}
+function leaderUploadGate(m){var st=platformAuthStatus();var targets=validPlatforms(m&&m.platforms);
+var missing=targets.filter(function(id){return !(st[id]&&st[id].connected);});
+if(!missing.length)return true;
+toast('Leader wajib login '+missing.map(platformName).join(', ')+' dulu sebelum mission jalan/upload.');
+openPlatformLogin(missing[0]);return false;}
 function isGuest(){var l=S.agents.filter(function(a){return a.id==='agt_muse_utama';})[0];
 if(l&&l.status==='real')return false;
 try{return localStorage.getItem('waveCommand.leaderLoggedIn')!=='1';}catch(e){return true;}}
@@ -1684,7 +1691,7 @@ S.tasks.filter(function(t){return t.missionId===mission.id&&t.status==='review';
 .forEach(function(t){t.status='completed';});
 msg(S,mission.id,null,'orchestrator','Leader','orchestrator',false,
 (automatic?'Upload Otomatis full auto':'Upload setelah persetujuan manual')+' — QC 1, Review 2, dan Leader Final 3 lolos. '
-+'Mission terupload terjadwal '+whenLabel+' untuk '+targets.map(platformName).join(', ')+'. Di HTML ini alur visual; upload asli dilakukan di APK dengan akses channel.'
++'Leader upload mission terjadwal '+whenLabel+' untuk '+targets.map(platformName).join(', ')+'. Di HTML ini alur visual; upload asli dilakukan di APK dengan akses channel.'
 +(targets.some(function(pid){return pid!=='youtube';})?' Upload/login resmi Instagram, Threads, dan Facebook menunggu aplikasi developer; paket deliverable per platform siap dipakai manual.':''));
 audit(S,automatic?'auto_upload':'manual_upload_scheduled',mission.name+' · Terjadwal '+whenLabel);
 return{ok:true,mission:mission,scheduledAt:mission.scheduledUploadAt};}
@@ -2686,7 +2693,7 @@ if(isGuest()){h+='<div class="card set-group leader-card"><button type="button" 
 else{h+='<div class="card set-group leader-card"'+(profile.background?' style="--leader-bg:url('+profile.background+')"':'')+'><button type="button" class="leader-strip" onclick="openProfileSettings()" aria-label="Profil Leader, klik untuk Pengaturan Profil">'
 +avatarHtml(leader)
 +'<span class="ls-name">'+esc(profile.name)+'</span>'
-+'<span class="ls-status">'+esc(agentStatusLabel(leader))+'</span></button></div>';}
++'<span class="ls-status">'+esc(agentStatusLabel(leader))+' · '+esc(leaderSocialLine())+'</span></button></div>';}
 h+='<div class="card set-group">'
 +'<button type="button" class="set-row" onclick="openPlatformFormat()"><span class="set-ic plat-'+activePlatformId(S)+'">'+platformIcon(activePlatformId(S))+'</span>'
 +'<span class="grow"><span class="t">Format '+platformName(activePlatformId(S))+'</span></span>'
@@ -3013,12 +3020,13 @@ S.settings.activePlatform=data.platforms[0];audit(S,id?'mission_edit':'mission_c
 function delMission(id){if(!confirm('Hapus mission ini beserta task-nya?'))return;
 S.missions=S.missions.filter(function(m){return m.id!==id;});
 S.tasks=S.tasks.filter(function(t){return t.missionId!==id;});audit(S,'mission_delete',id);selMission=null;closeSheet();render();}
-function startMission(id,fromDetail){var r=runMission(S,id,{});save();render();
+function startMission(id,fromDetail){if(!leaderUploadGate(missionById(id)))return;var r=runMission(S,id,{});save();render();
 if(r.ok){toast(r.mission&&r.mission.status==='uploaded'
 ?'QC lolos — langsung terupload terjadwal '+uploadScheduleLabel(S.settings.uploadSchedule)+'.'
 :'QC lolos — menunggu persetujuan manual.');openMission(id);}
 else{toast(r.error||'Mission berhenti');if(fromDetail)openMission(id);}}
 function control(id,action,fromDetail){var m=missionById(id);
+if(action==='approved'&&!leaderUploadGate(m))return;
 if(action==='approved'){
 if(m&&(m.deliverables||m.status==='review')){finalizeUpload(S,m,false);
 m.memory.push({ts:nowISO(),kind:'decision',text:'Keputusanmu: approved, upload terjadwal.'});
@@ -3040,7 +3048,7 @@ save();render();if(fromDetail)openMission(id);
 toast(action==='approved'&&m&&m.status==='uploaded'
 ?'Disetujui — upload terjadwal '+uploadScheduleLabel(S.settings.uploadSchedule)+'.'
 :'Status: '+(m?m.status:action));}
-function doRetry(id){var r=retryTask(S,id);save();render();if(selMission)openMission(selMission);toast(r.ok?(S.settings.autoUpload?'Retry berhasil — langsung terupload terjadwal.':'Retry berhasil — menunggu persetujuan manual.'):r.error);}
+function doRetry(id){var t0=S.tasks.filter(function(x){return x.id===id;})[0];if(t0&&!leaderUploadGate(missionById(t0.missionId)))return;var r=retryTask(S,id);save();render();if(selMission)openMission(selMission);toast(r.ok?(S.settings.autoUpload?'Retry berhasil — langsung terupload terjadwal.':'Retry berhasil — menunggu persetujuan manual.'):r.error);}
 function openAgentMenu(id){var a=agentById(id);if(!a)return;
 openSheet('<h2>'+esc(a.name)+'</h2>'+statusBadge(a.status)
 +'<div class="agent-menu-list">'
