@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.3 - 2026-12-26
+
+- Wave Command header only on Home, more room on Mission, Agents, Room and Settings.
+
 ## 1.5.2 - 2026-12-26
 
 - Static splash screen, no animation, enters home.
