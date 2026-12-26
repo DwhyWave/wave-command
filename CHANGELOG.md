@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.7 - 2026-12-26
+
+- Cleaner settings groups with clear spacing, sheets without the black frame, roomier invite rows.
+
 ## 1.3.6 - 2026-12-26
 
 - Smoother typing: renders pause while typing so text and scroll stay put, blur and animations pause. Leader card without a custom background follows the app theme; dark settings borders are dark.
