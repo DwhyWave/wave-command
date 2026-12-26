@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 - 2026-12-26
+
+- Design system tokens for radius and spacing, 44dp touch targets, reduced-motion support, following UI UX Pro Max guidelines.
+
 ## 1.4.0 - 2026-12-26
 
 - UI cleanup pass: removed stacked settings label hack, consistent spacing, agent profile photos, room and settings cleaned up.
