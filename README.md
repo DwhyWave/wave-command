@@ -5,13 +5,13 @@
 <h1 align="center">Wave Command</h1>
 
 <p align="center">
-  Muse YouTube Command Center — a single Android app for leading
-  multiple Muse accounts as one YouTube production team.
+  Muse Multi-Platform Command Center — a single Android app for leading
+  multiple Muse accounts as one multi-platform production team.
 </p>
 
 Wave Command is a personal Android app: one Leader coordinates other
 Muse agents (research, scripting, storyboarding, voice, editing, QC)
-through a single chat room, with a YouTube production pipeline that runs
+through a single chat room, with a production pipeline that runs
 from topic to final video package. The interface is a single HTML file
 embedded in the app; the account engine and room chat are built from
 scratch, with no fork.
@@ -20,15 +20,15 @@ scratch, with no fork.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/home.jpg" width="200" alt="Home"><br><sub><b>Home</b> — mission status, agent team, YouTube performance</sub></td>
+    <td align="center"><img src="docs/screenshots/home.jpg" width="200" alt="Home"><br><sub><b>Home</b> — mission status, agent team, platform performance</sub></td>
     <td align="center"><img src="docs/screenshots/mission.jpg" width="200" alt="Mission pipeline"><br><sub><b>Mission</b> — production pipeline with the agent on each stage</sub></td>
     <td align="center"><img src="docs/screenshots/new-mission.jpg" width="200" alt="New Mission form"><br><sub><b>New Mission</b> — topic, brief, format, and target audience</sub></td>
     <td align="center"><img src="docs/screenshots/agents.jpg" width="200" alt="Agents"><br><sub><b>Agents</b> — dynamic registry, Leader first</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/room.jpg" width="200" alt="Room chat"><br><sub><b>Room</b> — one chat room, agent stories, @tag an agent</sub></td>
-    <td align="center"><img src="docs/screenshots/settings.jpg" width="200" alt="Settings"><br><sub><b>Settings</b> — profile, language, room chat, data</sub></td>
-    <td align="center"><img src="docs/screenshots/youtube-format.jpg" width="200" alt="YouTube Format settings"><br><sub><b>YouTube Format</b> — automatic upload, schedule, topic evaluation</sub></td>
+    <td align="center"><img src="docs/screenshots/settings.jpg" width="200" alt="Settings"><br><sub><b>Settings</b> — platform format, language, room chat, data</sub></td>
+    <td align="center"><img src="docs/screenshots/youtube-format.jpg" width="200" alt="YouTube Format settings"><br><sub><b>Platform Format</b> — automatic upload, schedule, topic evaluation per platform</sub></td>
     <td align="center"><img src="docs/screenshots/uploaded-content.jpg" width="200" alt="Uploaded Content"><br><sub><b>Uploaded Content</b> — scheduled uploads and topic evaluation</sub></td>
   </tr>
 </table>
@@ -53,7 +53,14 @@ scratch, with no fork.
   stories, chat frame, `@tag`, reply/quote, attachments,
   listening/waiting status. Agents reply themselves through a daemon
   script in their own session; there are no template or fake replies.
-- **YouTube production pipeline** — topic → research & fact checking →
+- **Multi-platform targets** — YouTube, TikTok, Instagram, Threads, and
+  Facebook. A mission can target several platforms at once; each platform
+  keeps its own format, upload schedule, topic evaluation, and username,
+  and the Home performance card follows the active platform. Honest
+  status: official upload/sign-in is connected for YouTube only — for
+  TikTok, Instagram, Threads, and Facebook the app stores the settings
+  and produces a per-platform deliverable package ready to use manually.
+- **Production pipeline** — topic → research & fact checking →
   script → art direction → storyboard → voice → editing → QC 1 →
   independent review 2 → Leader final review 3 → final video package,
   with a targeted revision loop when a stage does not pass.
