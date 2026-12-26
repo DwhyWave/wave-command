@@ -24,7 +24,7 @@ import java.util.concurrent.Executors;
  * after secret keys are stripped recursively. Muse sessions stay
  * Keystore-encrypted on the phone.
  * Active once assets/firebase-config.json is filled with the apiKey + projectId
- * + webClientId of Aldi's project.
+ * + webClientId of the owner's project.
  */
 final class FirebaseClient {
     interface Callback {

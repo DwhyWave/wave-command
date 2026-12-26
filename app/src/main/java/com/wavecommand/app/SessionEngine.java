@@ -106,7 +106,7 @@ final class SessionEngine {
     }
 
     /**
-     * Auto-capture the cookie after login (Aldi's instruction, 26 Dec 2026):
+     * Auto-capture the cookie after login (26 Dec 2026):
      * read the session cookie from this agent's own isolated profile, store it
      * AES/GCM Android Keystore-encrypted per account, flush. No manual paste.
      * Fail-closed: unsupported profile = false, no global cookie is read and

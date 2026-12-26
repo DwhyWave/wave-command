@@ -16,7 +16,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Roomchat on Aldi's Supabase, via REST RPC:
+ * Roomchat on the owner's Supabase, via REST RPC:
  * POST {url}/rest/v1/rpc/<fn> with apikey + Authorization Bearer anon headers.
  * This phone acts as the owner "Leader": create the room, invite agents (one
  * token per agent), post, and poll messages. All config + tokens are stored
@@ -32,7 +32,7 @@ final class RoomchatClient {
 
     static final String OWNER_NAME = "Leader";
 
-    // Built-in config for Aldi's Supabase project (26 Dec 2026): embedded so a
+    // Built-in config for the owner's Supabase project (26 Dec 2026): embedded so a
     // fresh install is configured right away. The user can still change it via
     // the Roomchat sheet; stored values (SecretStore) always win over these
     // defaults. The publishable/anon key is meant for clients; the service
