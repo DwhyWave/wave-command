@@ -111,7 +111,16 @@ public class MainActivity extends Activity {
                 });
                 return false;
             }
-            boolean ok = engine.loginWithCookie(agentId, cookie);
+            // ProfileStore wajib UI thread; bridge JS berjalan di thread lain.
+            final boolean[] okBox = {false};
+            java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(1);
+            runOnUiThread(() -> {
+                try { okBox[0] = engine.loginWithCookie(agentId, cookie); }
+                finally { latch.countDown(); }
+            });
+            try { latch.await(5, java.util.concurrent.TimeUnit.SECONDS); }
+            catch (InterruptedException ignored) { }
+            boolean ok = okBox[0];
             runOnUiThread(() -> {
                 if (!ok) {
                     Toast.makeText(MainActivity.this,
@@ -150,14 +159,16 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void deleteSessions(String idsJson) {
-            try {
-                JSONArray arr = new JSONArray(idsJson);
-                for (int i = 0; i < arr.length(); i++) {
-                    engine.deleteSession(arr.optString(i));
+            runOnUiThread(() -> {
+                try {
+                    JSONArray arr = new JSONArray(idsJson);
+                    for (int i = 0; i < arr.length(); i++) {
+                        engine.deleteSession(arr.optString(i));
+                    }
+                } catch (Exception ignored) {
                 }
-            } catch (Exception ignored) {
-            }
-            runOnUiThread(() -> syncSessionsToHtml());
+                syncSessionsToHtml();
+            });
         }
 
         @JavascriptInterface

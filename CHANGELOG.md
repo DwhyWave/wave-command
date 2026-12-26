@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.7 - 2026-12-26
+
+- Cookie sign-in now runs profile access on the Android UI thread, fixing "cookie rejected, session not created" from the JavaScript bridge thread.
+
 ## 1.2.6 - 2026-12-26
 
 - Cookie sign-in imports the full cookie header with a persistent Max-Age, so Android WebView no longer ignores the imported session cookie.
