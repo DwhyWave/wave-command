@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.6.0 - 2026-12-26
+
+- Autopilot: 11-node outlier video research in the Mission tab, real
+  YouTube Data API v3 data (search 50+50, merge, dedupe, batched video
+  and channel data, scoring, bad-video filter with rejection reasons,
+  OUTLIER/AMAZING/GREAT labels). The user's own YouTube API key is stored
+  AES/GCM-encrypted via the Android Keystore, read only in native code,
+  and never returned to the UI layer or embedded in the APK. Results can
+  become a Mission draft, be sent to the Room with agent @tags, or be
+  exported as an agent package (.md), JSON, or CSV. Run history is kept
+  locally without the key.
+
 ## 1.5.4 - 2026-12-26
 
 - Chat frame background removed, messages sit directly on the page.

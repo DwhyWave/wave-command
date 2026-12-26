@@ -48,6 +48,8 @@ public class MainActivity extends Activity {
     private FirebaseClient firebase;
     private RoomchatClient room;
     private final YouTubeClient youtube = new YouTubeClient();
+    private final AutopilotClient autopilot = new AutopilotClient();
+    private SecretStore secrets;
     private PlatformAuthClient platformAuth;
     /** Daftar id agen terakhir dari HTML (bridge syncSessions), untuk balas status sesi. */
     private final List<String> lastAgentIds = new ArrayList<>();
@@ -308,6 +310,73 @@ public class MainActivity extends Activity {
                 }
                 Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
             }));
+        }
+
+        // ---- Autopilot (riset video outlier) ----
+        // API key YouTube milik pengguna: disimpan terenkripsi Keystore,
+        // dibaca hanya di native saat run, tidak pernah kembali ke JS.
+
+        @JavascriptInterface
+        public boolean autopilotSaveKey(String key) {
+            if (key == null || key.trim().length() < 10) return false;
+            secrets.put("youtube_api_key", key.trim());
+            return secrets.has("youtube_api_key");
+        }
+
+        @JavascriptInterface
+        public boolean autopilotHasKey() {
+            return secrets != null && secrets.has("youtube_api_key");
+        }
+
+        @JavascriptInterface
+        public void autopilotClearKey() {
+            if (secrets != null) secrets.remove("youtube_api_key");
+        }
+
+        @JavascriptInterface
+        public boolean autopilotBusy() {
+            return autopilot.isBusy();
+        }
+
+        @JavascriptInterface
+        public void autopilotRun(String configJson) {
+            String key = secrets == null ? null : secrets.get("youtube_api_key");
+            autopilot.run(key, configJson, new AutopilotClient.Listener() {
+                @Override
+                public void node(int step, String state, String count, String log) {
+                    runOnUiThread(() -> {
+                        if (web == null) return;
+                        web.evaluateJavascript(
+                                "window.wcAutopilotNode&&window.wcAutopilotNode("
+                                        + step + "," + JSONObject.quote(state) + ","
+                                        + JSONObject.quote(count == null ? "" : count) + ","
+                                        + JSONObject.quote(log == null ? "" : log) + ");",
+                                null);
+                    });
+                }
+
+                @Override
+                public void done(String resultJson) {
+                    runOnUiThread(() -> {
+                        if (web == null) return;
+                        web.evaluateJavascript(
+                                "window.wcAutopilotDone&&window.wcAutopilotDone("
+                                        + JSONObject.quote(resultJson) + ");",
+                                null);
+                    });
+                }
+
+                @Override
+                public void error(int step, String message) {
+                    runOnUiThread(() -> {
+                        if (web == null) return;
+                        web.evaluateJavascript(
+                                "window.wcAutopilotError&&window.wcAutopilotError("
+                                        + step + "," + JSONObject.quote(message) + ");",
+                                null);
+                    });
+                }
+            });
         }
 
         @JavascriptInterface
@@ -758,6 +827,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         engine = new SessionEngine(this);
+        secrets = new SecretStore(this);
         firebase = new FirebaseClient(this);
         platformAuth = new PlatformAuthClient(this);
         handleOAuthIntent(getIntent());

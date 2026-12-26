@@ -69,6 +69,17 @@ scratch, with no fork.
   script → art direction → storyboard → voice → editing → QC 1 →
   independent review 2 → Leader final review 3 → final video package,
   with a targeted revision loop when a stage does not pass.
+- **Autopilot outlier research** — an 11-node workflow in the Mission
+  tab over the official YouTube Data API v3: search 50+50 videos, merge,
+  dedupe, batched video/channel data, a 0-100 score (view velocity, like
+  rate, comment rate, freshness), a bad-video filter that shows rejection
+  reasons, and OUTLIER/AMAZING/GREAT labels from view-to-subscriber
+  ratios. You enter your own YouTube API key in the app; it is stored
+  AES/GCM-encrypted via the Android Keystore, read only in native code,
+  never returned to the UI layer, and never embedded in the APK or this
+  repo. Results become a Mission draft, a Room message tagging the real
+  agents, or an exported agent package (.md/JSON/CSV). Candidates are
+  pattern research, never copies of other creators' videos.
 - **Per-account session removal** — choose which accounts have their
   session removed from the device; other accounts are untouched.
 - **Per-account usage** — shown only when an agent is tapped, taken from

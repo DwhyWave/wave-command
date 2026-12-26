@@ -1506,9 +1506,44 @@ body:not(.view-dashboard) .app-header,body:not(.view-dashboard) header{display:n
 <style id="wc-no-chat-frame">
 .chat-frame,.room-frame,#chat-scroll{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 </style>
+
+<style id="wc-autopilot-css">
+/* Wave Autopilot: riset video outlier 11 node */
+.ap-wrap{height:100%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 2px 18px}
+.ap-head{display:flex;align-items:center;gap:12px;margin:2px 2px 14px}
+.ap-head h2{font-size:25px;line-height:1.1;letter-spacing:-.025em;margin:0}
+.ap-entry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:18px;padding:13px 16px;margin:0 0 12px;cursor:pointer;font:inherit}
+.ap-entry b{font-size:15.5px;display:block}
+.ap-entry span{font-size:12.5px;color:var(--mut);display:block;margin-top:1px}
+.ap-entry .chev{margin-left:auto;color:var(--mut);font-size:20px}
+.ap-orb{width:38px;height:38px;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 28%,#fff 0%,#c9f5e3 30%,#7fe3c0 62%,#5ac8fa 100%);box-shadow:0 6px 16px rgba(48,209,88,.28)}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.ap-grid{grid-template-columns:1fr 1fr}}
+.ap-keystat{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--green,#30d158);margin:4px 0 12px}
+.ap-nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.ap-node{border:1px solid var(--line);border-radius:14px;padding:10px 12px;position:relative;background:var(--fill)}
+.ap-node b{font-size:13px;display:block;padding-right:16px}
+.ap-node span{font-size:11px;color:var(--mut);display:block}
+.ap-node .ap-num{position:absolute;top:8px;right:10px;font-size:11px;color:var(--mut)}
+.ap-node .ap-dot{width:9px;height:9px;border-radius:50%;background:#c7c7cc;display:inline-block;margin-right:6px}
+.ap-node.run{border-color:#ff9f0a}.ap-node.run .ap-dot{background:#ff9f0a}
+.ap-node.ok{border-color:var(--green,#30d158)}.ap-node.ok .ap-dot{background:var(--green,#30d158)}
+.ap-node.err{border-color:var(--red,#ff453a)}.ap-node.err .ap-dot{background:var(--red,#ff453a)}
+.ap-node .ap-count{font-size:12px;font-weight:700;color:var(--green,#30d158);min-height:16px}
+.ap-log{font:12px/1.7 ui-monospace,Menlo,monospace;color:var(--mut);white-space:pre-wrap;max-height:170px;overflow-y:auto;margin-top:12px}
+.ap-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ap-table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.ap-table th,.ap-table td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.ap-table th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.ap-table a{color:var(--blue);text-decoration:none;font-weight:600}
+.ap-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(48,209,88,.16);color:#1d9e4b;white-space:nowrap}
+html[data-wc-theme="dark"] .ap-tag{color:#30d158}
+.ap-empty{color:var(--mut);text-align:center;padding:22px 10px;font-size:14px}
+.ap-hist{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
 </head><body>
 <div id="splash"><div class="orb"></div><div class="sname">Wave Command</div>
-<div class="ssub">Muse Multi-Platform Command Center</div><div class="sver">Versi 1.5.4</div></div>
+<div class="ssub">Muse Multi-Platform Command Center</div><div class="sver">Versi 1.6.0</div></div>
 <div class="login-screen hidden" id="login-screen" role="dialog" aria-modal="true" aria-label="Layar awal masuk Leader">
   <div class="orb" aria-hidden="true"></div>
   <h1>Wave Command</h1>
@@ -2275,7 +2310,7 @@ room:'<svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 
 gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>'};
 var TABS=[['dashboard','Beranda','home'],['missions','Mission','mission'],['agents','Agen','agent'],
 ['discussion','Ruang','room'],['settings','Pengaturan','gear']];
-var TAB_OF={dashboard:'dashboard',missions:'missions',missionDetail:'missions',tasks:'missions',memory:'missions',
+var TAB_OF={dashboard:'dashboard',missions:'missions',missionDetail:'missions',autopilot:'missions',tasks:'missions',memory:'missions',
 agents:'agents',discussion:'discussion',research:'discussion',settings:'settings'};
 var SUBNAV={missions:[['missions','Mission'],['tasks','Task'],['memory','Memory']],
 discussion:[['discussion','Diskusi'],['research','Riset']]};
@@ -2624,6 +2659,9 @@ function vMissions(){var active=S.missions.filter(function(m){return ['running',
 ||S.missions.filter(function(m){return m.status==='uploaded';}).slice(-1)[0];
 var h='<div class="mission-min"><div class="mission-head"><h2>Mission</h2>'
 +'<button class="btn blue" onclick="missionForm()">+ Mission Baru</button></div>'
++'<button type="button" class="ap-entry" onclick="go(\'autopilot\')" aria-label="Buka Autopilot riset video outlier">'
++'<span class="ap-orb" aria-hidden="true"></span><span><b>Autopilot</b>'
++'<span>Riset video outlier 11 node · data asli YouTube</span></span><span class="chev">›</span></button>'
 +'<div class="card mission-list">';
 if(!S.missions.length)h+='<div class="mission-empty">Belum ada mission.</div>';
 else h+=S.missions.slice().reverse().map(function(m){var ch=S.channels.filter(function(c){return c.id===m.channelId;})[0];
@@ -2793,7 +2831,7 @@ h+='<div class="card set-group">'
 +row('onclick="openAboutLabels()"',SET_IC.info,'set-gray','Label Kejujuran','')
 +row('onclick="openLicenseCredits()"',SET_IC.info,'set-gray','Lisensi &amp; Kredit','MIT')
 +'<button type="button" class="set-row" onclick="openUpdateNotes()" aria-label="Lihat update terbaru Wave Command"><span class="orb settings-orb" aria-hidden="true"></span>'
-+'<span class="grow"><span class="t">Wave Command</span></span><span class="set-val">Versi 1.5.4</span><span class="chev">›</span></button>'
++'<span class="grow"><span class="t">Wave Command</span></span><span class="set-val">Versi 1.6.0</span><span class="chev">›</span></button>'
 +'</div></div>';
 return h;}
 function openExportImport(){openSheet('<h2>Ekspor &amp; Impor Data</h2>'
@@ -2812,7 +2850,7 @@ function openAudit(){openSheet('<h2>Audit Trail</h2>'
 +(S.audit.length?S.audit.slice(-30).reverse().map(function(x){
 return '<p class="small">'+new Date(x.ts).toLocaleString('id-ID')+' · <b>'+esc(x.action)+'</b> '+esc(x.detail)+'</p>';}).join('')
 :'<p class="mut">Belum ada aktivitas tercatat.</p>'));}
-function openUpdateNotes(){openSheet('<h2>Update Terbaru</h2><p class="mut">Versi 1.5.4 · 26 Des 2026</p>'+'<p class="mut"><b>Leader akun pertama</b> — Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.</p>'+'<p class="mut"><b>Satu agen awal</b> — Awalnya hanya Leader. Agen lain kamu masukkan sendiri via cookie.</p>'+'<p class="mut"><b>Ruang obrolan</b> — Frame chat tetap terlihat, klik untuk ngobrol di pop-up, reply mengutip, dan lampiran file apa saja.</p>'+'<p class="mut"><b>Pipeline mission</b> — Ikon agen tampil di tiap tahap yang dicentang dan tahap aktif.</p>'+'<p class="mut"><b>Pengaturan clean</b> — Satu kartu tanpa header, Bahasa Indonesia / English, Tampilan Gelap / Terang / Sistem.</p>'+'<p class="mut"><b>Channel Dwhy Wave saja</b> — Tombol Channel Dwhy Wave ada di Lisensi & Kredit, masuk ke youtube.com/@dwhywave.</p>'+'<p class="mut"><b>Beranda satu layar</b> — Di HP pas satu layar, tidak perlu scroll.</p>'+'<p class="mut"><b>Blur glossy smooth</b> — Efek blur glossy ringan, gerakan halus, pop-up tidak numpuk lintas tab.</p>'+'<p class="mut"><b>Dibangun dari nol</b> — Wave Command aplikasi sendiri, bukan fork Muse Deck, tanpa sisa tampilan fork.</p>'+'<p class="mut"><b>Panduan ambil cookie</b> — Cara ambil cookie dari Chrome laptop ada di layar Leader dan Tambah Agen. Salin utuh, jangan screenshot atau tempel di chat.</p>'+'<p class="mut"><b>Login cookie saja</b> — Leader dan agen masuk hanya lewat cookie.</p>');}
+function openUpdateNotes(){openSheet('<h2>Update Terbaru</h2><p class="mut">Versi 1.6.0 · 26 Des 2026</p>'+'<p class="mut"><b>Autopilot</b> — Riset video outlier 11 node di tab Mission, data asli YouTube Data API v3. API key kamu disimpan terenkripsi di HP ini, hasil bisa langsung jadi Mission atau dikirim ke Ruang.</p>'+'<p class="mut"><b>Leader akun pertama</b> — Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.</p>'+'<p class="mut"><b>Satu agen awal</b> — Awalnya hanya Leader. Agen lain kamu masukkan sendiri via cookie.</p>'+'<p class="mut"><b>Ruang obrolan</b> — Frame chat tetap terlihat, klik untuk ngobrol di pop-up, reply mengutip, dan lampiran file apa saja.</p>'+'<p class="mut"><b>Pipeline mission</b> — Ikon agen tampil di tiap tahap yang dicentang dan tahap aktif.</p>'+'<p class="mut"><b>Pengaturan clean</b> — Satu kartu tanpa header, Bahasa Indonesia / English, Tampilan Gelap / Terang / Sistem.</p>'+'<p class="mut"><b>Channel Dwhy Wave saja</b> — Tombol Channel Dwhy Wave ada di Lisensi & Kredit, masuk ke youtube.com/@dwhywave.</p>'+'<p class="mut"><b>Beranda satu layar</b> — Di HP pas satu layar, tidak perlu scroll.</p>'+'<p class="mut"><b>Blur glossy smooth</b> — Efek blur glossy ringan, gerakan halus, pop-up tidak numpuk lintas tab.</p>'+'<p class="mut"><b>Dibangun dari nol</b> — Wave Command aplikasi sendiri, bukan fork Muse Deck, tanpa sisa tampilan fork.</p>'+'<p class="mut"><b>Panduan ambil cookie</b> — Cara ambil cookie dari Chrome laptop ada di layar Leader dan Tambah Agen. Salin utuh, jangan screenshot atau tempel di chat.</p>'+'<p class="mut"><b>Login cookie saja</b> — Leader dan agen masuk hanya lewat cookie.</p>');}
 function showLoginScreen(){var ls=document.getElementById('login-screen');if(ls)ls.classList.remove('hidden');
 var box=document.getElementById('leader-cookie');if(box)requestAnimationFrame(function(){box.focus();});}
 function hideLoginScreen(){var ls=document.getElementById('login-screen');if(ls)ls.classList.add('hidden');}
@@ -2885,12 +2923,297 @@ function openAboutLabels(){openSheet('<h2>Label Kejujuran</h2><p class="mut">'
 +'</p>'
 +'<p class="mut">Dibangun dari nol, bukan fork Muse Deck. Cookie dan password hanya di APK, terenkripsi Android Keystore di HP ini.</p>');}
 
+
+/* ================= Wave Autopilot =================
+   Riset video outlier 11 node, data asli YouTube Data API v3.
+   Di APK: pipeline jalan di native, API key hanya di SecretStore
+   (AES/GCM Keystore), tidak pernah kembali ke JS / localStorage.
+   Di HTML preview: fetch langsung, key hanya sesi halaman ini. */
+var AP_NODES=[['Chat Trigger','pesan masuk mulai workflow'],['Get Videos','search.list · 50 video'],
+['Get More Videos','search.list halaman 2'],['Merge Data','append'],['Split Out','pecah + dedupe'],
+['Get Video Data','videos.list batch 50'],['Get Specifics','ratakan field'],
+['The Magic','skor: kecepatan + like rate'],['Filter Bad Videos','true / false'],
+['YouTube','get channel'],['Simpan','riwayat + ekspor']];
+var AP={running:false,nodes:{},logs:[],result:null,sessionKey:'',
+cfg:{query:'',mode:'shorts',lang:'id',region:'ID',maxAgeDays:90,minViews:5000,minScore:40,top:8}};
+function apNative(){return !!(window.WaveNative&&WaveNative.autopilotRun);}
+function apHasKey(){try{return apNative()&&!!WaveNative.autopilotHasKey();}catch(e){return false;}}
+function apFmt(n){return n==null?'—':Number(n).toLocaleString('id-ID');}
+function apClamp(x){return Math.max(0,Math.min(1,x));}
+function apDur(iso){var m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||'');
+return m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0;}
+function apMagic(v,now){var age=Math.max((now-v.publishedAtMs)/864e5,.25),vpd=v.views/age;
+var lr=(v.likes||0)/Math.max(v.views,1),cr=(v.comments||0)/Math.max(v.views,1);
+var fresh=apClamp(1-Math.max(age-7,0)/83);
+v.ageDays=Math.round(age*100)/100;v.viewsPerDay=Math.round(vpd);
+v.likeRate=Math.round(lr*10000)/10000;v.commentRate=Math.round(cr*10000)/10000;
+v.engagementRate=Math.round(((v.likes||0)+(v.comments||0))/Math.max(v.views,1)*10000)/10000;
+v.viewToLike=Math.round(v.views/Math.max(v.likes||0,1)*100)/100;
+v.score=Math.round((40*apClamp(vpd>0?Math.log10(vpd)/6:0)+35*apClamp(lr/.08)
++15*apClamp(cr/.005)+10*fresh)*10)/10;return v;}
+function apFilterReasons(v,cfg){var r=[];
+if(v.privacy!=='public')r.push('bukan publik');
+if(v.live!=='none')r.push('live/upcoming');
+if(cfg.mode==='shorts'&&(v.durationSec<8||v.durationSec>180))r.push('durasi '+v.durationSec+'d bukan Shorts');
+if(cfg.mode==='long'&&v.durationSec<240)r.push('durasi '+v.durationSec+'d terlalu pendek');
+if(v.ageDays>cfg.maxAgeDays)r.push('umur '+Math.round(v.ageDays)+' hari');
+if(v.views<cfg.minViews)r.push('views '+apFmt(v.views));
+if(v.viewsPerDay<1000)r.push('views/hari '+apFmt(v.viewsPerDay));
+if(v.likeRate<.025)r.push('like rate '+(v.likeRate*100).toFixed(1)+'%');
+if(v.engagementRate<.03)r.push('engagement '+(v.engagementRate*100).toFixed(1)+'%');
+if(v.score<cfg.minScore)r.push('skor '+v.score);return r;}
+function apStatus(v){var vsr=v.viewToSub;
+if(v.viewToLike<=12||vsr>=10)return'OUTLIER';
+if(v.viewToLike<=20||vsr>=5)return'AMAZING';
+if(v.viewToLike<=33||vsr>=3)return'GREAT';return'NORMAL';}
+function apRuns(){if(!Array.isArray(S.autopilotRuns))S.autopilotRuns=[];return S.autopilotRuns;}
+function apNodeHtml(i){var st=AP.nodes[i+1]||{};
+return '<div class="ap-node '+(st.state||'')+'" id="apNode'+(i+1)+'"><span class="ap-num">'+(i+1)+'</span>'
++'<b><span class="ap-dot"></span>'+AP_NODES[i][0]+'</b><span>'+AP_NODES[i][1]+'</span>'
++'<div class="ap-count" id="apCount'+(i+1)+'">'+esc(st.count||'')+'</div></div>';}
+function apSetNode(step,state,count,log){AP.nodes[step]={state:state,count:count||''};
+var el=document.getElementById('apNode'+step);
+if(el){el.className='ap-node '+state;var c=document.getElementById('apCount'+step);if(c)c.textContent=count||'';}
+if(log){AP.logs.push(step+' '+log);var l=document.getElementById('apLog');
+if(l){l.textContent=AP.logs.join('\n');l.scrollTop=l.scrollHeight;}}}
+window.wcAutopilotNode=function(step,state,count,log){apSetNode(step,state,count,log);};
+window.wcAutopilotDone=function(json){var r;try{r=typeof json==='string'?JSON.parse(json):json;}catch(e){r=null;}
+AP.running=false;if(r)apFinish(r);else{apSetNode(11,'err','','Hasil tidak terbaca.');render();}};
+window.wcAutopilotError=function(step,msg){AP.running=false;
+apSetNode(step||1,'err','',msg);toast(msg);var b=document.getElementById('apRunBtn');
+if(b){b.disabled=false;b.textContent='Jalankan Autopilot';}};
+function apFinish(r){AP.result=r;var runs=apRuns();runs.unshift(r);
+S.autopilotRuns=runs.slice(0,5);
+audit(S,'autopilot_run',r.query+' · '+(r.passed||[]).length+' lolos, '+(r.rejected||[]).length+' ditolak');
+save();render();toast('Autopilot selesai: '+(r.passed||[]).length+' kandidat lolos');}
+function apSaveKey(){var inp=document.getElementById('apKey');var k=inp?inp.value.trim():'';
+if(!k){toast('Isi API key dulu');return;}
+if(apNative()){var ok=false;try{ok=!!WaveNative.autopilotSaveKey(k);}catch(e){}
+if(inp)inp.value='';
+if(ok){toast('API key tersimpan terenkripsi di HP ini');render();}
+else toast('API key gagal disimpan. Coba lagi.');}
+else{AP.sessionKey=k;if(inp)inp.value='';
+toast('Mode HTML: key hanya sesi halaman ini, tidak disimpan');render();}}
+function apClearKey(){if(apNative()){try{WaveNative.autopilotClearKey();}catch(e){}}
+AP.sessionKey='';toast('API key dihapus');render();}
+function apReadCfg(){function v(id){var e=document.getElementById(id);return e?e.value:'';}
+var lr=(v('apLang')||'id|ID').split('|');
+AP.cfg={query:v('apTopic').trim(),mode:v('apMode')||'shorts',lang:lr[0],region:lr[1],
+maxAgeDays:parseInt(v('apAge'),10)||90,minViews:parseInt(v('apMinViews'),10)||0,
+minScore:parseFloat(v('apMinScore'))||0,top:parseInt(v('apTop'),10)||8};
+return AP.cfg;}
+function apRun(){if(AP.running)return;var cfg=apReadCfg();
+if(!cfg.query){toast('Isi topik dulu');return;}
+var keyInp=document.getElementById('apKey');
+var typed=keyInp?keyInp.value.trim():'';
+if(apNative()&&typed){try{WaveNative.autopilotSaveKey(typed);}catch(e){}if(keyInp)keyInp.value='';}
+if(!apNative()&&typed){AP.sessionKey=typed;if(keyInp)keyInp.value='';}
+if(apNative()&&!apHasKey()){toast('Simpan API key YouTube dulu di kolom di atas');return;}
+if(!apNative()&&!AP.sessionKey){toast('Isi API key dulu (mode HTML: hanya sesi halaman)');return;}
+AP.running=true;AP.nodes={};AP.logs=[];AP.result=null;render();
+if(apNative()){try{WaveNative.autopilotRun(JSON.stringify(cfg));}
+catch(e){window.wcAutopilotError(1,'Gagal memulai Autopilot native: '+e.message);}}
+else apPreviewRun(cfg,AP.sessionKey);}
+function apApi(path,params,key){var u='https://www.googleapis.com/youtube/v3/'+path+'?'
++new URLSearchParams(Object.assign({},params,{key:key})).toString();
+return fetch(u).then(function(r){return r.json().then(function(d){
+if(!r.ok)throw new Error(path+' '+r.status+': '+((d.error&&d.error.message)||'gagal'));return d;});})
+.catch(function(e){if(e.message&&e.message.indexOf(':')>=0)throw e;
+return new Promise(function(resolve,reject){var cb='apCb'+Math.random().toString(36).slice(2);
+var s=document.createElement('script');
+var timer=setTimeout(function(){cleanup();reject(new Error(
+'Jaringan gagal: halaman diblokir untuk ambil data keluar. Buka di Chrome atau pakai APK. Ini bukan error API key.'));},15000);
+function cleanup(){clearTimeout(timer);delete window[cb];s.remove();}
+window[cb]=function(d){cleanup();if(d.error)reject(new Error(path+': '+d.error.message));else resolve(d);};
+s.onerror=function(){cleanup();reject(new Error('Jaringan gagal. Periksa internet. Ini bukan error API key.'));};
+s.src=u+'&callback='+cb;document.head.appendChild(s);});});}
+async function apPreviewRun(cfg,key){var step=1;
+try{apSetNode(1,'run','','Chat Trigger: '+cfg.query);apSetNode(1,'ok','1 item','');
+var after=new Date(Date.now()-cfg.maxAgeDays*864e5).toISOString();
+var base={part:'snippet',type:'video',maxResults:50,q:cfg.query,order:'viewCount',
+publishedAfter:after,relevanceLanguage:cfg.lang,regionCode:cfg.region};
+if(cfg.mode==='shorts')base.videoDuration='short';
+step=2;apSetNode(2,'run','','Get Videos: search.list 50 video...');
+var p1=await apApi('search',base,key);var items=p1.items||[];
+apSetNode(2,'ok',items.length+' video','Get Videos: '+items.length+' video');
+step=3;apSetNode(3,'run','','Get More Videos: halaman 2...');
+if(p1.nextPageToken){var p2=await apApi('search',Object.assign({},base,{pageToken:p1.nextPageToken}),key);
+apSetNode(3,'ok',(p2.items||[]).length+' video','Get More Videos: '+(p2.items||[]).length+' video');
+items=items.concat(p2.items||[]);}
+else apSetNode(3,'ok','0 video','Get More Videos: tidak ada halaman 2');
+step=4;apSetNode(4,'ok','2 item','Merge Data (append): '+items.length+' item');
+step=5;var ids=[...new Set(items.map(function(i){return i.id&&i.id.videoId;}).filter(Boolean))];
+apSetNode(5,'ok',ids.length+' unik','Split Out: '+ids.length+' video unik');
+step=6;apSetNode(6,'run','','Get Video Data: videos.list batch 50...');
+var vids=[];for(var i=0;i<ids.length;i+=50){
+var d=await apApi('videos',{part:'snippet,statistics,contentDetails,status',
+id:ids.slice(i,i+50).join(',')},key);vids=vids.concat(d.items||[]);}
+apSetNode(6,'ok',vids.length+' video','Get Video Data: '+vids.length+' video (batch 50)');
+step=7;var now=Date.now();
+var flat=vids.map(function(it){return{videoId:it.id,title:it.snippet.title,
+channelId:it.snippet.channelId,channel:it.snippet.channelTitle,
+publishedAt:it.snippet.publishedAt,publishedAtMs:new Date(it.snippet.publishedAt).getTime(),
+views:+(it.statistics&&it.statistics.viewCount||0),
+likes:it.statistics&&it.statistics.likeCount!=null?+it.statistics.likeCount:null,
+comments:it.statistics&&it.statistics.commentCount!=null?+it.statistics.commentCount:null,
+durationSec:apDur(it.contentDetails.duration),privacy:it.status.privacyStatus,
+live:it.snippet.liveBroadcastContent||'none',
+url:'https://www.youtube.com/watch?v='+it.id,
+thumbnail:(it.snippet.thumbnails&&it.snippet.thumbnails.high&&it.snippet.thumbnails.high.url)||''};});
+apSetNode(7,'ok',flat.length+' item','Get Specifics: '+flat.length+' item rata');
+step=8;flat.forEach(function(v){apMagic(v,now);});
+apSetNode(8,'ok',flat.length+' skor','The Magic: skor dihitung untuk '+flat.length+' video');
+step=9;var passed=[],rejected=[];
+flat.forEach(function(v){v.rejectReasons=apFilterReasons(v,cfg);
+(v.rejectReasons.length?rejected:passed).push(v);});
+passed.sort(function(a,b){return b.score-a.score;});
+rejected=rejected.concat(passed.slice(cfg.top));passed=passed.slice(0,cfg.top);
+apSetNode(9,'ok',passed.length+' lolos','Filter Bad Videos: '+passed.length+' lolos, '+rejected.length+' ditolak');
+step=10;apSetNode(10,'run','','YouTube get channel...');
+if(passed.length){var ch=[...new Set(passed.map(function(v){return v.channelId;}))].join(',');
+var cd=await apApi('channels',{part:'snippet,statistics',id:ch},key);
+var map={};(cd.items||[]).forEach(function(c){map[c.id]=c;});
+passed.forEach(function(v){var c=(map[v.channelId]||{}).statistics||{};
+v.subscribers=c.hiddenSubscriberCount?null:(+c.subscriberCount||null);
+v.channelVideos=+c.videoCount||null;
+v.viewToSub=v.subscribers?Math.round(v.views/v.subscribers*100)/100:null;
+v.status=apStatus(v);});}
+apSetNode(10,'ok',passed.length+' channel','YouTube get channel: '+passed.length+' dilengkapi');
+step=11;apSetNode(11,'ok','tersimpan','Simpan: '+passed.length+' kandidat siap dibuat Mission / dikirim ke Ruang');
+AP.running=false;
+apFinish({query:cfg.query,fetchedAt:new Date(now).toISOString(),mode:cfg.mode,passed:passed,rejected:rejected});
+}catch(e){window.wcAutopilotError(step,e.message);}}
+function apResult(){return AP.result||apRuns()[0]||null;}
+function apPackageMd(r){var lines=['# Paket Produksi Wave Autopilot','',
+'Topik: '+r.query,'Diambil: '+r.fetchedAt,
+'Hasil: '+((r.passed||[]).length+(r.rejected||[]).length)+' video dicek, '
++(r.passed||[]).length+' lolos, '+(r.rejected||[]).length+' ditolak filter','',
+'## Kandidat outlier (riset pola, BUKAN menyalin video orang)',''];
+(r.passed||[]).forEach(function(v,i){lines.push((i+1)+'. ['+(v.status||'NORMAL')+' · skor '+v.score+'] '+v.title);
+lines.push('   '+v.url+' · '+apFmt(v.views)+' views · '+apFmt(v.viewsPerDay)+'/hari · like '
++(v.likeRate*100).toFixed(1)+'% · channel '+v.channel+' · subs '+apFmt(v.subscribers)
++' · view/sub '+(v.viewToSub==null?'—':v.viewToSub)+'x · '+v.durationSec+' dtk · umur '+Math.round(v.ageDays)+' hari');});
+lines.push('','## Tugas agen (kirim ke sesi masing-masing, hasil berupa file)','',
+'@Riset nilai hook & pola kandidat di atas, pilih 1 ide orisinal, tulis file riset.md',
+'@Script tulis naskah dari ide terpilih, hook 3 detik pertama, file script.md',
+'@ArahanSeni tentukan gaya visual & karakter, file art-direction.md',
+'@Storyboard pecah naskah per adegan + timing, file storyboard.md',
+'@Animasi buat gerakan per adegan, file animasi.mp4 / aset adegan',
+'@Voice voice over + SFX per adegan, file voice.wav',
+'@EditingQC potong, subtitle, cek fakta & hak cipta, file final.mp4 + laporan QC',
+'@Leader kumpulkan semua file, QC akhir, baru upload. Chat grup hanya notifikasi.');
+return lines.join('\n');}
+function apExport(kind){var r=apResult();if(!r||!(r.passed||[]).length){toast('Belum ada hasil Autopilot');return;}
+var slug='wave-autopilot-'+String(r.query||'hasil').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+if(kind==='md')download(slug+'-paket-agen.md',apPackageMd(r),'text/markdown;charset=utf-8');
+else if(kind==='json')download(slug+'.json',JSON.stringify(r,null,2),'application/json');
+else{var cols=['score','status','title','url','channel','views','likes','comments','likeRate',
+'viewsPerDay','subscribers','viewToSub','durationSec'];
+download(slug+'.csv',cols.join(',')+'\n'+r.passed.map(function(v){
+return cols.map(function(c){return JSON.stringify(v[c]==null?'':v[c]);}).join(',');}).join('\n'),'text/csv');}
+audit(S,'autopilot_export',kind+' · '+r.query);save();}
+function apMakeMission(){var r=apResult();if(!r||!(r.passed||[]).length){toast('Belum ada hasil Autopilot');return;}
+var brief='Riset pola dari kandidat outlier Autopilot topik "'+r.query
++'". Buat versi orisinal, jangan menyalin video orang.\n\n'+apPackageMd(r);
+var m={id:uid('mis'),name:'Autopilot: '+r.query,topic:r.query,brief:brief,
+objective:'Video orisinal dari pola kandidat outlier terkuat, hook kuat, retensi tinggi',
+channelId:S.channels[0]&&S.channels[0].id,platforms:[activePlatformId(S)],
+format:platformFormatLabel(activePlatformId(S),platformCfg(S,activePlatformId(S)).format),
+durationSec:70,audience:'',visualStyle:'2D animation',language:'Bahasa Indonesia',
+selectedAgentIds:S.agents.map(function(a){return a.id;}),status:'draft',stage:0,
+discussionRounds:S.settings.discussionRounds,deliverables:null,
+memory:[{ts:nowISO(),kind:'brief',text:brief}],createdAt:nowISO(),updatedAt:nowISO()};
+S.missions.push(m);audit(S,'autopilot_mission',m.name);save();
+view='missions';render();toast('Mission draft dibuat dari hasil Autopilot');}
+function apSendRoom(){var r=apResult();if(!r||!(r.passed||[]).length){toast('Belum ada hasil Autopilot');return;}
+var specialists=S.agents.filter(function(a){return a.name!=='Leader';});
+var tagList=(specialists.length?specialists:S.agents).map(function(a){return '@'+a.name;}).join(' ');
+var text='Paket Agen Autopilot — topik "'+r.query+'" ('+r.passed.length+' kandidat lolos)\n'
++tagList+'\n\n'+apPackageMd(r);
+var m=msg(S,null,null,'orchestrator','Leader','orchestrator',false,text);
+m.mentions=taggedAgentsIn(S,text).map(function(a){return a.id;});
+audit(S,'autopilot_room',r.query+' · tag '+m.mentions.length+' agen');save();
+if(m.mentions.length)dispatchMention(m);
+else toast('Tidak ada agen untuk ditag. Tambah agen dulu.');
+view='discussion';render();}
+function apLoadRun(i){var r=apRuns()[i];if(!r)return;AP.result=r;AP.nodes={};AP.logs=[];
+AP.cfg.query=r.query||AP.cfg.query;render();}
+function vAutopilot(){var cfg=AP.cfg;var native=apNative();var hasKey=apHasKey();
+var r=apResult();var runs=apRuns();
+var keyHtml;
+if(native&&hasKey)keyHtml='<div class="ap-keystat">API key tersimpan terenkripsi di HP ini</div>'
++'<div class="btnrow" style="margin:0 0 12px"><button type="button" class="btn sm soft" onclick="apClearKey()">Hapus API Key</button></div>';
+else keyHtml='<label>YouTube API key kamu'+(native?' (disimpan terenkripsi, tidak ditampilkan lagi)':' (mode HTML: hanya sesi halaman ini, tidak disimpan)')+'</label>'
++'<input id="apKey" type="password" placeholder="AIza..." autocomplete="off">'
++'<div class="btnrow" style="margin:0 0 12px"><button type="button" class="btn sm soft" onclick="apSaveKey()">Simpan API Key</button></div>';
+var h='<div class="ap-wrap"><div class="ap-head"><button type="button" class="btn sm soft" onclick="go(\'missions\')">‹ Mission</button>'
++'<h2>Autopilot</h2></div>'
++'<div class="card"><p class="mut" style="margin-top:0">Riset video outlier 11 node, data asli YouTube Data API v3. '
++(native?'Pipeline jalan di aplikasi, key hanya di HP ini.':'Mode HTML preview: fetch langsung dari halaman ini.')
++'</p>'
++'<label>Topik / niche</label><input id="apTopic" value="'+esc(cfg.query)+'" placeholder="contoh: motion graphics" autocomplete="off">'
++keyHtml
++'<div class="ap-grid">'
++'<div><label>Format</label><select id="apMode">'
++'<option value="shorts"'+(cfg.mode==='shorts'?' selected':'')+'>Shorts (≤180 dtk)</option>'
++'<option value="long"'+(cfg.mode==='long'?' selected':'')+'>Panjang (≥4 mnt)</option>'
++'<option value="all"'+(cfg.mode==='all'?' selected':'')+'>Semua</option></select></div>'
++'<div><label>Bahasa / Region</label><select id="apLang">'
++'<option value="id|ID"'+(cfg.lang==='id'?' selected':'')+'>Indonesia</option>'
++'<option value="en|US"'+(cfg.lang==='en'?' selected':'')+'>English / US</option></select></div>'
++'<div><label>Umur maks (hari)</label><input id="apAge" type="number" value="'+cfg.maxAgeDays+'"></div>'
++'<div><label>Views minimum</label><input id="apMinViews" type="number" value="'+cfg.minViews+'"></div>'
++'<div><label>Skor minimum</label><input id="apMinScore" type="number" value="'+cfg.minScore+'"></div>'
++'<div><label>Ambil teratas</label><input id="apTop" type="number" value="'+cfg.top+'"></div>'
++'</div>'
++'<button type="button" class="btn blue" id="apRunBtn" onclick="apRun()"'+(AP.running?' disabled':'')+'>'
++(AP.running?'Autopilot berjalan...':'Jalankan Autopilot')+'</button>'
++'<p class="small">Belum punya key? Google Cloud Console → aktifkan YouTube Data API v3 → Credentials → API key, batasi hanya ke API itu. Satu run memakai 2 search dari kuota 100/hari.</p>'
++'</div>'
++'<div class="card"><div class="ap-nodes">'+AP_NODES.map(function(_,i){return apNodeHtml(i);}).join('')+'</div>'
++'<div class="ap-log" id="apLog">'+esc(AP.logs.length?AP.logs.join('\n'):'Belum jalan. Isi topik + API key, klik Jalankan. Tidak ada data contoh di layar ini.')+'</div></div>';
+h+='<div class="card"><b>Kandidat lolos</b>';
+if(r&&(r.passed||[]).length){
+h+='<p class="mut">Topik "'+esc(r.query)+'" · '+esc(String(r.fetchedAt||'').slice(0,19).replace('T',' '))+' UTC · '
++r.passed.length+' lolos, '+(r.rejected||[]).length+' ditolak</p>'
++'<div class="btnrow" style="margin:0 0 12px">'
++'<button type="button" class="btn sm blue" onclick="apMakeMission()">Buat Mission</button>'
++'<button type="button" class="btn sm" onclick="apSendRoom()">Kirim ke Ruang</button>'
++'<button type="button" class="btn sm soft" onclick="apExport(\'md\')">Paket Agen (.md)</button>'
++'<button type="button" class="btn sm soft" onclick="apExport(\'json\')">JSON</button>'
++'<button type="button" class="btn sm soft" onclick="apExport(\'csv\')">CSV</button></div>'
++'<div class="ap-tablewrap"><table class="ap-table"><tr><th>Skor</th><th>Status</th><th>Video</th>'
++'<th>Views</th><th>Views/hari</th><th>Like %</th><th>Subs</th><th>View/Sub</th></tr>'
++r.passed.map(function(v){return '<tr><td><b>'+v.score+'</b></td><td><span class="ap-tag">'+esc(v.status||'NORMAL')+'</span></td>'
++'<td><a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(v.title)+'</a><br>'
++'<span class="small">'+esc(v.channel)+' · '+v.durationSec+' dtk · '+Math.round(v.ageDays)+' hari</span></td>'
++'<td>'+apFmt(v.views)+'</td><td>'+apFmt(v.viewsPerDay)+'</td>'
++'<td>'+(v.likeRate*100).toFixed(1)+'%</td><td>'+apFmt(v.subscribers)+'</td>'
++'<td>'+(v.viewToSub==null?'—':v.viewToSub)+'x</td></tr>';}).join('')
++'</table></div>'
++'<details style="margin-top:12px"><summary class="mut" style="cursor:pointer">Yang ditolak filter + alasannya ('+(r.rejected||[]).length+')</summary>'
++'<div class="ap-tablewrap"><table class="ap-table"><tr><th>Video</th><th>Skor</th><th>Alasan ditolak</th></tr>'
++(r.rejected||[]).map(function(v){return '<tr><td><a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(v.title)+'</a></td>'
++'<td>'+v.score+'</td><td class="small">'+esc((v.rejectReasons||[]).join(', ')||'di luar teratas')+'</td></tr>';}).join('')
++'</table></div></details>';
+}else if(r){
+h+='<div class="ap-empty">Tidak ada yang lolos filter untuk topik "'+esc(r.query)
++'". Turunkan views/skor minimum atau ganti topik. Hasil kosong apa adanya, tidak dikarang.</div>';
+}else{
+h+='<div class="ap-empty">Hasil asli muncul di sini setelah workflow jalan.</div>';
+}
+if(runs.length>1){h+='<div class="ap-hist"><span class="small" style="align-self:center">Riwayat:</span>'
++runs.map(function(x,i){return '<button type="button" class="btn sm soft" onclick="apLoadRun('+i+')">'
++esc(x.query)+' · '+(x.passed||[]).length+' lolos</button>';}).join('')+'</div>';}
+h+='</div></div>';
+return h;}
+
 </script>
 <script>
 'use strict';
 window.addEventListener('resize',function(){requestAnimationFrame(markPresenceRun);});
 window.__wcRenderCount=0;function render(){var __t0=performance.now();window.__wcRenderCount++;try{console.log('[render]',window.__wcRenderCount,new Error().stack.split('\n')[2]);}catch(e){}if(document.body.classList.contains('wc-typing')&&view==='discussion'){window.__wcPendingRender=true;return;}renderNav();var app=document.getElementById('app');
-var map={dashboard:vDashboard,missions:vMissions,missionDetail:vMissionDetail,agents:vAgents,
+var map={dashboard:vDashboard,missions:vMissions,missionDetail:vMissionDetail,autopilot:vAutopilot,agents:vAgents,
 discussion:vDiscussion,tasks:vTasks,research:vResearch,memory:vMemory,settings:vSettings};
 document.body.className=document.body.className.replace(/\bview-[a-zA-Z]+\b/g,'').trim();document.body.classList.add('view-'+view);window.__wcView=view;try{if(window.WaveNative&&WaveNative.setActiveView)WaveNative.setActiveView(view);}catch(e){}
 app.innerHTML=subNavHtml()+(map[view]||vDashboard)();if(window.wcRefreshLang)window.wcRefreshLang();save();window.scrollTo(0,0);renderYtSync();
@@ -3290,7 +3613,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
 
   /* ---------- Bahasa Aplikasi ID / EN ---------- */
   var DICT={
-    "Beranda":"Home","Agen":"Agents","Ruang":"Room","Pengaturan":"Settings",
+    "Beranda":"Home","Autopilot":"Autopilot","Riset video outlier 11 node · data asli YouTube":"11-node outlier video research · real YouTube data","Jalankan Autopilot":"Run Autopilot","Autopilot berjalan...":"Autopilot running...","Kandidat lolos":"Passing candidates","Buat Mission":"Create Mission","Kirim ke Ruang":"Send to Room","Hapus API Key":"Delete API Key","Simpan API Key":"Save API Key","API key tersimpan terenkripsi di HP ini":"API key stored encrypted on this phone","Topik / niche":"Topic / niche","Format":"Format","Bahasa / Region":"Language / Region","Umur maks (hari)":"Max age (days)","Views minimum":"Minimum views","Skor minimum":"Minimum score","Ambil teratas":"Take top","Hasil asli muncul di sini setelah workflow jalan.":"Real results appear here after the workflow runs.","Agen":"Agents","Ruang":"Room","Pengaturan":"Settings",
     "Bekerja":"Working","Selesai":"Done","Tidur":"Sleeping","Approval":"Approval",
     "Menunggu approval":"Awaiting approval","Perlu keputusanmu":"Needs your decision",
     "Tim agen":"Agent team","Mission aktif":"Active mission","Deliverable terakhir":"Latest deliverable",
@@ -3305,7 +3628,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
     "Agen & Cookie":"Agents & Cookie","Hapus Sesi Akun":"Delete Account Session",
     "Koneksi Agen":"Agent Connections","Channel YouTube":"YouTube Channel",
     "+ Tambah Channel":"+ Add Channel","Ekspor Data":"Export Data","Impor Data":"Import Data",
-    "Update Terbaru":"Latest Updates","Versi 1.5.4 · 26 Des 2026":"Version 1.5.4 · Dec 26, 2026","Leader akun pertama":"Leader, the first account","Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.":"Leader signs in with its account cookie . Profile and Usage synced from that session in the APK.","Satu agen awal":"One initial agent","Awalnya hanya Leader. Agen lain kamu masukkan sendiri via cookie.":"Only Leader at first. Add other agents yourself via cookie.","Frame chat tetap terlihat, klik untuk ngobrol di pop-up, reply mengutip, dan lampiran file apa saja.":"Chat frame stays visible, click to chat in a pop-up, quoted replies, and attachments of any file.","Pipeline mission":"Mission pipeline","Ikon agen tampil di tiap tahap yang dicentang dan tahap aktif.":"Agent icons appear on every checked and active stage.","Pengaturan clean":"Clean Settings","Satu kartu tanpa header, Bahasa Indonesia / English, Tampilan Gelap / Terang / Sistem.":"One card with no headers, Indonesian / English language, Dark / Light / System appearance.","Channel Dwhy Wave saja":"Dwhy Wave channel only","Tombol Channel Dwhy Wave ada di Lisensi & Kredit, masuk ke youtube.com/@dwhywave.":"The Dwhy Wave channel button is in License & Credits and opens youtube.com/@dwhywave.","Beranda satu layar":"One-screen Home","Di HP pas satu layar, tidak perlu scroll.":"Fits one phone screen, no scrolling needed.","Blur glossy smooth":"Smooth glossy blur","Efek blur glossy ringan, gerakan halus, pop-up tidak numpuk lintas tab.":"Light glossy blur, smooth motion, pop-ups never stack across tabs.","Leader adalah akun pertama":"Leader is the first account","yang masuk di aplikasi ini.":"to enter this app.","Leader wajib pakai cookie akunnya.":"Leader must use its account cookie.","Profil dan Usage-nya tersinkron dari sesi cookie itu di APK.":"Its profile and Usage sync from that cookie session in the APK.","Cookie Leader":"Leader Cookie","Tempel cookie Leader di sini":"Paste the Leader cookie here","Cookie Leader wajib diisi untuk masuk.":"The Leader cookie is required to enter.","Masuk sebagai Leader":"Enter as Leader","Di HTML cookie langsung dibuang dan tidak disimpan. Di APK cookie Leader terenkripsi Android Keystore hanya di HP ini dan sesinya tersimpan di profil terisolasi. Agen lain juga masuk via cookie.":"In HTML the cookie is discarded immediately and never stored. In the APK the Leader cookie is encrypted with Android Keystore only on this phone and its session stays in an isolated profile. Other agents also enter via cookie.","Layar awal masuk Leader":"Leader entry start screen","Layar Awal Cookie Leader":"Leader Cookie Start Screen","Profil Leader, akun pertama yang masuk dengan cookie, profil dan Usage tersinkron dari sesi cookie":"Leader profile, the first account entering with a cookie, profile and Usage synced from the cookie session","Profil dan Usage tersinkron":"Leader · first account · enters with a cookie · profile and Usage synced","Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.":"Leader signs in with its account cookie . Profile and Usage synced from that session in the APK.","Hapus sesi dan keluar?":"Delete the session and sign out?","Cookie Leader akan dihapus dan kamu keluar ke layar awal. Untuk masuk lagi, wajib memasukkan cookie Leader lagi.":"The Leader cookie will be deleted and you will return to the start screen. To enter again, you must enter the Leader cookie again.","Agen cookie yang masih menunggu sesi APK ikut dibersihkan dari daftar.":"Cookie agents still waiting for an APK session will also be removed from the list.","Tidak ada agen cookie yang menunggu sesi APK.":"No cookie agents are waiting for an APK session.","Data mission dan username channel tetap tersimpan.":"Mission data and the channel username stay saved.","Di APK, sesi WebView tiap akun juga dihapus dari perangkat ini.":"In the APK, each account's WebView session is also deleted from this device.","Hapus Sesi & Keluar":"Delete Session & Sign Out","Sesi akun dihapus. Leader keluar.":"Account session deleted. Leader signed out.","Pilih akun yang sesinya dihapus":"Choose accounts whose sessions to delete","Centang akun yang mau dihapus sesinya. Akun yang tidak dicentang tetap aman.":"Check the accounts whose sessions you want to delete. Unchecked accounts stay safe.","akun dipilih":"accounts selected","Hapus Sesi Terpilih":"Delete Selected Sessions","Kembali":"Back","Sesi akun terpilih dihapus.":"Selected account sessions deleted.","Leader tetap masuk.":"Leader stays signed in.","Akun pertama · cookie Leader":"First account · Leader cookie","Agen cookie":"Cookie agent","Hapus sesi akun terpilih?":"Delete the selected account sessions?","Leader masuk sebagai akun pertama.":"Leader entered as the first account.","YouTube @dwhywave — data publik realtime":"YouTube @dwhywave — realtime public data","Username / handle YouTube":"YouTube username / handle","Sinkron tiap 5 menit":"Syncs every 5 minutes","Sinkronkan sekarang":"Sync now","Sinkronkan":"Sync","Terakhir":"Last","Berikutnya":"Next","Data publik dicari by username ini secara realtime tanpa login. Boleh ditulis dengan atau tanpa @.":"Public data is looked up by this username in realtime without signing in. The @ is optional.","Username YouTube tidak boleh kosong. Isi handle 3–30 karakter (huruf, angka, titik, garis bawah, atau strip), boleh tanpa @.":"YouTube username cannot be empty. Enter a 3–30 character handle (letters, numbers, dots, underscores, or hyphens); the @ is optional.","Tentang":"About","Versi 1.5.4":"Version 1.5.4","Lisensi & Kredit":"License & Credits","Channel Dwhy Wave":"Dwhy Wave Channel","Buka channel YouTube":"Open YouTube channel","ketuk untuk membuka channel":"tap to open the channel",
+    "Update Terbaru":"Latest Updates","Versi 1.6.0 · 26 Des 2026":"Version 1.6.0 · Dec 26, 2026","Leader akun pertama":"Leader, the first account","Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.":"Leader signs in with its account cookie . Profile and Usage synced from that session in the APK.","Satu agen awal":"One initial agent","Awalnya hanya Leader. Agen lain kamu masukkan sendiri via cookie.":"Only Leader at first. Add other agents yourself via cookie.","Frame chat tetap terlihat, klik untuk ngobrol di pop-up, reply mengutip, dan lampiran file apa saja.":"Chat frame stays visible, click to chat in a pop-up, quoted replies, and attachments of any file.","Pipeline mission":"Mission pipeline","Ikon agen tampil di tiap tahap yang dicentang dan tahap aktif.":"Agent icons appear on every checked and active stage.","Pengaturan clean":"Clean Settings","Satu kartu tanpa header, Bahasa Indonesia / English, Tampilan Gelap / Terang / Sistem.":"One card with no headers, Indonesian / English language, Dark / Light / System appearance.","Channel Dwhy Wave saja":"Dwhy Wave channel only","Tombol Channel Dwhy Wave ada di Lisensi & Kredit, masuk ke youtube.com/@dwhywave.":"The Dwhy Wave channel button is in License & Credits and opens youtube.com/@dwhywave.","Beranda satu layar":"One-screen Home","Di HP pas satu layar, tidak perlu scroll.":"Fits one phone screen, no scrolling needed.","Blur glossy smooth":"Smooth glossy blur","Efek blur glossy ringan, gerakan halus, pop-up tidak numpuk lintas tab.":"Light glossy blur, smooth motion, pop-ups never stack across tabs.","Leader adalah akun pertama":"Leader is the first account","yang masuk di aplikasi ini.":"to enter this app.","Leader wajib pakai cookie akunnya.":"Leader must use its account cookie.","Profil dan Usage-nya tersinkron dari sesi cookie itu di APK.":"Its profile and Usage sync from that cookie session in the APK.","Cookie Leader":"Leader Cookie","Tempel cookie Leader di sini":"Paste the Leader cookie here","Cookie Leader wajib diisi untuk masuk.":"The Leader cookie is required to enter.","Masuk sebagai Leader":"Enter as Leader","Di HTML cookie langsung dibuang dan tidak disimpan. Di APK cookie Leader terenkripsi Android Keystore hanya di HP ini dan sesinya tersimpan di profil terisolasi. Agen lain juga masuk via cookie.":"In HTML the cookie is discarded immediately and never stored. In the APK the Leader cookie is encrypted with Android Keystore only on this phone and its session stays in an isolated profile. Other agents also enter via cookie.","Layar awal masuk Leader":"Leader entry start screen","Layar Awal Cookie Leader":"Leader Cookie Start Screen","Profil Leader, akun pertama yang masuk dengan cookie, profil dan Usage tersinkron dari sesi cookie":"Leader profile, the first account entering with a cookie, profile and Usage synced from the cookie session","Profil dan Usage tersinkron":"Leader · first account · enters with a cookie · profile and Usage synced","Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.":"Leader signs in with its account cookie . Profile and Usage synced from that session in the APK.","Hapus sesi dan keluar?":"Delete the session and sign out?","Cookie Leader akan dihapus dan kamu keluar ke layar awal. Untuk masuk lagi, wajib memasukkan cookie Leader lagi.":"The Leader cookie will be deleted and you will return to the start screen. To enter again, you must enter the Leader cookie again.","Agen cookie yang masih menunggu sesi APK ikut dibersihkan dari daftar.":"Cookie agents still waiting for an APK session will also be removed from the list.","Tidak ada agen cookie yang menunggu sesi APK.":"No cookie agents are waiting for an APK session.","Data mission dan username channel tetap tersimpan.":"Mission data and the channel username stay saved.","Di APK, sesi WebView tiap akun juga dihapus dari perangkat ini.":"In the APK, each account's WebView session is also deleted from this device.","Hapus Sesi & Keluar":"Delete Session & Sign Out","Sesi akun dihapus. Leader keluar.":"Account session deleted. Leader signed out.","Pilih akun yang sesinya dihapus":"Choose accounts whose sessions to delete","Centang akun yang mau dihapus sesinya. Akun yang tidak dicentang tetap aman.":"Check the accounts whose sessions you want to delete. Unchecked accounts stay safe.","akun dipilih":"accounts selected","Hapus Sesi Terpilih":"Delete Selected Sessions","Kembali":"Back","Sesi akun terpilih dihapus.":"Selected account sessions deleted.","Leader tetap masuk.":"Leader stays signed in.","Akun pertama · cookie Leader":"First account · Leader cookie","Agen cookie":"Cookie agent","Hapus sesi akun terpilih?":"Delete the selected account sessions?","Leader masuk sebagai akun pertama.":"Leader entered as the first account.","YouTube @dwhywave — data publik realtime":"YouTube @dwhywave — realtime public data","Username / handle YouTube":"YouTube username / handle","Sinkron tiap 5 menit":"Syncs every 5 minutes","Sinkronkan sekarang":"Sync now","Sinkronkan":"Sync","Terakhir":"Last","Berikutnya":"Next","Data publik dicari by username ini secara realtime tanpa login. Boleh ditulis dengan atau tanpa @.":"Public data is looked up by this username in realtime without signing in. The @ is optional.","Username YouTube tidak boleh kosong. Isi handle 3–30 karakter (huruf, angka, titik, garis bawah, atau strip), boleh tanpa @.":"YouTube username cannot be empty. Enter a 3–30 character handle (letters, numbers, dots, underscores, or hyphens); the @ is optional.","Tentang":"About","Versi 1.6.0":"Version 1.6.0","Lisensi & Kredit":"License & Credits","Channel Dwhy Wave":"Dwhy Wave Channel","Buka channel YouTube":"Open YouTube channel","ketuk untuk membuka channel":"tap to open the channel",
     "Label Kejujuran":"Honesty Labels","Reset Semua Data":"Reset All Data",
     "Tutup":"Close","Simpan":"Save","Batal":"Cancel","Setujui":"Approve",
     "Minta Revisi":"Request Revision","Buka Mission":"Open Mission","Konten Terupload":"Uploaded Content",
