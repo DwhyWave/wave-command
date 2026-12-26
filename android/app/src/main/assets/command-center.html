@@ -1862,7 +1862,11 @@ function renderYtSync(){var st=ytSyncState();
 document.querySelectorAll('[data-yt-sync-line]').forEach(function(el){el.textContent='Data publik · '+ytHandle()+' · sinkron tiap 5 menit · terakhir '+ytSyncClock(st.last)+' · berikutnya '+ytSyncCountdown(st.remain);});
 document.querySelectorAll('[data-yt-sync-last]').forEach(function(el){el.textContent=ytSyncClock(st.last);});
 document.querySelectorAll('[data-yt-sync-next]').forEach(function(el){el.textContent=ytSyncCountdown(st.remain);});}
-function ytSyncNow(){ytSyncLast=Date.now();try{localStorage.setItem('waveCommand.youtubeSyncLast',String(ytSyncLast));}catch(e){}renderYtSync();toast('Sinkron direset, data diambil sekarang.');}
+function ytSyncNow(){if(window.WaveNative&&WaveNative.youtubeSync){toast('Mengambil data '+ytHandle()+'…');WaveNative.youtubeSync(ytHandle());}
+else toast('Data asli YouTube diambil di APK.');}
+window.wcYouTubeData=function(payload){try{var d=typeof payload==='string'?JSON.parse(payload):payload;
+S.youtube=d;ytSyncLast=d.fetchedAt||Date.now();try{localStorage.setItem('waveCommand.youtubeSyncLast',String(ytSyncLast));}catch(e){}
+save();render();}catch(e){}};
 setInterval(function(){if(document.querySelector('[data-yt-sync-line],[data-yt-sync-last],[data-yt-sync-next]'))renderYtSync();},1000);
 
 function normalizeDwhyChannel(){
@@ -2214,7 +2218,7 @@ var apid=activePlatformId(S),apname=platformName(apid);
 h+='<div class="card home-channel" data-home-popup="uploads" onclick="openUploads()" role="button" tabindex="0" aria-label="Performa '+apname+', ketuk untuk konten terupload">'
 +'<span class="chan-ic plat-'+apid+'">'+platformIcon(apid)+'</span>'
 +'<span class="grow"><span class="k">Performa '+apname+(apid==='youtube'&&ch?' · '+esc(ch.name):'')+'</span>'
-+'<span class="t">Belum ada data performa</span>'
++'<span class="t">'+(apid==='youtube'&&S.youtube?esc(S.youtube.subscriberText||S.youtube.name||'Data YouTube')+(S.youtube.videos&&S.youtube.videos[0]?' · '+esc(S.youtube.videos[0].title):''):'Belum ada data performa')+'</span>'
 +(apid==='youtube'
 ?'<span class="d" data-yt-sync-line>Data publik · '+ytHandle()+' · sinkron tiap 5 menit</span>'
 :'<span class="d">'+esc(platformUsername(apid)||apname)+' · login resmi belum terhubung</span>')

@@ -35,9 +35,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Wave Command, Muse version, built from scratch.
- * The main UI is exactly the latest command-center.html embedded as an asset;
- * the isolated-account session engine is written in-house (SessionEngine).
+ * Wave Command versi Muse, dibangun dari nol.
+ * UI utama persis command-center.html terbaru yang tertanam sebagai aset;
+ * mesin sesi akun terisolasi ditulis sendiri (SessionEngine).
  */
 public class MainActivity extends Activity {
     private static final int REQ_ACCOUNT = 91;
@@ -47,7 +47,8 @@ public class MainActivity extends Activity {
     private SessionEngine engine;
     private FirebaseClient firebase;
     private RoomchatClient room;
-    /** Latest agent id list from the HTML (syncSessions bridge), to reply with session status. */
+    private final YouTubeClient youtube = new YouTubeClient();
+    /** Daftar id agen terakhir dari HTML (bridge syncSessions), untuk balas status sesi. */
     private final List<String> lastAgentIds = new ArrayList<>();
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean roomPollInFlight = false;
@@ -67,9 +68,9 @@ public class MainActivity extends Activity {
             + "else{var box=document.getElementById('leader-cookie');"
             + "if(box&&box.value.trim())WaveNative.loginCookie('agt_muse_utama',box.value.trim());}"
             + "}catch(e){}},true);}"
-            // The new HTML cookieImport returns the agent id (string) if valid, null on failure.
-            // Native login is opened ONLY for that id and only if the id really is in S.agents;
-            // validation failure = no browser, no session for the wrong last agent.
+            // cookieImport HTML baru return id agen (string) bila valid, null bila gagal.
+            // Login native HANYA dibuka untuk id itu dan hanya bila id benar ada di S.agents;
+            // validasi gagal = tidak ada browser, tidak ada sesi untuk agen terakhir yang salah.
             + "if(typeof cookieImport==='function'&&!cookieImport.__wc){var origImport=cookieImport;"
             + "cookieImport=function(){var v=document.getElementById('ckVal');var em=document.getElementById('ckEmail');"
             + "var mb=document.querySelector('[data-agent-method][aria-pressed=\"true\"]');"
@@ -90,8 +91,8 @@ public class MainActivity extends Activity {
             + "?pendingDeleteSessionIds.slice():[];"
             + "if(ids.length)WaveNative.deleteSessions(JSON.stringify(ids));}catch(e){}"
             + "return origDel.apply(this,arguments);};confirmDeleteSession.__wc=1;}"
-            // Firestore syncs ONLY YouTube: format, auto-upload, schedule,
-            // topic evaluation, channel/handle, and uploaded content. Not missions/agents/secrets.
+            // Firestore HANYA sinkron YouTube: format, upload otomatis, jadwal,
+            // evaluasi topik, channel/handle, dan konten terupload. Bukan mission/agen/rahasia.
             + "window.wcYouTubeSubset=function(){var c=(S.channels&&S.channels[0])||{};"
             + "return{youtube:{format:S.settings.youtubeFormat,autoUpload:S.settings.autoUpload,"
             + "uploadSchedule:S.settings.uploadSchedule,topicEvaluation:S.settings.topicEvaluation,"
@@ -103,31 +104,17 @@ public class MainActivity extends Activity {
             + "clearTimeout(wcSyncTimer);wcSyncTimer=setTimeout(function(){"
             + "try{WaveNative.syncFirestore(JSON.stringify(window.wcYouTubeSubset()));}catch(e){}},1500);}}catch(e){}"
             + "return r;};save.__wc=1;}"
-            // Google login button in YouTube Format -> Voice Aura-style Firebase Auth.
-            // The HTML UI is bilingual (ID/EN): match both old labels and set the
-            // label in the page's current language (documentElement.lang, set by
-            // the HTML language switch; fall back to the button's own language).
-            + "function wcGoogleLabel(b,signedIn){var t=(b.textContent||'').trim();"
-            + "var pl=document.documentElement.lang;"
-            + "var en=pl?pl==='en':(t.indexOf('Google Sign-In')>=0||t.indexOf('Google Connected')===0);"
-            + "return signedIn?(en?'Google Connected · YouTube Sync':'Google Terhubung · Sinkron YouTube')"
-            + ":(en?'Google Sign-In':'Login Google');}"
-            + "function wcIsGoogleBtn(t){return t.indexOf('Login Google')===0"
-            + "||t.indexOf('Google Terhubung')===0||t.indexOf('Google Connected')===0"
-            + "||t.indexOf('Google Sign-In')>=0;}"
+            // Tombol Login Google di Format YouTube -> Firebase Auth ala Voice Aura.
             + "function wcHookGoogleBtn(){document.querySelectorAll('button').forEach(function(b){"
-            + "var t=(b.textContent||'').trim();"
-            + "if(b.__wcGoogle){if(wcIsGoogleBtn(t)){var nl=wcGoogleLabel(b,"
-            + "t.indexOf('Google Terhubung')===0||t.indexOf('Google Connected')===0);"
-            + "if(nl!==t)b.textContent=nl;}return;}"
-            + "if(wcIsGoogleBtn(t)){b.__wcGoogle=1;"
+            + "if(b.__wcGoogle)return;var t=(b.textContent||'').trim();"
+            + "if(t.indexOf('Login Google')===0||t.indexOf('Google Sign-In')>=0){b.__wcGoogle=1;"
             + "try{var st=JSON.parse(WaveNative.firebaseStatus());"
-            + "b.textContent=wcGoogleLabel(b,st.signedIn);}catch(e){}"
+            + "b.textContent=st.signedIn?'Google Terhubung · Sinkron YouTube':'Login Google';}catch(e){}"
             + "b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();"
             + "try{WaveNative.googleSignInPrompt();}catch(e){}},true);}});}"
             + "wcHookGoogleBtn();new MutationObserver(wcHookGoogleBtn)"
             + ".observe(document.body,{childList:true,subtree:true});"
-            // Register agent ids with native so session status can be answered any time.
+            // Daftarkan id agen ke native agar status sesi bisa dibalas kapan pun.
             + "try{if(typeof S!=='undefined'&&S.agents){"
             + "WaveNative.syncSessions(JSON.stringify(S.agents.map(function(a){return a.id;})));}}catch(e){}"
             + "})();";
@@ -149,11 +136,11 @@ public class MainActivity extends Activity {
                     syncSessionsToHtml();
                 }
                 Toast.makeText(MainActivity.this,
-                        ok ? "Agent session stored in isolation on this phone."
+                        ok ? "Sesi agen tersimpan terisolasi di HP ini."
                                 : (!SessionEngine.profilesSupported()
-                                        ? "This phone's WebView does not support isolated profiles. "
-                                                + "Login cancelled so accounts do not get mixed up."
-                                        : "Cookie is empty; no session created."),
+                                        ? "WebView HP ini tidak mendukung profil terisolasi. "
+                                                + "Login dibatalkan agar akun tidak tercampur."
+                                        : "Cookie kosong, sesi tidak dibuat."),
                         Toast.LENGTH_LONG).show();
             });
             return ok;
@@ -161,15 +148,14 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void openEmailLogin(String agentId, String email, String name) {
-            // The password is never received/stored by the app: login happens on
-            // the muse.ai page in this agent's isolated profile (including code
-            // & forgot password).
-            runOnUiThread(() -> MainActivity.this.openAccount(agentId, "Login Agent", email, name));
+            // Password tidak diterima/disimpan aplikasi: login di halaman muse.ai
+            // dalam profil terisolasi agen ini (termasuk kode & lupa password).
+            runOnUiThread(() -> MainActivity.this.openAccount(agentId, "Login Agen", email, name));
         }
 
         @JavascriptInterface
         public void openAccount(String agentId) {
-            runOnUiThread(() -> MainActivity.this.openAccount(agentId, "Agent Session", null, null));
+            runOnUiThread(() -> MainActivity.this.openAccount(agentId, "Sesi Agen", null, null));
         }
 
         @JavascriptInterface
@@ -195,8 +181,8 @@ public class MainActivity extends Activity {
         }
 
         /**
-         * The HTML registers its agent id list; native stores it and immediately
-         * replies via window.wcSyncSessions({profilesSupported, agents:[{agentId,sessionPresent}]}).
+         * HTML mendaftarkan daftar id agen; native simpan lalu langsung balas
+         * window.wcSyncSessions({profilesSupported, agents:[{agentId,sessionPresent}]}).
          */
         @JavascriptInterface
         public void syncSessions(String idsJson) {
@@ -219,25 +205,25 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> syncSessionsToHtml());
         }
 
-        // Firebase Auth Google login + Firestore. Cookies/passwords never enter Firestore.
+        // Login Google Firebase Auth + Firestore. Cookie/password tidak masuk Firestore.
         @JavascriptInterface
         public String firebaseStatus() {
             return firebase.statusJson();
         }
 
-        /** Google login button in the YouTube Format sheet (Voice Aura style). */
+        /** Tombol Login Google di sheet Format YouTube (ala Voice Aura). */
         @JavascriptInterface
         public void googleSignInPrompt() {
             runOnUiThread(() -> {
                 if (!firebase.configured()) {
                     Toast.makeText(MainActivity.this,
-                            "Firebase Google login is not configured yet: fill in apiKey, projectId, "
-                                    + "and webClientId in firebase-config.json. "
-                                    + "Only YouTube data is synced; cookies/passwords never enter Firestore.",
+                            "Login Google Firebase belum terkonfigurasi: isi apiKey, projectId, "
+                                    + "dan webClientId di firebase-config.json. "
+                                    + "Sinkron hanya data YouTube; cookie/password tidak masuk Firestore.",
                             Toast.LENGTH_LONG).show();
                 } else if (firebase.signedIn()) {
                     Toast.makeText(MainActivity.this,
-                            "Google is already connected. Only YouTube data is synced to Firestore.",
+                            "Google sudah terhubung. Hanya data YouTube yang disinkron ke Firestore.",
                             Toast.LENGTH_SHORT).show();
                     loadFirestore();
                 } else {
@@ -272,6 +258,17 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> refreshGoogleButton());
         }
 
+        @JavascriptInterface
+        public void youtubeSync(String handle) {
+            youtube.fetch(handle, (ok, msg, payload) -> runOnUiThread(() -> {
+                if (ok && payload != null) {
+                    web.evaluateJavascript("window.wcYouTubeData&&window.wcYouTubeData("
+                            + org.json.JSONObject.quote(payload) + ")", null);
+                }
+                Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
+            }));
+        }
+
         // ---- Roomchat (Supabase) ----
 
         @JavascriptInterface
@@ -287,9 +284,9 @@ public class MainActivity extends Activity {
         }
 
         /**
-         * Invite an agent (async network). The synchronous JS bridge cannot wait,
-         * so it returns "preparing…" and the setup result is sent to the HTML via
-         * window.wcRoomSetup(name, setupText) — or wcRoomSetup(name, null, errorMessage).
+         * Undang agen (async network). Bridge JS sinkron tidak bisa menunggu,
+         * jadi return "menyiapkan…" dan hasil setup dikirim ke HTML lewat
+         * window.wcRoomSetup(name, setupText) — atau wcRoomSetup(name, null, pesanError).
          */
         @JavascriptInterface
         public String roomInvite(String name) {
@@ -303,13 +300,13 @@ public class MainActivity extends Activity {
                                 + JSONObject.quote(name) + ",null," + JSONObject.quote(msg) + ");";
                 web.evaluateJavascript(js, null);
             }));
-            return "preparing…";
+            return "menyiapkan…";
         }
 
         /**
-         * roomPost(json): {"text","clientId","replyTo","media":[...]} to our own
-         * wave room. Toast only on failure; success is silent (the poll confirms
-         * the message + listening-agent presence).
+         * roomPost(json): {"text","clientId","replyTo","media":[...]} ke room
+         * wave sendiri. Toast hanya bila gagal; sukses diam (poll yang
+         * mengonfirmasi pesan + presence agen mendengarkan).
          */
         @JavascriptInterface
         public void roomPost(String json) {
@@ -346,15 +343,15 @@ public class MainActivity extends Activity {
         startActivityForResult(i, REQ_ACCOUNT);
     }
 
-    /** Reply to the HTML with the session status of all registered agents. Call from the UI thread. */
+    /** Balas status sesi semua agen terdaftar ke HTML. Panggil dari UI thread. */
     private void syncSessionsToHtml() {
         if (web == null) return;
         try {
             JSONArray agents = new JSONArray();
             synchronized (lastAgentIds) {
                 for (String id : lastAgentIds) {
-                    // Auto-capture the cookie from this agent's isolated profile
-                    // (stored Keystore-encrypted) before reporting status.
+                    // Auto-ambil cookie dari profil terisolasi agen ini
+                    // (tersimpan terenkripsi Keystore) sebelum lapor status.
                     agents.put(new JSONObject()
                             .put("agentId", id)
                             .put("sessionPresent", engine.captureSessionCookie(id)));
@@ -377,7 +374,7 @@ public class MainActivity extends Activity {
         if (alive()) Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
     }
 
-    /** Credential Manager: pick a Google account -> ID token -> Firebase Auth. */
+    /** Credential Manager: pilih akun Google -> ID token -> Firebase Auth. */
     private void startGoogleSignIn() {
         if (googleSignInInFlight) return;
         googleSignInInFlight = true;
@@ -386,8 +383,8 @@ public class MainActivity extends Activity {
                     .isGooglePlayServicesAvailable(this);
             if (gms != ConnectionResult.SUCCESS) {
                 googleSignInInFlight = false;
-                toastGoogle("Google login failed: Google Play Services "
-                        + "is unavailable / needs an update (code " + gms + ").");
+                toastGoogle("Login Google gagal: Google Play Services "
+                        + "tidak tersedia / perlu diperbarui (kode " + gms + ").");
                 return;
             }
             GetGoogleIdOption option = new GetGoogleIdOption.Builder()
@@ -407,7 +404,7 @@ public class MainActivity extends Activity {
                             try {
                                 handleGoogleCredential(response);
                             } catch (Throwable t) {
-                                toastGoogle("Google login failed: "
+                                toastGoogle("Login Google gagal: "
                                         + t.getClass().getSimpleName()
                                         + (t.getMessage() != null
                                                 ? ": " + t.getMessage() : ""));
@@ -422,24 +419,23 @@ public class MainActivity extends Activity {
                                 CharSequence detail = e.getErrorMessage();
                                 String msg = type.contains("CANCELED")
                                         || type.contains("CANCELLED")
-                                        ? "Google login cancelled."
-                                        : "Google login failed"
+                                        ? "Login Google dibatalkan."
+                                        : "Login Google gagal"
                                                 + (detail != null && detail.length() > 0
                                                         ? ": " + detail
                                                         : " (" + type + ")");
                                 toastGoogle(msg);
                             } catch (Throwable t) {
-                                toastGoogle("Google login failed: "
+                                toastGoogle("Login Google gagal: "
                                         + t.getClass().getSimpleName());
                             }
                         }
                     });
         } catch (Throwable t) {
-            // NoSuchMethodError/NoClassDefFoundError are Errors, not
-            // Exceptions: they must be caught here or the app crashes
-            // before the account picker appears.
+            // NoSuchMethodError/NoClassDefFoundError adalah Error, bukan
+            // Exception: harus tertangkap di sini agar tidak crash.
             googleSignInInFlight = false;
-            toastGoogle("Google login failed: " + t.getClass().getSimpleName()
+            toastGoogle("Login Google gagal: " + t.getClass().getSimpleName()
                     + (t.getMessage() != null ? ": " + t.getMessage() : ""));
         }
     }
@@ -462,45 +458,33 @@ public class MainActivity extends Activity {
                         }));
                 return;
             } catch (Throwable t) {
-                toastGoogle("Google login failed: Google token could not be read ("
+                toastGoogle("Login Google gagal: token Google tidak terbaca ("
                         + t.getClass().getSimpleName() + ")");
                 return;
             }
         }
-        toastGoogle("Google login failed: unknown credential type ("
+        toastGoogle("Login Google gagal: tipe credential tidak dikenal ("
                 + (credential == null ? "null" : credential.getType()) + ")");
     }
 
-    /**
-     * Match the Google login button text to the current Firebase status.
-     * The HTML UI is bilingual (ID/EN), so the injected JS detects the page
-     * language (documentElement.lang, falling back to the button's own label),
-     * matches both old labels, and sets the label in that language:
-     * "Google Connected · YouTube Sync" / "Google Sign-In" in English, and the
-     * corresponding Indonesian connected / sign-in labels in Indonesian mode.
-     */
+    /** Samakan teks tombol Login Google dengan status Firebase sekarang. */
     private void refreshGoogleButton() {
         if (web == null || !alive()) return;
-        boolean signedIn = firebase.signedIn();
+        String text = firebase.signedIn()
+                ? "Google Terhubung · Sinkron YouTube" : "Login Google";
         web.evaluateJavascript(
                 "document.querySelectorAll('button').forEach(function(b){"
                         + "var t=(b.textContent||'').trim();"
                         + "if(t.indexOf('Login Google')===0||t.indexOf('Google Terhubung')===0"
-                        + "||t.indexOf('Google Connected')===0||t.indexOf('Google Sign-In')>=0){"
-                        + "var pl=document.documentElement.lang;"
-                        + "var en=pl?pl==='en':(t.indexOf('Google Sign-In')>=0"
-                        + "||t.indexOf('Google Connected')===0);"
-                        + "b.textContent=" + signedIn
-                        + "?(en?'Google Connected · YouTube Sync'"
-                        + ":'Google Terhubung · Sinkron YouTube')"
-                        + ":(en?'Google Sign-In':'Login Google');}});", null);
+                        + "||t.indexOf('Google Sign-In')>=0)b.textContent="
+                        + JSONObject.quote(text) + ";});", null);
     }
 
     private void loadFirestore() {
         firebase.loadState((ok, msg, payload) -> runOnUiThread(() -> {
             Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
             if (ok && payload != null && !payload.isEmpty() && web != null) {
-                // Apply ONLY the YouTube data from Firestore, not the whole state.
+                // Terapkan HANYA data YouTube dari Firestore, bukan seluruh state.
                 String js = "try{var d=JSON.parse("
                         + JSONObject.quote(payload)
                         + ");var y=d&&d.youtube;if(y&&typeof S!=='undefined'){"
@@ -520,7 +504,7 @@ public class MainActivity extends Activity {
         }));
     }
 
-    // ---- Roomchat polling: messages every 4 seconds, heartbeat every 30 seconds ----
+    // ---- Polling roomchat: pesan tiap 4 detik, heartbeat tiap 30 detik ----
 
     private final Runnable roomPollLoop = new Runnable() {
         @Override
@@ -570,8 +554,8 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        // No global CookieManager anywhere: the main UI is a local asset file,
-        // agent account sessions live only in isolated profiles (SessionEngine fail-closed).
+        // Tanpa CookieManager global di mana pun: UI utama file aset lokal,
+        // sesi akun agen hanya di profil terisolasi (SessionEngine fail-closed).
         web.addJavascriptInterface(new Bridge(), "WaveNative");
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -599,7 +583,7 @@ public class MainActivity extends Activity {
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.setType("*/*");
                 i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
-                startActivityForResult(Intent.createChooser(i, "Choose file"), 88);
+                startActivityForResult(Intent.createChooser(i, "Pilih file"), 88);
                 return true;
             }
         });
@@ -607,8 +591,8 @@ public class MainActivity extends Activity {
         if (saved != null) web.restoreState(saved);
         else web.loadUrl("file:///android_asset/command-center.html");
         startRoomLoops();
-        // Embedded Supabase config: create the room + Leader owner automatically
-        // if missing, so inviting agents/posting works right away without filling the sheet.
+        // Config Supabase tertanam: buat room + owner Leader otomatis bila
+        // belum ada, supaya Undang agen/posting langsung bisa tanpa isi sheet.
         room.ensureOwner();
         if (room.configured() && room.hasOwner()) room.heartbeat(null);
     }
@@ -651,7 +635,7 @@ public class MainActivity extends Activity {
         if (requestCode == REQ_ACCOUNT) {
             if (resultCode == RESULT_OK && data != null
                     && data.getBooleanExtra("sessionPresent", false)) {
-                Toast.makeText(this, "Agent session detected and stored in isolation.",
+                Toast.makeText(this, "Sesi agen terdeteksi dan tersimpan terisolasi.",
                         Toast.LENGTH_SHORT).show();
             }
             syncSessionsToHtml();
