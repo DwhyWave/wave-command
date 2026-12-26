@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.6 - 2026-12-26
+
+- Smoother typing: renders pause while typing so text and scroll stay put, blur and animations pause. Leader card without a custom background follows the app theme; dark settings borders are dark.
+
 ## 1.3.5 - 2026-12-26
 
 - Fix blank screen from an unescaped quote in the composer focus handler; all scripts syntax-checked.
