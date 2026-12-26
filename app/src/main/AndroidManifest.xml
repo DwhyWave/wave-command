@@ -10,8 +10,8 @@
         </activity>
         <activity android:name=".AccountActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize"/>
 
-        <!-- Credential Manager (credentials-play-services-auth): provider Play Services
-             untuk GetGoogleIdOption di HP tanpa Credential Manager framework. -->
+        <!-- Credential Manager (credentials-play-services-auth): Play Services provider
+             for GetGoogleIdOption on phones without the Credential Manager framework. -->
         <service
             android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
             android:enabled="true"
@@ -36,7 +36,7 @@
             android:fitsSystemWindows="true"
             android:theme="@style/Theme.Hidden"/>
 
-        <!-- play-services-auth: hub Sign-In Google + service revocation. -->
+        <!-- play-services-auth: Google Sign-In hub + revocation service. -->
         <activity
             android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
             android:excludeFromRecents="true"
@@ -47,7 +47,7 @@
             android:exported="true"
             android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
             android:visibleToInstantApps="true"/>
-        <!-- play-services-base/basement: GoogleApiActivity + versi Play Services. -->
+        <!-- play-services-base/basement: GoogleApiActivity + Play Services version. -->
         <activity
             android:name="com.google.android.gms.common.api.GoogleApiActivity"
             android:exported="false"

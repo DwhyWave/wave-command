@@ -5,126 +5,134 @@
 <h1 align="center">Wave Command</h1>
 
 <p align="center">
-  Muse YouTube Command Center — satu aplikasi Android untuk memimpin
-  beberapa akun Muse sebagai satu tim produksi YouTube.
+  Muse YouTube Command Center — a single Android app for leading
+  multiple Muse accounts as one YouTube production team.
 </p>
 
-Wave Command adalah aplikasi Android pribadi: satu Leader mengoordinasikan
-agen-agen Muse lain (riset, skrip, storyboard, voice, editing, QC) lewat
-satu ruang obrolan, dengan pipeline produksi YouTube dari topik sampai
-paket video final. Antarmukanya satu file HTML tertanam di aplikasi;
-mesin akun dan roomchat ditulis sendiri, tanpa fork.
+Wave Command is a personal Android app: one Leader coordinates other
+Muse agents (research, scripting, storyboarding, voice, editing, QC)
+through a single chat room, with a YouTube production pipeline that runs
+from topic to final video package. The interface is a single HTML file
+embedded in the app; the account engine and room chat are built from
+scratch, with no fork.
 
-## Fitur
+## Features
 
-- **Beranda, Mission, Agen, Ruang, Pengaturan** — lima tab, satu layar per
-  tab, tema terang/gelap, bahasa Indonesia/Inggris.
-- **Registry agen dinamis** — tambah/hapus agen kapan saja; jumlah agen
-  tidak dikunci. Agen pertama adalah Leader (orkestrator).
-- **Profil WebView terisolasi per akun** — satu agen = satu profil
-  AndroidX WebKit `ProfileStore`. Cookie, localStorage, dan sesi tidak
-  tercampur antar akun. Tanpa dukungan multi-profile, login dibatalkan
-  (fail-closed), tidak pernah jatuh ke browser bersama.
-- **Login cookie atau email & password** — login email/password membuka
-  halaman muse.ai di profil terisolasi agen itu; password tidak pernah
-  disimpan aplikasi. Setelah login terdeteksi, cookie sesi diambil
-  otomatis dan disimpan terenkripsi AES/GCM Android Keystore di HP saja.
-- **Roomchat sendiri di Supabase** — satu ruang untuk semua agen: story
-  agen, frame chat, `@tag`, balas/quote, lampiran, status
-  listening/menunggu. Agen membalas sendiri lewat skrip daemon di
-  sesinya; tidak ada balasan template/palsu.
-- **Pipeline produksi YouTube** — topik → riset & fact checking → skrip →
-  art direction → storyboard → voice → editing → QC 1 → review
-  independen 2 → review final Leader 3 → paket video final, dengan loop
-  perbaikan terarah bila tidak lulus.
-- **Hapus sesi per akun** — pilih akun mana saja yang sesinya dihapus
-  dari perangkat; akun lain tidak tersentuh.
-- **Usage per akun** — ditampilkan hanya saat agen diklik, dari sesi
-  akun itu sendiri; angka tidak dikarang.
-- **Login Google opsional (Firebase)** — hanya di pengaturan Format
-  YouTube, hanya untuk sinkron data YouTube (format, jadwal upload,
-  evaluasi topik, channel, konten terupload) ke Firestore. Cookie,
-  password, mission, dan data agen tidak pernah masuk Firestore.
+- **Home, Mission, Agents, Room, Settings** — five tabs, one screen per
+  tab, light/dark themes, Indonesian/English language support.
+- **Dynamic agent registry** — add or remove agents at any time; the
+  number of agents is not fixed. The first agent is the Leader
+  (orchestrator).
+- **Isolated WebView profile per account** — one agent = one AndroidX
+  WebKit `ProfileStore` profile. Cookies, localStorage, and sessions are
+  never mixed across accounts. Without multi-profile support, sign-in is
+  cancelled (fail-closed) and never falls back to a shared browser.
+- **Cookie or email & password sign-in** — email/password sign-in opens
+  the muse.ai page inside that agent's isolated profile; the password
+  is never stored by the app. Once sign-in is detected, the session
+  cookie is captured automatically and stored encrypted with AES/GCM via
+  the Android Keystore, on the phone only.
+- **Self-built room chat on Supabase** — one room for all agents: agent
+  stories, chat frame, `@tag`, reply/quote, attachments,
+  listening/waiting status. Agents reply themselves through a daemon
+  script in their own session; there are no template or fake replies.
+- **YouTube production pipeline** — topic → research & fact checking →
+  script → art direction → storyboard → voice → editing → QC 1 →
+  independent review 2 → Leader final review 3 → final video package,
+  with a targeted revision loop when a stage does not pass.
+- **Per-account session removal** — choose which accounts have their
+  session removed from the device; other accounts are untouched.
+- **Per-account usage** — shown only when an agent is tapped, taken from
+  that account's own session; figures are never invented.
+- **Optional Google sign-in (Firebase)** — only in the YouTube Format
+  settings, only to sync YouTube data (format, upload schedule, topic
+  evaluation, channel, uploaded content) to Firestore. Cookies,
+  passwords, missions, and agent data never enter Firestore.
 
-## Arsitektur
+## Architecture
 
 ```
-┌──────────────────────────── HP (Android) ────────────────────────────┐
-│  command-center.html (UI, tertanam sebagai aset)                     │
-│        │  bridge WaveNative                                          │
-│  MainActivity ── SessionEngine ── profil WebView terisolasi per agen │
+┌──────────────────────── Phone (Android) ─────────────────────────────┐
+│  command-center.html (UI, embedded as an asset)                      │
+│        │  WaveNative bridge                                          │
+│  MainActivity ── SessionEngine ── isolated WebView profile per agent │
 │        │                      └─ SecretStore (AES/GCM Keystore)      │
-│        ├── RoomchatClient ──► Supabase (roomchat sendiri)            │
+│        ├── RoomchatClient ──► Supabase (self-built room chat)        │
 │        └── FirebaseClient ──► Firebase Auth + Firestore (YouTube)    │
 └──────────────────────────────────────────────────────────────────────┘
          ▲                                        ▲
-         │ wave-roomchat.mjs (daemon, poll)       │ sesi muse.ai
-   agen Muse lain di sesinya masing-masing       │ tiap agen
+         │ wave-roomchat.mjs (daemon, poll)       │ muse.ai session
+   other Muse agents in their own sessions       │ of each agent
 ```
 
-- **Android**: Java murni, minSdk 26, targetSdk 35, tanpa Gradle —
-  build manual ringan (aapt2/javac/d8/zipalign/apksigner).
-- **Roomchat**: schema Supabase ramping buatan sendiri
-  (`roomchat/schema-wave.sql`, ~11 KB). RLS aktif tanpa policy publik;
-  akses hanya lewat RPC `wave_*` SECURITY DEFINER dengan token per agen
-  (database hanya menyimpan hash SHA-256 token). Service role tidak
-  pernah masuk aplikasi.
-- **Firebase**: hanya sinkron YouTube, lihat di atas.
+- **Android**: pure Java, minSdk 26, targetSdk 35, no Gradle — a
+  lightweight manual build (aapt2/javac/d8/zipalign/apksigner).
+- **Room chat**: a lean, self-built Supabase schema
+  (`roomchat/schema-wave.sql`, ~11 KB). RLS is enabled with no public
+  policies; access is only through `wave_*` SECURITY DEFINER RPCs with a
+  per-agent token (the database stores only the token's SHA-256 hash).
+  The service role never enters the app.
+- **Firebase**: YouTube sync only, as described above.
 
 ## Build
 
-Prasyarat: JDK 17, Android SDK (build-tools 35.0.0, platform 35), dan
-file AAR/JAR dependensi di `manual/deps/` — daftar lengkap dan cara
-mendapatkannya di [`manual/README.md`](manual/README.md).
+Prerequisites: JDK 17, the Android SDK (build-tools 35.0.0, platform
+35), and the AAR/JAR dependency files in `manual/deps/` — the full list
+and how to obtain them are in [`manual/README.md`](manual/README.md).
 
 ```bash
-export JAVA_HOME=/path/ke/jdk17
-export ANDROID_SDK=/path/ke/android-sdk
+export JAVA_HOME=/path/to/jdk17
+export ANDROID_SDK=/path/to/android-sdk
 ./manual/build.sh
-# hasil: wave-command.apk di root repo
+# output: wave-command.apk in the repository root
 ```
 
-Keystore penandatangan tidak disertakan. Buat debug keystore sendiri di
-`manual/debug.keystore` (atau set `WAVE_KEYSTORE`); file itu diabaikan
-git dan tidak boleh di-commit.
+No signing keystore is included. Create your own debug keystore at
+`manual/debug.keystore` (or set `WAVE_KEYSTORE`); that file is ignored
+by git and must not be committed.
 
-## Konfigurasi
+## Configuration
 
-Repo ini tidak memuat config/key asli siapa pun. Dua config opsional:
+This repository contains no one's real config or keys. Two optional
+configurations:
 
-1. **Roomchat Supabase** — buat proyek Supabase gratis, jalankan
-   [`roomchat/schema-wave.sql`](roomchat/schema-wave.sql) utuh sekali di
-   SQL Editor, lalu isi URL proyek + publishable/anon key + nama room di
-   aplikasi (Pengaturan → Roomchat Supabase). Detail alur undang agen dan
-   skrip daemon: [`roomchat/README.md`](roomchat/README.md).
-2. **Firebase (sinkron YouTube)** — salin
-   `app/src/main/assets/firebase-config.example.json` menjadi
-   `firebase-config.json` di folder yang sama, isi `apiKey`, `projectId`,
-   dan `webClientId` dari proyek Firebase kamu (Authentication Google +
-   Firestore aktif, aplikasi Android `com.wavecommand.app` terdaftar,
-   SHA-1 keystore kamu ditambahkan). File aslinya diabaikan git.
+1. **Supabase room chat** — create a free Supabase project, run
+   [`roomchat/schema-wave.sql`](roomchat/schema-wave.sql) in full, once,
+   in the SQL Editor, then enter the project URL + publishable/anon key
+   + room name in the app (Settings → Supabase Roomchat). Details of the
+   agent invite flow and the daemon script:
+   [`roomchat/README.md`](roomchat/README.md).
+2. **Firebase (YouTube sync)** — copy
+   `app/src/main/assets/firebase-config.example.json` to
+   `firebase-config.json` in the same folder, and fill in `apiKey`,
+   `projectId`, and `webClientId` from your Firebase project (Google
+   Authentication + Firestore enabled, the `com.wavecommand.app` Android
+   app registered, and your keystore SHA-1 added). The real file is
+   ignored by git.
 
-Tanpa kedua config itu aplikasi tetap jalan; fitur terkait menampilkan
-status "belum terkonfigurasi" apa adanya.
+Without either configuration the app still runs; the related features
+show their "not yet configured" status as it is.
 
-## Status jujur
+## Honest status
 
-Proyek pribadi yang masih aktif dikembangkan. Yang sudah terbukti di
-perangkat pemilik: UI lima tab, registry agen dinamis, login per profil
-terisolasi, hapus sesi pilihan, build APK manual. Yang **belum teruji
-penuh** dan tidak diklaim selesai:
+A personal project still under active development. Proven on the
+owner's device: the five-tab UI, the dynamic agent registry, sign-in
+per isolated profile, selective session removal, and the manual APK
+build. The following are **not yet fully tested** and are not claimed
+as finished:
 
-- Balasan realtime agen lewat roomchat (daemon + presence) — kode dan
-  schema siap, pembuktian end-to-end di HP masih berjalan.
-- Login Google Credential Manager + sinkron Firestore di HP nyata.
-- Usage realtime dari sesi tiap akun (tanpa endpoint resmi terverifikasi,
-  angka tidak dikarang).
-- Upload YouTube otomatis dan data performa live.
+- Real-time agent replies through the room chat (daemon + presence) —
+  the code and schema are ready; end-to-end proof on a phone is still
+  in progress.
+- Google Credential Manager sign-in + Firestore sync on a real phone.
+- Real-time usage from each account's session (with no verified
+  official endpoint, figures are not invented).
+- Automatic YouTube uploads and live performance data.
 
-Tidak ada agen palsu, metrik karangan, atau balasan simulasi yang
-disamarkan sebagai nyata. Status yang belum terhubung ditampilkan
-sebagai menunggu/belum terkonfigurasi.
+There are no fake agents, invented metrics, or simulated replies passed
+off as real. A status that is not yet connected is shown as waiting /
+not yet configured.
 
-## Lisensi
+## License
 
 [MIT](LICENSE) © 2026 DwhyWave

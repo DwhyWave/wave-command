@@ -12,13 +12,13 @@ import androidx.webkit.WebViewFeature;
 import org.json.JSONObject;
 
 /**
- * Mesin akun terisolasi buatan sendiri Wave Command.
- * Satu agen = satu profil WebView (AndroidX WebKit ProfileStore):
- * cookie, localStorage, dan sesi login tidak pernah tercampur antar akun.
+ * Wave Command's own isolated-account engine.
+ * One agent = one WebView profile (AndroidX WebKit ProfileStore):
+ * cookies, localStorage, and login sessions never get mixed up between accounts.
  *
- * FAIL-CLOSED: bila MULTI_PROFILE tidak didukung WebView HP ini, semua
- * operasi sesi menolak jalan. Tidak ada fallback ke CookieManager global
- * di mana pun — lebih baik login dibatalkan daripada akun tercampur.
+ * FAIL-CLOSED: if MULTI_PROFILE is not supported by this phone's WebView, all
+ * session operations refuse to run. There is no fallback to the global
+ * CookieManager anywhere — better to cancel login than mix up accounts.
  */
 final class SessionEngine {
     static final String MUSE_URL = "https://muse.ai/";
@@ -42,9 +42,9 @@ final class SessionEngine {
     }
 
     /**
-     * Pasang profil terisolasi agen ini ke WebView sebelum loadUrl.
-     * Return false bila profil tidak bisa dipasang (tidak didukung / gagal):
-     * pemanggil WAJIB membatalkan login, jangan load muse.ai.
+     * Attach this agent's isolated profile to the WebView before loadUrl.
+     * Returns false if the profile cannot be attached (unsupported / failed):
+     * the caller MUST cancel login and not load muse.ai.
      */
     static boolean attachProfile(WebView web, String agentId) {
         if (!profilesSupported()) return false;
@@ -58,9 +58,9 @@ final class SessionEngine {
     }
 
     /**
-     * CookieManager milik profil agen ini saja.
-     * Return null bila profil terisolasi tidak didukung/gagal — tidak pernah
-     * CookieManager global.
+     * The CookieManager belonging to this agent's profile only.
+     * Returns null if the isolated profile is unsupported/fails — never the
+     * global CookieManager.
      */
     CookieManager cookieManager(String agentId) {
         if (!profilesSupported()) return null;
@@ -73,9 +73,10 @@ final class SessionEngine {
     }
 
     /**
-     * Login cookie: terima nilai hatch utuh atau header cookie lengkap.
-     * Cookie dipasang ke profil terisolasi agen ini dan disimpan terenkripsi Keystore.
-     * Return false (tanpa menyimpan apa pun) bila profil tidak tersedia.
+     * Cookie login: accepts a bare hatch value or a full cookie header.
+     * The cookie is set on this agent's isolated profile and stored
+     * Keystore-encrypted.
+     * Returns false (storing nothing) if the profile is unavailable.
      */
     boolean loginWithCookie(String agentId, String raw) {
         if (raw == null || raw.trim().isEmpty()) return false;
@@ -98,19 +99,19 @@ final class SessionEngine {
         return true;
     }
 
-    /** Pulihkan cookie tersimpan (terenkripsi) ke profil, mis. setelah profil dibuat ulang. */
+    /** Restore the stored (encrypted) cookie into the profile, e.g. after the profile is recreated. */
     void restoreCookie(String agentId) {
         String v = secrets.get(agentId);
         if (v != null && !hasSession(agentId)) loginWithCookie(agentId, v);
     }
 
     /**
-     * Auto-ambil cookie setelah login (perintah Aldi 26 Des 2026): baca cookie
-     * sesi dari profil terisolasi agen ini sendiri, simpan terenkripsi
-     * AES/GCM Android Keystore per akun, flush. Tanpa paste manual.
-     * Fail-closed: profil tidak didukung = false, tidak ada cookie global
-     * yang dibaca dan cookie bersama lama tidak pernah dimigrasi.
-     * Return true hanya bila cookie hatch= benar ada di profil ini.
+     * Auto-capture the cookie after login (Aldi's instruction, 26 Dec 2026):
+     * read the session cookie from this agent's own isolated profile, store it
+     * AES/GCM Android Keystore-encrypted per account, flush. No manual paste.
+     * Fail-closed: unsupported profile = false, no global cookie is read and
+     * old shared cookies are never migrated.
+     * Returns true only if a hatch= cookie really exists in this profile.
      */
     boolean captureSessionCookie(String agentId) {
         CookieManager cm = cookieManager(agentId);
@@ -127,7 +128,7 @@ final class SessionEngine {
         }
     }
 
-    /** Sesi hanya diakui dari cookie profil agen ini. Tanpa profil = tidak ada sesi. */
+    /** A session is recognised only from this agent's profile cookie. No profile = no session. */
     boolean hasSession(String agentId) {
         CookieManager cm = cookieManager(agentId);
         if (cm == null) return false;
@@ -140,9 +141,9 @@ final class SessionEngine {
     }
 
     /**
-     * Status Usage jujur: angka Usage hanya dibaca dari sesi akun itu sendiri.
-     * Tanpa endpoint resmi yang terverifikasi, aplikasi tidak mengarang angka:
-     * status sesi dilaporkan apa adanya, angka tampil dari data HTML/panel agen.
+     * Honest Usage status: Usage figures are read only from that account's own
+     * session. Without a verified official endpoint, the app invents no numbers:
+     * session status is reported as-is; figures come from the HTML/agent panel data.
      */
     String usageStatusJson(String agentId) {
         boolean session = hasSession(agentId);
@@ -153,9 +154,9 @@ final class SessionEngine {
     }
 
     /**
-     * Hapus sesi satu agen saja: profil WebView + cookie terenkripsi.
-     * Agen lain aman. TIDAK PERNAH removeAllCookies global: bila profil
-     * tidak didukung, tidak ada sesi profil yang perlu dihapus.
+     * Delete one agent's session only: WebView profile + encrypted cookie.
+     * Other agents are safe. NEVER a global removeAllCookies: if profiles are
+     * unsupported, there is no profile session to delete.
      */
     void deleteSession(String agentId) {
         secrets.remove(agentId);

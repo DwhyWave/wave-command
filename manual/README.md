@@ -1,15 +1,16 @@
-# Build manual (tanpa Gradle)
+# Manual build (without Gradle)
 
-`build.sh` membangun APK dengan aapt2 → javac → d8 → zipalign →
-apksigner. Serial dan hemat RAM (`-Xmx512m`).
+`build.sh` builds the APK with aapt2 → javac → d8 → zipalign →
+apksigner. Serial and memory-light (`-Xmx512m`).
 
-## Prasyarat
+## Prerequisites
 
 - JDK 17 (`JAVA_HOME`)
-- Android SDK dengan build-tools 35.0.0 dan platform android-35
+- Android SDK with build-tools 35.0.0 and platform android-35
   (`ANDROID_SDK`)
-- File dependensi di `manual/deps/` (folder ini diabaikan git; unduh dari
-  Google Maven / Maven Central sesuai versi di bawah):
+- Dependency files in `manual/deps/` (this folder is ignored by git;
+  download them from Google Maven / Maven Central at the versions
+  below):
 
   AAR: `webkit-1.12.1.aar`, `credentials-1.5.0.aar`,
   `credentials-play-services-auth-1.5.0.aar`, `googleid-1.1.1.aar`,
@@ -21,9 +22,9 @@ apksigner. Serial dan hemat RAM (`-Xmx512m`).
   `kotlinx-coroutines-core-jvm-1.6.4.jar`, `annotation-jvm-1.8.1.jar`,
   `listenablefuture-1.0.jar`, `concurrent-futures-1.0.0.jar`
 
-  Folder deps lain bisa ditunjuk lewat `WAVE_DEPS`.
-- Debug keystore sendiri di `manual/debug.keystore` (atau `WAVE_KEYSTORE`),
-  misalnya:
+  A different deps folder can be pointed to with `WAVE_DEPS`.
+- Your own debug keystore at `manual/debug.keystore` (or
+  `WAVE_KEYSTORE`), for example:
 
   ```bash
   keytool -genkeypair -keystore manual/debug.keystore -storepass android \
@@ -31,15 +32,17 @@ apksigner. Serial dan hemat RAM (`-Xmx512m`).
     -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
   ```
 
-  Keystore tidak boleh di-commit (sudah diabaikan `.gitignore`).
+  The keystore must not be committed (it is already ignored by
+  `.gitignore`).
 
-## Jalan
+## Run
 
 ```bash
-export JAVA_HOME=/path/ke/jdk17
-export ANDROID_SDK=/path/ke/android-sdk
+export JAVA_HOME=/path/to/jdk17
+export ANDROID_SDK=/path/to/android-sdk
 ./manual/build.sh
 ```
 
-Hasil: `wave-command.apk` di root repo (diabaikan git), lengkap dengan
-verifikasi tanda tangan dan badging di akhir script.
+Output: `wave-command.apk` in the repository root (ignored by git),
+complete with signature verification and badging at the end of the
+script.

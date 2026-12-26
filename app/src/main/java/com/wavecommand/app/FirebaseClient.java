@@ -18,11 +18,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Login Google via Firebase Auth + sinkron data ke Firestore (REST, tanpa SDK berat).
- * Aturan keras: cookie, password, dan token sesi Muse TIDAK PERNAH masuk Firestore.
- * Yang disinkron hanya data aplikasi (mission, agen tanpa rahasia, pengaturan),
- * setelah kunci rahasia dibuang rekursif. Sesi Muse tetap terenkripsi Keystore di HP.
- * Aktif setelah assets/firebase-config.json diisi apiKey + projectId + webClientId proyek Aldi.
+ * Google login via Firebase Auth + data sync to Firestore (REST, no heavy SDK).
+ * Hard rule: Muse cookies, passwords, and session tokens NEVER enter Firestore.
+ * Only app data is synced (missions, agents without secrets, settings),
+ * after secret keys are stripped recursively. Muse sessions stay
+ * Keystore-encrypted on the phone.
+ * Active once assets/firebase-config.json is filled with the apiKey + projectId
+ * + webClientId of Aldi's project.
  */
 final class FirebaseClient {
     interface Callback {
@@ -56,12 +58,12 @@ final class FirebaseClient {
         uid = secrets.get("firebase_uid");
     }
 
-    /** Wajib lengkap: tanpa webClientId, Credential Manager tidak bisa minta ID token Google. */
+    /** Must be complete: without webClientId, Credential Manager cannot request a Google ID token. */
     boolean configured() {
         return !apiKey.isEmpty() && !projectId.isEmpty() && !webClientId.isEmpty();
     }
 
-    /** OAuth web client id untuk GetGoogleIdOption.setServerClientId. */
+    /** OAuth web client id for GetGoogleIdOption.setServerClientId. */
     String webClientId() {
         return webClientId;
     }
@@ -74,10 +76,10 @@ final class FirebaseClient {
         return "{\"configured\":" + configured() + ",\"signedIn\":" + signedIn() + "}";
     }
 
-    /** Tukar Google ID token menjadi sesi Firebase Auth. */
+    /** Exchange a Google ID token for a Firebase Auth session. */
     void signInWithGoogleIdToken(String googleIdToken, Callback cb) {
         if (!configured()) {
-            cb.onResult(false, "Firebase belum dikonfigurasi: isi apiKey, projectId, dan webClientId di firebase-config.json.", null);
+            cb.onResult(false, "Firebase is not configured yet: fill in apiKey, projectId, and webClientId in firebase-config.json.", null);
             return;
         }
         io.execute(() -> {
@@ -96,9 +98,9 @@ final class FirebaseClient {
                 secrets.put("firebase_uid", uid);
                 String refresh = res.optString("refreshToken");
                 if (!refresh.isEmpty()) secrets.put("firebase_refresh_token", refresh);
-                cb.onResult(true, "Login Google Firebase berhasil.", uid);
+                cb.onResult(true, "Firebase Google login succeeded.", uid);
             } catch (Exception e) {
-                cb.onResult(false, "Login Google Firebase gagal: " + e.getMessage(), null);
+                cb.onResult(false, "Firebase Google login failed: " + e.getMessage(), null);
             }
         });
     }
@@ -121,7 +123,7 @@ final class FirebaseClient {
         }
     }
 
-    /** Buang semua kunci rahasia sebelum data apa pun meninggalkan HP. */
+    /** Strip every secret key before any data leaves the phone. */
     static Object stripSecrets(Object node) throws Exception {
         if (node instanceof JSONObject) {
             JSONObject in = (JSONObject) node;
@@ -147,16 +149,16 @@ final class FirebaseClient {
         return node;
     }
 
-    /** Simpan HANYA data YouTube ke Firestore users/{uid}/wave/youtube. Tanpa rahasia. */
+    /** Store ONLY YouTube data to Firestore users/{uid}/wave/youtube. No secrets. */
     void syncState(String stateJson, Callback cb) {
         if (!configured() || !signedIn()) {
-            cb.onResult(false, "Firestore belum aktif: Firebase belum login/terkonfigurasi.", null);
+            cb.onResult(false, "Firestore is not active yet: Firebase is not logged in/configured yet.", null);
             return;
         }
         io.execute(() -> {
             try {
                 if (!refreshIfNeeded()) {
-                    cb.onResult(false, "Sesi Firebase kedaluwarsa, login Google lagi.", null);
+                    cb.onResult(false, "Firebase session expired; log in with Google again.", null);
                     return;
                 }
                 JSONObject clean = (JSONObject) stripSecrets(new JSONObject(stateJson));
@@ -169,22 +171,22 @@ final class FirebaseClient {
                         + "/databases/(default)/documents/users/" + uid + "/wave/youtube"
                         + "?updateMask.fieldPaths=json&updateMask.fieldPaths=updatedAt";
                 request("PATCH", url, doc.toString(), idToken);
-                cb.onResult(true, "Data YouTube tersinkron ke Firestore.", null);
+                cb.onResult(true, "YouTube data synced to Firestore.", null);
             } catch (Exception e) {
-                cb.onResult(false, "Sinkron Firestore gagal: " + e.getMessage(), null);
+                cb.onResult(false, "Firestore sync failed: " + e.getMessage(), null);
             }
         });
     }
 
     void loadState(Callback cb) {
         if (!configured() || !signedIn()) {
-            cb.onResult(false, "Firestore belum aktif: Firebase belum login/terkonfigurasi.", null);
+            cb.onResult(false, "Firestore is not active yet: Firebase is not logged in/configured yet.", null);
             return;
         }
         io.execute(() -> {
             try {
                 if (!refreshIfNeeded()) {
-                    cb.onResult(false, "Sesi Firebase kedaluwarsa, login Google lagi.", null);
+                    cb.onResult(false, "Firebase session expired; log in with Google again.", null);
                     return;
                 }
                 String url = "https://firestore.googleapis.com/v1/projects/" + projectId
@@ -194,9 +196,9 @@ final class FirebaseClient {
                         && doc.optJSONObject("fields").optJSONObject("json") != null
                         ? doc.optJSONObject("fields").optJSONObject("json").optString("stringValue")
                         : "";
-                cb.onResult(true, "Data YouTube Firestore dimuat.", json);
+                cb.onResult(true, "Firestore YouTube data loaded.", json);
             } catch (Exception e) {
-                cb.onResult(false, "Muat Firestore gagal: " + e.getMessage(), null);
+                cb.onResult(false, "Firestore load failed: " + e.getMessage(), null);
             }
         });
     }

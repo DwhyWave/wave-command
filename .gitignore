@@ -5,12 +5,12 @@ manual/work/
 manual/deps/
 build/
 
-# Signing — jangan pernah commit keystore
+# Signing — never commit a keystore
 *.keystore
 *.jks
 key.properties
 
-# Config asli — pakai file .example sebagai acuan
+# Real config — use the .example file as the reference
 app/src/main/assets/firebase-config.json
 google-services.json
 .env

@@ -1,26 +1,29 @@
-# Arsitektur singkat
+# Architecture at a glance
 
-Tiga hal dipisah tegas supaya menambah/menghapus agen tidak mengharuskan
-membangun ulang sistem:
+Three concerns are kept strictly separate so that adding or removing an
+agent never requires rebuilding the system:
 
-1. **Agent Connection** — sesi nyata tiap akun Muse: satu profil WebView
-   terisolasi (`ProfileStore`, profil `wc_<agentId>`) per agen di HP.
-   Cookie sesi tersimpan terenkripsi AES/GCM Android Keystore, hanya di
-   perangkat. Tanpa multi-profile, login dibatalkan (fail-closed).
-2. **Agent Role** — peran/kemampuan agen di registry dinamis (Leader
-   sebagai orkestrator, spesialis riset/skrip/visual/voice/editing/QC).
-3. **Production Task** — mission dan pipeline YouTube di UI; Leader
-   membagi tahap ke spesialis, review dilakukan agen lain, keputusan
-   final di Leader.
+1. **Agent Connection** — each Muse account's real session: one
+   isolated WebView profile (`ProfileStore`, profile `wc_<agentId>`) per
+   agent on the phone. The session cookie is stored encrypted with
+   AES/GCM via the Android Keystore, on the device only. Without
+   multi-profile support, sign-in is cancelled (fail-closed).
+2. **Agent Role** — the agent's role and capabilities in the dynamic
+   registry (the Leader as orchestrator, plus research/script/visual/
+   voice/editing/QC specialists).
+3. **Production Task** — missions and the YouTube pipeline in the UI;
+   the Leader assigns stages to specialists, reviews are carried out by
+   other agents, and the final decision rests with the Leader.
 
-Komunikasi antaragen lewat roomchat Supabase buatan sendiri
-(`roomchat/`): aplikasi posting sebagai Leader, tiap agen menjalankan
-daemon `wave-roomchat.mjs` di sesinya dan membalas sendiri. Presence
-menentukan status listening/menunggu; tidak ada balasan simulasi.
+Communication between agents runs through the self-built Supabase room
+chat (`roomchat/`): the app posts as the Leader, and each agent runs the
+`wave-roomchat.mjs` daemon in its own session and replies itself.
+Presence determines the listening/waiting status; there are no simulated
+replies.
 
-Firebase (opsional) hanya menyinkronkan data YouTube ke Firestore
-`users/{uid}/wave/youtube`. Cookie, password, token sesi, mission, dan
-data agen tidak pernah dikirim ke Firebase.
+Firebase (optional) syncs only YouTube data to Firestore at
+`users/{uid}/wave/youtube`. Cookies, passwords, session tokens,
+missions, and agent data are never sent to Firebase.
 
-UI adalah satu file `app/src/main/assets/command-center.html` yang
-berbicara ke kode native lewat bridge `WaveNative`.
+The UI is a single file, `app/src/main/assets/command-center.html`,
+which talks to the native code through the `WaveNative` bridge.

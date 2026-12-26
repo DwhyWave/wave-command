@@ -1,18 +1,18 @@
 #!/bin/bash
-# Wave Command (Muse) — manual build tanpa Gradle.
-# Serial, -Xmx512m: RAM VM sangat sempit, jangan paralelkan tahap berat.
+# Wave Command (Muse) — manual build without Gradle.
+# Serial, -Xmx512m: VM RAM is very tight, do not parallelize heavy stages.
 set -eo pipefail
 # JAVA_HOME: JDK 17. ANDROID_SDK: Android SDK (build-tools 35.0.0, platform 35).
 [ -n "$JAVA_HOME" ] && export PATH=$JAVA_HOME/bin:$PATH
 export _JAVA_OPTIONS=-Xmx512m
-SDK=${ANDROID_SDK:?set ANDROID_SDK ke folder Android SDK}; BT=$SDK/build-tools/35.0.0
+SDK=${ANDROID_SDK:?set ANDROID_SDK to the Android SDK folder}; BT=$SDK/build-tools/35.0.0
 ROOT=$(cd "$(dirname "$0")/.." && pwd); APP=$ROOT/app/src/main; M=$ROOT/manual
-# AAR/JAR dependensi ditaruh di manual/deps/ (lihat manual/README.md).
+# Dependency AARs/JARs go in manual/deps/ (see manual/README.md).
 OLD_DEPS=${WAVE_DEPS:-$M/deps}
 NEW_DEPS=$M/deps
 
-# AAR: nama-ekstrak|path. Package di EXTRA_PACKAGES diambil dari
-# AndroidManifest.xml tiap AAR (dicek 26 Des 2026):
+# AAR: extract-name|path. The packages in EXTRA_PACKAGES are taken from
+# each AAR's AndroidManifest.xml (checked 26 Dec 2026):
 #   webkit=androidx.webkit, credentials=androidx.credentials,
 #   credentials-play-services-auth=androidx.credentials.play.services.auth,
 #   googleid=com.google.android.libraries.identity.googleid,
@@ -35,7 +35,7 @@ AARS=(
 )
 EXTRA_PACKAGES="androidx.webkit:androidx.credentials:androidx.credentials.play.services.auth:com.google.android.libraries.identity.googleid:com.google.android.gms.auth.api:com.google.android.gms.auth.api.phone:androidx.core:com.google.android.gms.base:com.google.android.gms.common:com.google.android.gms.tasks"
 
-# JAR pendukung (compile + runtime), semua dari deps lama.
+# Supporting JARs (compile + runtime), all from the old deps.
 JARS=(
   "$OLD_DEPS/kotlin-stdlib-2.0.21.jar"
   "$OLD_DEPS/kotlinx-coroutines-android-1.6.4.jar"
@@ -45,13 +45,13 @@ JARS=(
   "$OLD_DEPS/concurrent-futures-1.0.0.jar"
 )
 
-# UI tertanam di app/src/main/assets/command-center.html.
+# The UI is embedded in app/src/main/assets/command-center.html.
 mkdir -p "$APP/assets"
 
 rm -rf "$M/work"; mkdir -p "$M/work"/{res,classes,dex,gen,aar}
 
-# Ekstrak tiap AAR ke work/aar/<nama>; compile res-nya bila ada isi
-# (googleid, play-services-auth-api-phone, play-services-tasks tanpa res).
+# Extract each AAR to work/aar/<name>; compile its res if it has any
+# (googleid, play-services-auth-api-phone, play-services-tasks have no res).
 RES_ZIPS=()
 "$BT/aapt2" compile --dir "$APP/res" -o "$M/work/res/app.zip"
 RES_ZIPS+=("$M/work/res/app.zip")
@@ -67,11 +67,11 @@ for entry in "${AARS[@]}"; do
   fi
 done
 
-# CATATAN integrasi: aapt2 link TIDAK merge AndroidManifest AAR.
-# Activity/service/meta-data dari AAR (mis. credentials HiddenActivity +
+# INTEGRATION NOTE: aapt2 link does NOT merge AAR AndroidManifests.
+# Activities/services/meta-data from AARs (e.g. credentials HiddenActivity +
 # CredentialProviderMetadataHolder, play-services SignInHubActivity,
-# GoogleApiActivity, meta-data com.google.android.gms.version) harus
-# dinyatakan manual di $APP/AndroidManifest.xml oleh tahap integrasi.
+# GoogleApiActivity, com.google.android.gms.version meta-data) must be
+# declared manually in $APP/AndroidManifest.xml by the integration stage.
 "$BT/aapt2" link -o "$M/work/base.apk" -I "$SDK/platforms/android-35/android.jar" \
   --manifest "$APP/AndroidManifest.xml" --java "$M/work/gen" \
   --extra-packages "$EXTRA_PACKAGES" -A "$APP/assets" "${RES_ZIPS[@]}"
@@ -82,15 +82,15 @@ find "$APP/java" "$M/work/gen" -name "*.java" > "$M/work/sources.txt"
 javac -encoding UTF-8 -source 17 -target 17 -cp "$CP" -d "$M/work/classes" @"$M/work/sources.txt"
 cd "$M/work/classes" && jar cf "$M/work/app.jar" . && cd "$ROOT"
 
-# d8 semua classes.jar + JAR pendukung (multidex otomatis bila perlu,
-# hasil classes*.dex semuanya dimasukkan di bawah).
+# d8 all classes.jar files + supporting JARs (automatic multidex if needed;
+# all resulting classes*.dex files are included below).
 "$BT/d8" --release --min-api 26 --lib "$SDK/platforms/android-35/android.jar" \
   --output "$M/work/dex" "$M/work/app.jar" "${CLASSES_JARS[@]}" "${JARS[@]}"
 
 cp "$M/work/base.apk" "$M/work/unsigned.apk"
 cd "$M/work/dex" && zip -q "$M/work/unsigned.apk" classes*.dex && cd "$M/work"
 "$BT/zipalign" -f -p 4 "$M/work/unsigned.apk" "$M/work/aligned.apk"
-KS=${WAVE_KEYSTORE:-$M/debug.keystore}  # buat sendiri, jangan commit
+KS=${WAVE_KEYSTORE:-$M/debug.keystore}  # create your own, never commit it
 "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
   --out "$ROOT/wave-command.apk" "$M/work/aligned.apk"
 "$BT/apksigner" verify --verbose "$ROOT/wave-command.apk"

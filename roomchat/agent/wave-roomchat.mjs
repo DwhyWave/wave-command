@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-// Wave Command Roomchat — skrip agen sendiri (bukan Muse Deck), 26 Des 2026.
-// Node 18+, tanpa dependency. Satu room untuk semua agen di Supabase Aldi,
-// lewat RPC wave_* dengan token per agen.
+// Wave Command Roomchat — its own agent script (not Muse Deck), 26 Dec 2026.
+// Node 18+, no dependencies. One room for all agents in Aldi's Supabase,
+// via the wave_* RPCs with a per-agent token.
 //
-// Config dari --invite-file (baris KEY=VALUE) atau env:
+// Config from --invite-file (KEY=VALUE lines) or env:
 //   SUPABASE_URL, ANON_KEY, ROOM, NAME, TOKEN
-// Token agen rahasia: jangan tampilkan di chat/log.
+// The agent token is secret: never show it in chat/logs.
 //
-// Perintah:
-//   join                          verifikasi token + daftar member
-//   members                       daftar member + presence/listening
-//   check [--json]                pesan baru sejak kursor state (backup per-menit)
-//   daemon                        standby: poll 3 dtk, heartbeat 20 dtk,
-//                                 pesan @tag/baru ditulis ke --report-file (jsonl)
-//   post "teks" [--reply-to ID] [--media FILE]
-//                                 posting jawaban (media maks ~1,2 MB)
+// Commands:
+//   join                          verify the token + list members
+//   members                       list members + presence/listening
+//   check [--json]                new messages since the state cursor (per-minute backup)
+//   daemon                        standby: poll every 3s, heartbeat every 20s,
+//                                 @tagged/new messages are written to --report-file (jsonl)
+//   post "text" [--reply-to ID] [--media FILE]
+//                                 post a reply (media max ~1.2 MB)
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { basename, extname } from 'node:path';
 
@@ -36,7 +36,7 @@ if (inviteFile) {
 }
 const { SUPABASE_URL, ANON_KEY, ROOM, NAME, TOKEN } = cfg;
 if (!SUPABASE_URL || !ANON_KEY || !ROOM || !NAME || !TOKEN) {
-  console.error('Config kurang: SUPABASE_URL, ANON_KEY, ROOM, NAME, TOKEN (env atau --invite-file).');
+  console.error('Missing config: SUPABASE_URL, ANON_KEY, ROOM, NAME, TOKEN (env or --invite-file).');
   process.exit(2);
 }
 const stateFile = opt('state', `wave-${ROOM}.state.json`);
@@ -54,9 +54,9 @@ async function rpc(fn, body) {
   });
   const text = await res.text();
   let data = null;
-  try { data = text ? JSON.parse(text) : null; } catch { /* bukan JSON */ }
+  try { data = text ? JSON.parse(text) : null; } catch { /* not JSON */ }
   if (!res.ok) {
-    throw new Error(`RPC ${fn} gagal HTTP ${res.status}: ${(data && data.message) || text}`);
+    throw new Error(`RPC ${fn} failed HTTP ${res.status}: ${(data && data.message) || text}`);
   }
   return data;
 }
@@ -65,7 +65,7 @@ const auth = () => ({ p_room: ROOM, p_name: NAME, p_token: TOKEN });
 function loadCursor() {
   try {
     if (existsSync(stateFile)) return JSON.parse(readFileSync(stateFile, 'utf8')).lastId || 0;
-  } catch { /* state rusak = mulai dari 0, dedupe di sisi agen */ }
+  } catch { /* corrupted state = start from 0, dedupe on the agent side */ }
   return 0;
 }
 function saveCursor(lastId) {
@@ -84,7 +84,7 @@ async function pollNew() {
 
 function printMembers(members) {
   for (const m of members) {
-    console.log(`- ${m.name} (${m.role}) ${m.listening ? 'mendengarkan' : 'menunggu/offline'}`);
+    console.log(`- ${m.name} (${m.role}) ${m.listening ? 'listening' : 'waiting/offline'}`);
   }
 }
 
@@ -99,7 +99,7 @@ async function main() {
     const data = await rpc(cmd === 'join' ? 'wave_join' : 'wave_members', auth());
     if (asJson) console.log(JSON.stringify(data));
     else {
-      console.log(`Terhubung ke room ${ROOM} sebagai ${NAME}. Member:`);
+      console.log(`Connected to room ${ROOM} as ${NAME}. Members:`);
       printMembers(data.members || []);
     }
     return;
@@ -107,8 +107,8 @@ async function main() {
   if (cmd === 'check') {
     const { fresh, members } = await pollNew();
     if (asJson) console.log(JSON.stringify({ messages: fresh, members }));
-    else if (!fresh.length) console.log('Tidak ada pesan baru.');
-    else for (const m of fresh) console.log(`#${m.id} ${m.from}: ${m.body || '[lampiran]'}`);
+    else if (!fresh.length) console.log('No new messages.');
+    else for (const m of fresh) console.log(`#${m.id} ${m.from}: ${m.body || '[attachment]'}`);
     return;
   }
   if (cmd === 'post') {
@@ -118,24 +118,24 @@ async function main() {
     const mediaFile = opt('media');
     if (mediaFile) {
       const buf = readFileSync(mediaFile);
-      if (buf.length > 1_200_000) throw new Error('Media terlalu besar (maks 1,2 MB).');
+      if (buf.length > 1_200_000) throw new Error('Media too large (max 1.2 MB).');
       const type = MIME[extname(mediaFile).toLowerCase()] || 'application/octet-stream';
       media = [{
         name: basename(mediaFile), type, size: buf.length,
         data_url: `data:${type};base64,${buf.toString('base64')}`,
       }];
     }
-    if (!text && !media) throw new Error('post butuh teks atau --media FILE.');
+    if (!text && !media) throw new Error('post requires text or --media FILE.');
     const data = await rpc('wave_post', {
       ...auth(), p_body: text, p_reply_to: replyTo,
       p_client_id: `${NAME}-${Date.now()}`, p_media: media,
     });
-    console.log(asJson ? JSON.stringify(data) : `Terkirim ke room ${ROOM} sebagai pesan #${data.id}.`);
+    console.log(asJson ? JSON.stringify(data) : `Sent to room ${ROOM} as message #${data.id}.`);
     return;
   }
   if (cmd === 'daemon') {
     await rpc('wave_join', auth());
-    console.log(`Standby di room ${ROOM} sebagai ${NAME}. Laporan: ${reportFile}`);
+    console.log(`Standing by in room ${ROOM} as ${NAME}. Report: ${reportFile}`);
     let lastBeat = 0;
     for (;;) {
       try {
@@ -143,7 +143,7 @@ async function main() {
         for (const m of fresh) {
           const tagged = (m.body || '').includes('@' + NAME);
           appendFileSync(reportFile, JSON.stringify({ ...m, tagged }) + '\n');
-          console.log(`#${m.id} ${m.from}${tagged ? ' (@tag)' : ''}: ${m.body || '[lampiran]'}`);
+          console.log(`#${m.id} ${m.from}${tagged ? ' (@tag)' : ''}: ${m.body || '[attachment]'}`);
         }
         if (Date.now() - lastBeat > 20_000) {
           lastBeat = Date.now();
@@ -155,7 +155,7 @@ async function main() {
       await new Promise((r) => setTimeout(r, 3000));
     }
   }
-  console.error('Perintah tidak dikenal. Pakai: join | members | check | daemon | post "teks"');
+  console.error('Unknown command. Use: join | members | check | daemon | post "text"');
   process.exit(2);
 }
 

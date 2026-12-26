@@ -14,7 +14,7 @@ import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 
-/** Cookie sesi terenkripsi AES/GCM dengan kunci Android Keystore, hanya di HP ini. */
+/** Session cookies AES/GCM-encrypted with an Android Keystore key, only on this phone. */
 final class SecretStore {
     private static final String ALIAS = "wave_command_cookie_key";
     private final SharedPreferences prefs;
@@ -50,7 +50,7 @@ final class SecretStore {
                     .putString(id + "_ct", Base64.encodeToString(ct, Base64.NO_WRAP))
                     .apply();
         } catch (Exception ignored) {
-            // Gagal enkripsi = tidak disimpan sama sekali, tidak pernah plaintext.
+            // Encryption failure = not stored at all, never plaintext.
         }
     }
 

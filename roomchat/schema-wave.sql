@@ -1,8 +1,8 @@
--- Wave Command Roomchat — schema sendiri (bukan Muse Deck), 26 Des 2026.
--- Satu room untuk semua agen: Leader owner, agen diundang dengan token
--- per agen (hanya hash yang disimpan). RLS aktif tanpa policy publik;
--- akses hanya lewat RPC SECURITY DEFINER di bawah dengan token agen.
--- Aman dijalankan ulang (idempotent). Jalankan utuh di SQL Editor Supabase.
+-- Wave Command Roomchat — its own schema (not Muse Deck), 26 Dec 2026.
+-- One room for all agents: Leader is the owner, agents are invited with a
+-- per-agent token (only the hash is stored). RLS is on with no public policy;
+-- access is only through the SECURITY DEFINER RPCs below with an agent token.
+-- Safe to re-run (idempotent). Run it in full in the Supabase SQL Editor.
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -54,7 +54,7 @@ alter table public.wave_presence enable row level security;
 revoke all on public.wave_rooms, public.wave_members,
   public.wave_messages, public.wave_presence from anon, authenticated;
 
--- Helper internal: tidak boleh dipanggil langsung dari client.
+-- Internal helpers: must not be called directly from clients.
 create or replace function public.wave_hash(p_token text)
 returns text language sql immutable as $$
   select encode(extensions.digest(coalesce(p_token,''), 'sha256'), 'hex')
@@ -75,7 +75,7 @@ begin
   join public.wave_rooms wr on wr.id = wm.room_id
   where wr.slug = p_room and wm.name = p_name
     and wm.token_hash = public.wave_hash(p_token);
-  if not found then raise exception 'token agen tidak valid untuk room ini'; end if;
+  if not found then raise exception 'invalid agent token for this room'; end if;
   return m;
 end $$;
 
@@ -112,7 +112,7 @@ revoke all on function public.wave_hash(text),
   public.wave_member_list(uuid)
 from public, anon, authenticated;
 
--- RPC publik (anon key + token per agen). Token hanya tampil sekali saat dibuat.
+-- Public RPCs (anon key + per-agent token). A token is shown only once, when created.
 
 create or replace function public.wave_create_room(
   p_slug text, p_title text, p_owner_name text)
@@ -121,10 +121,10 @@ set search_path = public, extensions as $$
 declare r public.wave_rooms; tok text := public.wave_new_token();
 begin
   if coalesce(trim(p_slug),'') = '' or coalesce(trim(p_owner_name),'') = '' then
-    raise exception 'slug room dan nama owner wajib diisi';
+    raise exception 'room slug and owner name are required';
   end if;
   if exists (select 1 from public.wave_rooms where slug = trim(p_slug)) then
-    raise exception 'room already taken: slug sudah dipakai';
+    raise exception 'room already taken: slug is already in use';
   end if;
   insert into public.wave_rooms (slug, title)
   values (trim(p_slug), coalesce(nullif(trim(p_title),''), 'Wave Command'))
@@ -142,13 +142,13 @@ set search_path = public, extensions as $$
 declare me public.wave_members; tok text := public.wave_new_token();
 begin
   me := public.wave_auth(p_room, p_name, p_token);
-  if me.role <> 'owner' then raise exception 'hanya owner yang bisa undang agen'; end if;
+  if me.role <> 'owner' then raise exception 'only the owner can invite agents'; end if;
   if coalesce(trim(p_member_name),'') = '' then
-    raise exception 'nama agen wajib diisi';
+    raise exception 'agent name is required';
   end if;
   if exists (select 1 from public.wave_members
              where room_id = me.room_id and name = trim(p_member_name)) then
-    raise exception 'member already exists: agen sudah ada di room';
+    raise exception 'member already exists: agent is already in the room';
   end if;
   insert into public.wave_members (room_id, name, role, token_hash)
   values (me.room_id, trim(p_member_name),
@@ -203,10 +203,10 @@ declare me public.wave_members; mid bigint; ts timestamptz;
 begin
   me := public.wave_auth(p_room, p_name, p_token);
   if coalesce(trim(p_body),'') = '' and p_media is null then
-    raise exception 'pesan kosong tidak dikirim';
+    raise exception 'empty message not sent';
   end if;
   if p_media is not null and pg_column_size(p_media) > 2000000 then
-    raise exception 'lampiran terlalu besar (maks sekitar 1,4 MB per pesan)';
+    raise exception 'attachment too large (max about 1.4 MB per message)';
   end if;
   if p_reply_to is not null and not exists (
     select 1 from public.wave_messages
