@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.7 - 2026-12-26
+
+- Room stays focused on the newest chat, mention dock shows agent profiles to tap.
+
 ## 1.4.6 - 2026-12-26
 
 - Soft Premium Liquid Glass: glass only on floating elements, solid cards, light shadows for low-end Android.
