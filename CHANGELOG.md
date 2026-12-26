@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.5 - 2026-12-26
+
+- Cookie sign-in installs the pasted session value under the real hatch_sess cookie name, so a valid cookie copied from Chrome is no longer rejected as the wrong cookie.
+
 ## 1.2.4 - 2026-12-26
 
 - Direct sign-in clears login browser data first; Add Agent offers Cookie or Direct Sign-In in its own isolated browser.

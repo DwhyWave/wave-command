@@ -73,16 +73,16 @@ final class SessionEngine {
     }
 
     /**
-     * Login cookie: terima nilai hatch utuh atau header cookie lengkap.
+     * Login cookie: terima nilai hatch_sess utuh atau header cookie lengkap.
      * Cookie dipasang ke profil terisolasi agen ini dan disimpan terenkripsi Keystore.
      * Return false (tanpa menyimpan apa pun) bila profil tidak tersedia.
      */
-    /** Nilai hatch dari tempelan: header hatch=... atau nilai mentah utuh. */
+    /** Nilai hatch_sess dari tempelan: header hatch_sess=... atau nilai mentah utuh. */
     static String extractHatch(String raw) {
         if (raw == null) return "";
         String v = raw.replaceAll("\\s+", "");
         java.util.regex.Matcher m = java.util.regex.Pattern
-                .compile("(?:^|;)hatch=([^;]+)").matcher(v);
+                .compile("(?:^|;)(?:hatch_sess|hatch)=([^;]+)").matcher(v);
         if (m.find()) return m.group(1);
         int semi = v.indexOf(';');
         return semi >= 0 ? v.substring(0, semi) : v;
@@ -102,7 +102,7 @@ final class SessionEngine {
         return m.find();
     }
 
-    /** Format hatch asli: panjang, ada titik, tanpa spasi, charset cookie. */
+    /** Format hatch_sess asli: panjang, ada titik, tanpa spasi, charset cookie. */
     static boolean validCookieFormat(String raw) {
         String v = extractHatch(raw);
         return v.length() >= 64 && v.indexOf('.') > 0
@@ -116,7 +116,7 @@ final class SessionEngine {
         secrets.remove(agentId + "__verified");
         String value = extractHatch(raw);
         cm.setAcceptCookie(true);
-        cm.setCookie(MUSE_URL, "hatch=" + value + "; Domain=.muse.ai; Path=/; Secure; HttpOnly");
+        cm.setCookie(MUSE_URL, "hatch_sess=" + value + "; Domain=.muse.ai; Path=/; Secure; HttpOnly");
         cm.flush();
         secrets.put(agentId, value);
         return true;
@@ -157,7 +157,7 @@ final class SessionEngine {
      * AES/GCM Android Keystore per akun, flush. Tanpa paste manual.
      * Fail-closed: profil tidak didukung = false, tidak ada cookie global
      * yang dibaca dan cookie bersama lama tidak pernah dimigrasi.
-     * Return true hanya bila cookie hatch= benar ada di profil ini.
+     * Return true hanya bila cookie hatch_sess= benar ada di profil ini.
      */
     boolean captureSessionCookie(String agentId) {
         CookieManager cm = cookieManager(agentId);

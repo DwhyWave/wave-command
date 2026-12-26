@@ -105,7 +105,7 @@ public class MainActivity extends Activity {
             if (!SessionEngine.validCookieFormat(cookie)) {
                 runOnUiThread(() -> {
                     Toast.makeText(MainActivity.this,
-                            "Cookie tidak valid: tempel nilai hatch utuh dari Chrome laptop.",
+                            "Cookie tidak valid: tempel nilai hatch_sess utuh dari Chrome laptop.",
                             Toast.LENGTH_LONG).show();
                     cookieResultToHtml(agentId, 0);
                 });
