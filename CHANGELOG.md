@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.4 - 2026-12-26
+
+- Chat frame background removed, messages sit directly on the page.
+
 ## 1.5.3 - 2026-12-26
 
 - Wave Command header only on Home, more room on Mission, Agents, Room and Settings.
