@@ -1167,7 +1167,7 @@ html[data-wc-theme="dark"] .settings-profile::after{background:linear-gradient(1
 .settings-single .rowbtn,.settings-single .set-row{width:100%;min-height:48px;padding-top:8px;padding-bottom:8px;box-sizing:border-box}
 .settings-gap-lg{flex:0 0 14px!important;height:14px;min-height:14px}
 .profile-edit-preview{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;
- min-height:118px;margin:0 0 16px;border-radius:22px;background:linear-gradient(120deg,#ff5fa2,#7b5cff 45%,#19c2ff 80%,#2ee6a8);
+ min-height:118px;margin:0 0 16px;border-radius:22px;background:#ffffff;
  border:1px solid rgba(255,255,255,.58);backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45)}
 .profile-edit-preview::before{content:"";position:absolute;inset:-24px;z-index:0;background-image:var(--leader-profile-background,none);
  background-size:cover;background-position:center;filter:blur(18px) saturate(1.35);transform:scale(1.08)}
@@ -1355,7 +1355,7 @@ html.wc-paused .modal,html.wc-paused .modal .sheet,html.wc-paused .wc-pref-overl
    backdrop blur on cards), compact rows so a phone fits one screen. */
 .settings-groups{display:flex;flex-direction:column;gap:8px}
 .settings-groups .set-group.leader-card{position:relative;overflow:hidden;border:0}
-.settings-groups .set-group.leader-card::before{content:"";position:absolute;inset:0;background:var(--leader-bg,linear-gradient(120deg,#ff5fa2,#7b5cff 45%,#19c2ff 80%,#2ee6a8));background-size:cover;background-position:center;filter:blur(14px) saturate(1.4);transform:scale(1.15);opacity:.55}
+.settings-groups .set-group.leader-card::before{content:"";position:absolute;inset:0;background:var(--leader-bg,#ffffff);background-size:cover;background-position:center;filter:blur(14px) saturate(1.4);transform:scale(1.15);opacity:.55}
 .leader-strip{position:relative;z-index:1}
 .settings-groups .set-group{margin:0}
 .settings-groups .set-row{min-height:48px;padding-top:8px;padding-bottom:8px}
@@ -1579,6 +1579,31 @@ threads:'<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strok
 facebook:'<path d="M14.5 21v-7h2.6l.5-3.2h-3.1V8.6c0-.9.4-1.6 1.7-1.6h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.7H8.7V14h2.7v7z" fill="currentColor"/>'};
 return '<span class="plat-ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+(paths[id]||paths.youtube)+'</svg></span>';}
 function platformAuthStatus(){try{if(window.WaveNative&&WaveNative.platformAuthStatus)return JSON.parse(WaveNative.platformAuthStatus());}catch(e){}return{};}
+function isGuest(){var l=S.agents.filter(function(a){return a.id==='agt_muse_utama';})[0];
+if(l&&l.status==='real')return false;
+try{return localStorage.getItem('waveCommand.leaderLoggedIn')!=='1';}catch(e){return true;}}
+function visibleAgents(){return isGuest()?S.agents.filter(function(a){return a.id!=='agt_muse_utama'&&a.status==='real';})
+:S.agents.filter(function(a){return a.id==='agt_muse_utama'||a.status==='real';});}
+function guestCardHtml(){return '<div class="card"><h2>Guest</h2><p class="mut">Belum login. Leader muncul setelah login cookie atau email &amp; password, lalu profilnya tersinkron.</p><div class="btnrow"><button class="btn blue" onclick="showLoginScreen()">Masuk Leader</button></div></div>';}
+function openAnalytics(pid){pid=pid||activePlatformId(S);var pl=platformById(pid);var st=platformAuthStatus()[pid]||{};
+if(pid==='youtube'){var d=S.youtube||{};var vids=d.videos||[];
+var totalViews=vids.reduce(function(n,v){return n+(Number(v.views)||0);},0);
+var rows=vids.slice(0,10).map(function(v){return '<div class="act-row"><span>'+esc(v.title)+'</span><time>'+(Number(v.views)||0).toLocaleString('id-ID')+' views</time></div>';}).join('');
+openSheet('<h2>'+platformIcon(pid)+' Analitik YouTube</h2>'
++'<p class="mut">'+esc(d.name||'Channel')+' · '+esc(d.handle||ytHandle())+(d.fetchedAt?' · diperbarui '+new Date(d.fetchedAt).toLocaleString('id-ID'):' · belum sinkron')+'</p>'
++'<div class="eval-grid"><div class="eval-stat"><b>'+esc(d.subscriberText||'—')+'</b><span>subscriber (publik)</span></div>'
++'<div class="eval-stat"><b>'+vids.length+'</b><span>video terbaru terbaca</span></div>'
++'<div class="eval-stat"><b>'+totalViews.toLocaleString('id-ID')+'</b><span>views video terbaru</span></div></div>'
++'<p class="mut">Views 28 hari &amp; watch time: menunggu login izin YouTube Analytics, belum tersedia dari data publik.</p>'
++(rows||'<p class="mut">Belum ada data. Klik Sinkronkan dulu.</p>')
++'<div class="btnrow"><button class="btn blue" onclick="ytSyncNow()">Sinkronkan</button>'
++'<button class="btn soft" onclick="openUploads()">Konten Terupload</button>'
++'<button class="btn soft" onclick="closeSheet()">Tutup</button></div>');return;}
+openSheet('<h2>'+platformIcon(pid)+' Analitik '+pl.name+'</h2>'
++'<p class="mut">'+(st.connected?('Terhubung'+(st.username?' sebagai '+esc(st.username):'')+'. Analitik tampil setelah izin baca data platform aktif.')
+:'Belum terhubung. Analitik '+pl.name+' menunggu aplikasi developer Meta dibuat dan login resmi selesai.')+'</p>'
++'<div class="btnrow"><button class="btn blue" onclick="openPlatformLogin(\''+pid+'\')">Login '+pl.name+'</button>'
++'<button class="btn soft" onclick="closeSheet()">Tutup</button></div>');}
 function platformLogin(pid){if(window.WaveNative&&WaveNative.platformLogin)WaveNative.platformLogin(pid);else toast('Login resmi dilakukan di APK.');}
 function platformLogout(pid){if(window.WaveNative&&WaveNative.platformLogout){WaveNative.platformLogout(pid);toast('Keluar '+platformName(pid)+'.');closeSheet();}}
 function openPlatformLogin(pid){var pl=platformById(pid);var st=platformAuthStatus()[pid]||{};
@@ -2224,7 +2249,7 @@ else h+='<div class="act-row"><span class="act-dot act-purple"></span><span>Belu
 h+='</section>';
 var ch=S.channels&&S.channels[0];var upCount=uploadedItems().length;
 var apid=activePlatformId(S),apname=platformName(apid);
-h+='<div class="card home-channel" data-home-popup="uploads" onclick="openUploads()" role="button" tabindex="0" aria-label="Performa '+apname+', ketuk untuk konten terupload">'
+h+='<div class="card home-channel" data-home-popup="uploads" onclick="openAnalytics(\''+apid+'\')" role="button" tabindex="0" aria-label="Analitik '+apname+', ketuk untuk konten terupload">'
 +'<span class="chan-ic plat-'+apid+'">'+platformIcon(apid)+'</span>'
 +'<span class="grow"><span class="k">Performa '+apname+(apid==='youtube'&&ch?' · '+esc(ch.name):'')+'</span>'
 +'<span class="t">'+(apid==='youtube'&&S.youtube?esc(S.youtube.subscriberText||S.youtube.name||'Data YouTube')+(S.youtube.videos&&S.youtube.videos[0]?' · '+esc(S.youtube.videos[0].title):''):'Belum ada data performa')+'</span>'
@@ -2574,8 +2599,8 @@ return '<div class="task"><b>'+esc(t.name)+'</b> <span class="badge b-blue">'+es
 +(t.output?'<details><summary>Output</summary><pre>'+esc(t.output.slice(0,1200))+'</pre></details>':'')+'</div>';}
 function vAgents(){var h='<div class="agen-head"><h2>Agen</h2>'
 +'<button class="btn-primary" onclick="cookieAgentForm()">+ Tambah Agen</button></div>';
-var shownAgents=S.agents.filter(function(a){return a.status==='real'||a.id!=='agt_muse_utama';});
-if(!shownAgents.length)return h+'<div class="card"><p class="mut">Belum login. Masuk sebagai Leader dulu.</p><div class="btnrow"><button class="btn blue" onclick="showLoginScreen()">Masuk Leader</button></div></div>';
+var shownAgents=visibleAgents();
+if(!shownAgents.length)return h+guestCardHtml();
 var agentPages=shownAgents.map(function(a){return '<div class="card agent-box" data-agent-monitor="'+a.id+'" role="button" tabindex="0" aria-label="Pantau agen '+esc(a.name)+'" onclick="if(!event.target.closest(\'button\'))openAgentMonitor(\''+a.id+'\')">'+avatarHtml(a)
 +'<h2>'+esc(a.name)+'</h2><p class="agent-role">'+esc(agentRoleLabel(a))+'</p><p class="agent-state">'+esc(agentStatusLabel(a))+'</p>'
 +statusBadge(a.status)
@@ -2589,7 +2614,7 @@ var run=el.querySelector('.p-run');if(!run)return;el.classList.remove('is-long')
 var shift=run.scrollWidth-el.clientWidth;
 if(shift>4){el.style.setProperty('--p-shift',(-shift)+'px');
 el.style.setProperty('--p-dur',Math.max(5,Math.min(11,shift/14+4))+'s');el.classList.add('is-long');}});}
-function vDiscussion(){var h='<div class="ruang-grid"><section class="presence-card"><h3>Di ruangan ini</h3><div class="presence">'+S.agents.map(function(a){
+function vDiscussion(){var h='<div class="ruang-grid"><section class="presence-card"><h3>Di ruangan ini</h3><div class="presence">'+(isGuest()?'<figure class="story"><figcaption><span class="p-name">Guest</span></figcaption></figure>':'')+visibleAgents().map(function(a){
 var lis=a.roomListening?' · mendengarkan di room':'';
 return '<figure class="story '+agentStatusDot(a)+(a.roomListening?' d-on':'')+'" data-agent-monitor="'+a.id+'" role="button" tabindex="0" aria-label="Pantau agen '+esc(a.name)+lis+'" onclick="openAgentMonitor(\''+a.id+'\')">'+avatarHtml(a)+'<figcaption title="'+esc(a.name)+' — '+esc(agentRoleLabel(a))+' · '+esc(agentStatusLabel(a))+lis+'"><span class="p-name">'+esc(a.name)+'</span></figcaption></figure>';}).join('')+'</div></section>'
 +'<section class="chat-direct-wrap" aria-label="Ruang obrolan"><section class="chat-frame chat-direct-frame"><div class="chat-scroll" id="chat-scroll">'
@@ -2656,10 +2681,12 @@ return '<button type="button" class="set-row" '+attrs+'>'+setIc(cls,icon)
 +(val?'<span class="set-val">'+val+'</span>':'')+'<span class="chev">›</span></button>';}
 var h='<div class="settings-groups">';
 /* Slim Leader profile strip, centered, then the active platform row. */
-h+='<div class="card set-group leader-card"'+(profile.background?' style="--leader-bg:url('+profile.background+')"':'')+'><button type="button" class="leader-strip" onclick="openProfileSettings()" aria-label="Profil Leader, klik untuk Pengaturan Profil">'
+if(isGuest()){h+='<div class="card set-group leader-card"><button type="button" class="leader-strip" onclick="showLoginScreen()" aria-label="Guest, klik untuk masuk Leader">'
++'<span class="ls-name">Guest</span><span class="ls-status">Belum login · ketuk untuk masuk Leader</span></button></div>';}
+else{h+='<div class="card set-group leader-card"'+(profile.background?' style="--leader-bg:url('+profile.background+')"':'')+'><button type="button" class="leader-strip" onclick="openProfileSettings()" aria-label="Profil Leader, klik untuk Pengaturan Profil">'
 +avatarHtml(leader)
 +'<span class="ls-name">'+esc(profile.name)+'</span>'
-+'<span class="ls-status">'+esc(agentStatusLabel(leader))+'</span></button></div>';
++'<span class="ls-status">'+esc(agentStatusLabel(leader))+'</span></button></div>';}
 h+='<div class="card set-group">'
 +'<button type="button" class="set-row" onclick="openPlatformFormat()"><span class="set-ic plat-'+activePlatformId(S)+'">'+platformIcon(activePlatformId(S))+'</span>'
 +'<span class="grow"><span class="t">Format '+platformName(activePlatformId(S))+'</span></span>'
