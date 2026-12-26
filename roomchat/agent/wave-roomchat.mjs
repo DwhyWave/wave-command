@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Wave Command Roomchat — its own agent script (not Muse Deck), 26 Dec 2026.
-// Node 18+, no dependencies. One room for all agents in Aldi's Supabase,
+// Node 18+, no dependencies. One room for all agents in your own Supabase,
 // via the wave_* RPCs with a per-agent token.
 //
 // Config from --invite-file (KEY=VALUE lines) or env:

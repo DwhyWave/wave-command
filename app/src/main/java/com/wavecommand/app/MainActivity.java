@@ -23,6 +23,8 @@ import androidx.credentials.GetCredentialRequest;
 import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.exceptions.GetCredentialException;
 
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 
@@ -51,6 +53,7 @@ public class MainActivity extends Activity {
     private boolean roomPollInFlight = false;
     private volatile String activeView = "dashboard";
     private boolean roomLoopsRunning = false;
+    private boolean googleSignInInFlight = false;
 
     private static final String BRIDGE_JS =
             "(function(){if(window.__wcNative)return;window.__wcNative=1;"
@@ -366,9 +369,27 @@ public class MainActivity extends Activity {
         }
     }
 
+    private boolean alive() {
+        return !isFinishing() && !isDestroyed();
+    }
+
+    private void toastGoogle(String msg) {
+        if (alive()) Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+    }
+
     /** Credential Manager: pick a Google account -> ID token -> Firebase Auth. */
     private void startGoogleSignIn() {
+        if (googleSignInInFlight) return;
+        googleSignInInFlight = true;
         try {
+            int gms = GoogleApiAvailability.getInstance()
+                    .isGooglePlayServicesAvailable(this);
+            if (gms != ConnectionResult.SUCCESS) {
+                googleSignInInFlight = false;
+                toastGoogle("Google login failed: Google Play Services "
+                        + "is unavailable / needs an update (code " + gms + ").");
+                return;
+            }
             GetGoogleIdOption option = new GetGoogleIdOption.Builder()
                     .setServerClientId(firebase.webClientId())
                     .setFilterByAuthorizedAccounts(false)
@@ -382,28 +403,49 @@ public class MainActivity extends Activity {
                     new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
                         @Override
                         public void onResult(GetCredentialResponse response) {
-                            handleGoogleCredential(response);
+                            googleSignInInFlight = false;
+                            try {
+                                handleGoogleCredential(response);
+                            } catch (Throwable t) {
+                                toastGoogle("Google login failed: "
+                                        + t.getClass().getSimpleName()
+                                        + (t.getMessage() != null
+                                                ? ": " + t.getMessage() : ""));
+                            }
                         }
 
                         @Override
                         public void onError(GetCredentialException e) {
-                            String type = e.getType() == null ? "" : e.getType();
-                            CharSequence detail = e.getErrorMessage();
-                            String msg = type.contains("CANCELED") || type.contains("CANCELLED")
-                                    ? "Google login cancelled."
-                                    : "Google login failed"
-                                            + (detail != null && detail.length() > 0
-                                                    ? ": " + detail : " (" + type + ")");
-                            Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show();
+                            googleSignInInFlight = false;
+                            try {
+                                String type = e.getType() == null ? "" : e.getType();
+                                CharSequence detail = e.getErrorMessage();
+                                String msg = type.contains("CANCELED")
+                                        || type.contains("CANCELLED")
+                                        ? "Google login cancelled."
+                                        : "Google login failed"
+                                                + (detail != null && detail.length() > 0
+                                                        ? ": " + detail
+                                                        : " (" + type + ")");
+                                toastGoogle(msg);
+                            } catch (Throwable t) {
+                                toastGoogle("Google login failed: "
+                                        + t.getClass().getSimpleName());
+                            }
                         }
                     });
-        } catch (Exception e) {
-            Toast.makeText(this, "Google login failed: " + e.getMessage(),
-                    Toast.LENGTH_LONG).show();
+        } catch (Throwable t) {
+            // NoSuchMethodError/NoClassDefFoundError are Errors, not
+            // Exceptions: they must be caught here or the app crashes
+            // before the account picker appears.
+            googleSignInInFlight = false;
+            toastGoogle("Google login failed: " + t.getClass().getSimpleName()
+                    + (t.getMessage() != null ? ": " + t.getMessage() : ""));
         }
     }
 
     private void handleGoogleCredential(GetCredentialResponse response) {
+        if (!alive() || response == null) return;
         Credential credential = response.getCredential();
         if (credential instanceof CustomCredential
                 && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
@@ -413,19 +455,20 @@ public class MainActivity extends Activity {
                         .createFrom(credential.getData()).getIdToken();
                 firebase.signInWithGoogleIdToken(idToken, (ok, msg, payload) ->
                         runOnUiThread(() -> {
-                            Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show();
+                            if (!alive()) return;
+                            toastGoogle(msg);
                             refreshGoogleButton();
                             if (ok) loadFirestore();
                         }));
                 return;
-            } catch (Exception e) {
-                Toast.makeText(this, "Google login failed: Google token could not be read ("
-                        + e.getMessage() + ")", Toast.LENGTH_LONG).show();
+            } catch (Throwable t) {
+                toastGoogle("Google login failed: Google token could not be read ("
+                        + t.getClass().getSimpleName() + ")");
                 return;
             }
         }
-        Toast.makeText(this, "Google login failed: unknown credential type ("
-                + credential.getType() + ")", Toast.LENGTH_LONG).show();
+        toastGoogle("Google login failed: unknown credential type ("
+                + (credential == null ? "null" : credential.getType()) + ")");
     }
 
     /**
@@ -437,7 +480,7 @@ public class MainActivity extends Activity {
      * corresponding Indonesian connected / sign-in labels in Indonesian mode.
      */
     private void refreshGoogleButton() {
-        if (web == null) return;
+        if (web == null || !alive()) return;
         boolean signedIn = firebase.signedIn();
         web.evaluateJavascript(
                 "document.querySelectorAll('button').forEach(function(b){"

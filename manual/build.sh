@@ -12,37 +12,58 @@ OLD_DEPS=${WAVE_DEPS:-$M/deps}
 NEW_DEPS=$M/deps
 
 # AAR: extract-name|path. The packages in EXTRA_PACKAGES are taken from
-# each AAR's AndroidManifest.xml (checked 26 Dec 2026):
-#   webkit=androidx.webkit, credentials=androidx.credentials,
-#   credentials-play-services-auth=androidx.credentials.play.services.auth,
-#   googleid=com.google.android.libraries.identity.googleid,
-#   play-services-auth=com.google.android.gms.auth.api,
-#   play-services-auth-api-phone=com.google.android.gms.auth.api.phone,
-#   core=androidx.core, play-services-base=com.google.android.gms.base,
-#   play-services-basement=com.google.android.gms.common,
-#   play-services-tasks=com.google.android.gms.tasks
+# each AAR's AndroidManifest.xml (checked 26 Dec 2026).
+# Google sign-in dependencies are one aligned generation (fix for the
+# crash before the account picker appeared on Android 11, 26 Dec 2026),
+# per the POMs of credentials 1.5.0 + credentials-play-services-auth
+# 1.5.0 + googleid 1.1.1 + play-services-auth 21.2.0, highest
+# transitives: base 18.5.0, basement 18.4.0, tasks 18.2.0, fido 21.0.0,
+# auth-blockstore 16.4.0, identity-credentials 16.0.0-alpha02,
+# auth-base 18.0.10, auth-api-phone 18.0.2, biometric 1.1.0,
+# fragment 1.5.7, loader 1.1.0 (+ the fragment chain).
+# Do NOT mix in base/basement/tasks 17.0.0 again: methods missing from
+# the old basement throw NoSuchMethodError (an Error, escaping
+# catch (Exception)) before the account picker can appear.
 AARS=(
-  "webkit|$OLD_DEPS/webkit-1.12.1.aar"
+  "webkit|$NEW_DEPS/webkit-1.12.1.aar"
   "credentials|$NEW_DEPS/credentials-1.5.0.aar"
   "credentials-play-services-auth|$NEW_DEPS/credentials-play-services-auth-1.5.0.aar"
   "googleid|$NEW_DEPS/googleid-1.1.1.aar"
   "play-services-auth|$NEW_DEPS/play-services-auth-21.2.0.aar"
   "play-services-auth-api-phone|$NEW_DEPS/play-services-auth-api-phone-18.0.2.aar"
-  "core|$OLD_DEPS/core-1.15.0.aar"
-  "play-services-base|$OLD_DEPS/play-services-base-17.0.0.aar"
-  "play-services-basement|$OLD_DEPS/play-services-basement-17.0.0.aar"
-  "play-services-tasks|$OLD_DEPS/play-services-tasks-17.0.0.aar"
+  "play-services-auth-base|$NEW_DEPS/play-services-auth-base-18.0.10.aar"
+  "play-services-auth-blockstore|$NEW_DEPS/play-services-auth-blockstore-16.4.0.aar"
+  "play-services-identity-credentials|$NEW_DEPS/play-services-identity-credentials-16.0.0-alpha02.aar"
+  "play-services-fido|$NEW_DEPS/play-services-fido-21.0.0.aar"
+  "core|$NEW_DEPS/core-1.15.0.aar"
+  "core-ktx|$NEW_DEPS/core-ktx-1.15.0.aar"
+  "biometric|$NEW_DEPS/biometric-1.1.0.aar"
+  "fragment|$NEW_DEPS/fragment-1.5.7.aar"
+  "loader|$NEW_DEPS/loader-1.1.0.aar"
+  "activity|$NEW_DEPS/activity-1.7.0.aar"
+  "savedstate|$NEW_DEPS/savedstate-1.2.1.aar"
+  "lifecycle-livedata-core|$NEW_DEPS/lifecycle-livedata-core-2.5.1.aar"
+  "lifecycle-viewmodel|$NEW_DEPS/lifecycle-viewmodel-2.6.1.aar"
+  "lifecycle-viewmodel-savedstate|$NEW_DEPS/lifecycle-viewmodel-savedstate-2.6.1.aar"
+  "viewpager|$NEW_DEPS/viewpager-1.0.0.aar"
+  "annotation-experimental|$NEW_DEPS/annotation-experimental-1.4.1.aar"
+  "play-services-base|$NEW_DEPS/play-services-base-18.5.0.aar"
+  "play-services-basement|$NEW_DEPS/play-services-basement-18.4.0.aar"
+  "play-services-tasks|$NEW_DEPS/play-services-tasks-18.2.0.aar"
 )
-EXTRA_PACKAGES="androidx.webkit:androidx.credentials:androidx.credentials.play.services.auth:com.google.android.libraries.identity.googleid:com.google.android.gms.auth.api:com.google.android.gms.auth.api.phone:androidx.core:com.google.android.gms.base:com.google.android.gms.common:com.google.android.gms.tasks"
+EXTRA_PACKAGES="androidx.webkit:androidx.credentials:androidx.credentials.play.services.auth:com.google.android.libraries.identity.googleid:com.google.android.gms.auth.api:com.google.android.gms.auth.api.phone:com.google.android.gms.auth:com.google.android.gms.auth.blockstore:com.google.android.gms.identitycredentials:com.google.android.gms.fido:androidx.core:androidx.core.ktx:androidx.biometric:androidx.fragment:androidx.loader:androidx.activity:androidx.savedstate:androidx.lifecycle.livedata.core:androidx.lifecycle.viewmodel:androidx.lifecycle.viewmodel.savedstate:androidx.viewpager:androidx.annotation.experimental:com.google.android.gms.base:com.google.android.gms.common:com.google.android.gms.tasks"
 
-# Supporting JARs (compile + runtime), all from the old deps.
+# Supporting JARs (compile + runtime).
 JARS=(
-  "$OLD_DEPS/kotlin-stdlib-2.0.21.jar"
-  "$OLD_DEPS/kotlinx-coroutines-android-1.6.4.jar"
-  "$OLD_DEPS/kotlinx-coroutines-core-jvm-1.6.4.jar"
-  "$OLD_DEPS/annotation-jvm-1.8.1.jar"
-  "$OLD_DEPS/listenablefuture-1.0.jar"
-  "$OLD_DEPS/concurrent-futures-1.0.0.jar"
+  "$NEW_DEPS/kotlin-stdlib-2.0.21.jar"
+  "$NEW_DEPS/kotlinx-coroutines-android-1.6.4.jar"
+  "$NEW_DEPS/kotlinx-coroutines-core-jvm-1.6.4.jar"
+  "$NEW_DEPS/annotation-jvm-1.8.1.jar"
+  "$NEW_DEPS/collection-1.0.0.jar"
+  "$NEW_DEPS/lifecycle-common-2.6.1.jar"
+  "$NEW_DEPS/core-common-2.2.0.jar"
+  "$NEW_DEPS/listenablefuture-1.0.jar"
+  "$NEW_DEPS/concurrent-futures-1.0.0.jar"
 )
 
 # The UI is embedded in app/src/main/assets/command-center.html.
