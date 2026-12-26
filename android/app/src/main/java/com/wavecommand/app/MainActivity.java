@@ -129,8 +129,18 @@ public class MainActivity extends Activity {
                     }
                     syncSessionsToHtml();
                 }
+                if (ok) {
+                    new Thread(() -> {
+                        int v = engine.verifyCookie(agentId);
+                        runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                                v == 1 ? "Cookie aktif. Sesi agen terhubung."
+                                        : v == 0 ? "Cookie tidak aktif atau salah. Ambil cookie baru dari Chrome laptop, lalu masukkan lagi."
+                                        : "Cookie tersimpan, tapi belum bisa dicek aktif atau tidak. Periksa internet.",
+                                Toast.LENGTH_LONG).show());
+                    }).start();
+                }
                 Toast.makeText(MainActivity.this,
-                        ok ? "Sesi agen tersimpan terisolasi di HP ini."
+                        ok ? "Mengecek cookie aktif atau tidak…"
                                 : (!SessionEngine.profilesSupported()
                                         ? "WebView HP ini tidak mendukung profil terisolasi. "
                                                 + "Login dibatalkan agar akun tidak tercampur."
