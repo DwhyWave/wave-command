@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 - 2026-12-26
+
+- App renamed to Wave. Profile sync probes are silent now, no repeated cookie-active toast freezing the UI.
+
 ## 1.3.1 - 2026-12-26
 
 - Agent list is now landscape rows with an Awake/Idle mode switch per agent. Session probes run one at a time to stop lag and force closes.

@@ -144,7 +144,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void syncProfile(String agentId) {
-            runOnUiThread(() -> probeSession(agentId));
+            runOnUiThread(() -> probeSession(agentId, true));
         }
 
         @JavascriptInterface
@@ -404,16 +404,21 @@ public class MainActivity extends Activity {
     private boolean probeBusy = false;
     private final java.util.ArrayDeque<String> probeQueue = new java.util.ArrayDeque<>();
 
-    private void probeSession(String agentId) {
+    private void probeSession(String agentId) { probeSession(agentId, false); }
+    private boolean probeSilent = false;
+    private final java.util.HashSet<String> probeSilentIds = new java.util.HashSet<>();
+    private void probeSession(String agentId, boolean silent) {
+        if (silent) probeSilentIds.add(agentId);
         if (probeBusy) { if (!probeQueue.contains(agentId)) probeQueue.add(agentId); return; }
         probeBusy = true;
+        probeSilent = silent;
         probeSessionNow(agentId);
     }
 
     private void probeDone() {
         probeBusy = false;
         String next = probeQueue.poll();
-        if (next != null) handler.postDelayed(() -> probeSession(next), 600);
+        if (next != null) handler.postDelayed(() -> probeSession(next, probeSilentIds.remove(next)), 600);
     }
 
     private void probeSessionNow(String agentId) {
@@ -453,9 +458,11 @@ public class MainActivity extends Activity {
                         if (composer && !loginForm) {
                             engine.markVerified(agentId);
                             engine.captureSessionCookie(agentId);
-                            Toast.makeText(this, "Cookie aktif. Sesi agen terhubung.",
-                                    Toast.LENGTH_LONG).show();
-                            cookieResultToHtml(agentId, 1);
+                            if (!probeSilent) {
+                                Toast.makeText(this, "Cookie aktif. Sesi agen terhubung.",
+                                        Toast.LENGTH_LONG).show();
+                                cookieResultToHtml(agentId, 1);
+                            }
                             extractProfile(probe, agentId);
                         } else {
                             engine.deleteSession(agentId);
