@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3 - 2026-12-26
+
+- Settings frames merged: platform with language, export and import behind one row, danger with audit, honesty label, license and version.
+
 ## 1.4.2 - 2026-12-26
 
 - Default numbered agent avatars, grouped settings frames for platform, export and import, and other items.
