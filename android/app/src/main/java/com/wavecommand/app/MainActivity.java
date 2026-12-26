@@ -143,6 +143,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void syncProfile(String agentId) {
+            runOnUiThread(() -> probeSession(agentId));
+        }
+
+        @JavascriptInterface
         public void exportCookie(String agentId, String agentName) {
             runOnUiThread(() -> {
                 String cookie = engine.exportCookie(agentId);
@@ -435,6 +440,7 @@ public class MainActivity extends Activity {
                             Toast.makeText(this, "Cookie aktif. Sesi agen terhubung.",
                                     Toast.LENGTH_LONG).show();
                             cookieResultToHtml(agentId, 1);
+                            extractProfile(probe, agentId);
                         } else {
                             engine.deleteSession(agentId);
                             Toast.makeText(this,
@@ -478,6 +484,30 @@ public class MainActivity extends Activity {
             if (!done[0]) { done[0] = true; cookieResultToHtml(agentId, -1); probe.destroy(); }
         }, 25000);
         probe.loadUrl(SessionEngine.MUSE_URL);
+    }
+
+    private void extractProfile(android.webkit.WebView probe, String agentId) {
+        String js = "(function(){try{var best='';var name='';var imgs=document.querySelectorAll('img');"
+                + "for(var i=0;i<imgs.length;i++){var im=imgs[i];var src=im.currentSrc||im.src||'';"
+                + "if(!src||src.indexOf('http')!==0)continue;var r=im.getBoundingClientRect();"
+                + "var alt=(im.alt||'').trim();"
+                + "if(r.width>=20&&r.width<=96&&Math.abs(r.width-r.height)<8){best=src;if(alt)name=alt;break;}}"
+                + "if(!name){var el=document.querySelector('[aria-label*=\"profile\" i],[aria-label*=\"account\" i]');"
+                + "if(el)name=(el.getAttribute('aria-label')||'').trim();}"
+                + "return JSON.stringify({name:name,photo:best});}catch(e){return '';}})()";
+        probe.evaluateJavascript(js, raw -> {
+            try {
+                String v = raw == null ? "" : new org.json.JSONTokener(raw).nextValue().toString();
+                JSONObject o = new JSONObject(v);
+                String name = o.optString("name", "");
+                String photo = o.optString("photo", "");
+                if (!photo.isEmpty() || !name.isEmpty()) {
+                    web.evaluateJavascript("window.wcAgentProfile&&window.wcAgentProfile("
+                            + JSONObject.quote(agentId) + "," + JSONObject.quote(name) + ","
+                            + JSONObject.quote(photo) + ");", null);
+                }
+            } catch (Exception ignored) { }
+        });
     }
 
     private void openAccount(String agentId, String title, String agentName) {

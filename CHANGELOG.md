@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 - 2026-12-26
+
+- Agent cards sync profile photo and account name from each agent own session; status badge no longer clips.
+
 ## 1.2.9 - 2026-12-26
 
 - Export Cookie in each agent menu: saves that agent session cookie header to Downloads as a backup file, with a warning that the file is secret like a password.
