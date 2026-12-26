@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.6 - 2026-12-26
+
+- Soft Premium Liquid Glass: glass only on floating elements, solid cards, light shadows for low-end Android.
+
 ## 1.4.5 - 2026-12-26
 
 - Mention dock fixed above the composer, room no longer auto-scrolls when returning from Agents.
