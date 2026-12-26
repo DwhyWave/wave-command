@@ -49,6 +49,8 @@ public class MainActivity extends Activity {
     private final List<String> lastAgentIds = new ArrayList<>();
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean roomPollInFlight = false;
+    private volatile String activeView = "dashboard";
+    private boolean roomLoopsRunning = false;
 
     private static final String BRIDGE_JS =
             "(function(){if(window.__wcNative)return;window.__wcNative=1;"
@@ -128,6 +130,11 @@ public class MainActivity extends Activity {
             + "})();";
 
     public class Bridge {
+        @JavascriptInterface
+        public void setActiveView(String view) {
+            if (view != null) activeView = view;
+        }
+
         @JavascriptInterface
         public boolean loginCookie(String agentId, String cookie) {
             boolean ok = engine.loginWithCookie(agentId, cookie);
@@ -495,7 +502,7 @@ public class MainActivity extends Activity {
                             null);
                 }));
             }
-            handler.postDelayed(this, 4000);
+            handler.postDelayed(this, "discussion".equals(activeView) ? 4000 : 20000);
         }
     };
 
@@ -556,17 +563,36 @@ public class MainActivity extends Activity {
         setContentView(web);
         if (saved != null) web.restoreState(saved);
         else web.loadUrl("file:///android_asset/command-center.html");
-        handler.postDelayed(roomPollLoop, 4000);
-        handler.postDelayed(roomHeartbeatLoop, 30000);
+        startRoomLoops();
         // Embedded Supabase config: create the room + Leader owner automatically
         // if missing, so inviting agents/posting works right away without filling the sheet.
         room.ensureOwner();
         if (room.configured() && room.hasOwner()) room.heartbeat(null);
     }
 
+    private void startRoomLoops() {
+        if (roomLoopsRunning) return;
+        roomLoopsRunning = true;
+        handler.postDelayed(roomPollLoop, 4000);
+        handler.postDelayed(roomHeartbeatLoop, 30000);
+    }
+
+    private void stopRoomLoops() {
+        roomLoopsRunning = false;
+        handler.removeCallbacks(roomPollLoop);
+        handler.removeCallbacks(roomHeartbeatLoop);
+    }
+
+    @Override
+    protected void onPause() {
+        stopRoomLoops();
+        super.onPause();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
+        startRoomLoops();
         syncSessionsToHtml();
     }
 

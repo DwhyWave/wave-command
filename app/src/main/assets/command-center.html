@@ -1312,6 +1312,40 @@ html[data-wc-theme="dark"] .agent-menu-item{background:rgba(44,44,46,.92)}
  .settings-all .set-ic{width:28px;height:28px}
 }
 </style>
+
+<style id="wc-perf">
+/* Performance pass: premium blur stays 12-16px on floating layers only.
+   Ordinary cards become solid semi-opaque surfaces on phones, so the GPU
+   no longer re-reads the backdrop behind every card on every frame. */
+@media(max-width:899px){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  nav,.tabbar,.sheet,.wc-pref-window,.toast,.mention-pop,.composer,.reply-bar,.sheet-close{
+    -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+  .modal,.overlay,.wc-pref-overlay{
+    -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
+  .group,.card,.hero-card,.counts,.presence-card,.enter-card,.col,.task,.chat-frame,
+  .room-window,.monitor-card,.activity-frame,.login-card,.quick-actions button,
+  .upload-row,.room-enter,.home-activity,.home-channel,.subnav,.msg .bubble{
+    background:var(--wc-card-solid,rgba(255,255,255,.96))!important;
+    box-shadow:0 4px 14px rgba(28,28,30,.07)!important;contain:layout paint}
+  html[data-wc-theme="dark"]{--wc-card-solid:rgba(32,32,34,.97)}
+  html[data-wc-theme="dark"] .group,html[data-wc-theme="dark"] .card,
+  html[data-wc-theme="dark"] .chat-frame,html[data-wc-theme="dark"] .monitor-card,
+  html[data-wc-theme="dark"] .activity-frame,html[data-wc-theme="dark"] .login-card{
+    box-shadow:0 4px 14px rgba(0,0,0,.38)!important}
+  .chat-frame,.chat-scroll{contain:layout paint}
+  .orb{will-change:transform}
+}
+/* Infinite animations: transform/opacity only, glow is static. */
+@keyframes orbBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes pipelineAgentPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.82}}
+@keyframes flash{0%,35%{opacity:.55}100%{opacity:1}}
+.orb{box-shadow:inset 0 -10px 18px rgba(88,80,160,.22),inset 0 10px 16px rgba(255,255,255,.55),0 9px 26px rgba(217,70,160,.42),0 4px 16px rgba(56,189,248,.34)}
+html.wc-paused *,html.wc-paused *::before,html.wc-paused *::after{animation-play-state:paused!important}
+/* Progress bars animate transform, never layout width. */
+.usage-bar>span,.home-progress>span,.activity-bar>span,.mission-progress>span,.monitor-progress>span{
+  width:100%!important;transform-origin:left center;transition:transform .45s var(--wc-ease-out,ease)!important}
+</style>
 </head><body>
 <div id="splash"><div class="orb"></div><div class="sname">Wave Command</div>
 <div class="ssub">Muse YouTube Command Center</div><div class="sver">Versi 1.0.0</div></div>
@@ -1717,7 +1751,7 @@ document.querySelectorAll('[data-yt-sync-line]').forEach(function(el){el.textCon
 document.querySelectorAll('[data-yt-sync-last]').forEach(function(el){el.textContent=ytSyncClock(st.last);});
 document.querySelectorAll('[data-yt-sync-next]').forEach(function(el){el.textContent=ytSyncCountdown(st.remain);});}
 function ytSyncNow(){ytSyncLast=Date.now();try{localStorage.setItem('waveCommand.youtubeSyncLast',String(ytSyncLast));}catch(e){}renderYtSync();toast('Jadwal sinkron direset. Di APK data YouTube diambil sekarang; di HTML angka belum diambil asli.');}
-setInterval(renderYtSync,1000);
+setInterval(function(){if(document.querySelector('[data-yt-sync-line],[data-yt-sync-last],[data-yt-sync-next]'))renderYtSync();},1000);
 
 function normalizeDwhyChannel(){
  var keep=(S.channels||[]).filter(function(c){return /dwhy/i.test(c.name||'');})[0]||(S.channels||[])[0]
@@ -1745,7 +1779,7 @@ S.messages=(S.messages||[]).filter(function(m){var t=String((m&&m.text)||'');ret
 normalizeDwhyChannel();
 normalizeAgentUsage();
 normalizeAutoUploadSettings(S);applyLeaderProfileToAgent();
-function save(){try{localStorage.setItem('cc_v1',JSON.stringify(S));}catch(e){}}
+var __wcSaveT=null;function save(){if(__wcSaveT)return;__wcSaveT=setTimeout(function(){__wcSaveT=null;try{localStorage.setItem('cc_v1',JSON.stringify(S));}catch(e){}},250);}window.addEventListener('pagehide',function(){try{localStorage.setItem('cc_v1',JSON.stringify(S));}catch(e){}});
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');
 setTimeout(function(){el.classList.remove('show');},2600);}
@@ -1948,10 +1982,10 @@ var left=(additional&&additional.leftLabel)||'',expires=(additional&&additional.
 return '<div class="agent-usage'+(compact?' compact':'')+'" aria-label="Usage '+esc(a.name)+'">'+head
 +'<div class="usage-item"><div class="usage-meta"><b>'+esc(plan)+' · Weekly limit</b>'
 +'<span>resets on '+esc(reset)+'</span><strong>'+wp+'% used</strong></div>'
-+'<div class="usage-bar" role="progressbar" aria-label="Weekly limit '+wp+'% used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+wp+'"><i class="'+(wp>=100?'full':'')+'" style="width:'+wp+'%"></i></div></div>'
++'<div class="usage-bar" role="progressbar" aria-label="Weekly limit '+wp+'% used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+wp+'"><i class="'+(wp>=100?'full':'')+'" style="transform:scaleX(\'+((wp)/100)+\')"></i></div></div>'
 +'<div class="usage-item"><div class="usage-meta"><b>Additional tokens · '+esc(expires)+'</b>'
 +(left?'<span>'+esc(left)+'</span>':'')+'<strong>'+ap+'% used</strong></div>'
-+'<div class="usage-bar" role="progressbar" aria-label="Additional tokens '+ap+'% used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+ap+'"><i class="additional" style="width:'+ap+'%"></i></div></div>'
++'<div class="usage-bar" role="progressbar" aria-label="Additional tokens '+ap+'% used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+ap+'"><i class="additional" style="transform:scaleX(\'+((ap)/100)+\')"></i></div></div>'
 +(compact?'':'<div class="usage-note">Usage realtime dari sesi akun di APK</div>')+'</div>';}
 function leaderProfile(){normalizeAutoUploadSettings(S);return S.settings.leaderProfile;}
 function applyLeaderProfileToAgent(){var p=leaderProfile();
@@ -2004,7 +2038,7 @@ if(active){var pct=active.status==='review'?100:Math.round(((active.stage||0)/7)
 h='<button type="button" class="card home-card" onclick="go(\'missions\')" aria-label="Mission aktif, buka tab Mission">'
 +'<span class="k">Mission aktif</span><span class="t">'+esc(active.name)+'</span>'
 +'<span class="d">'+esc(stageNames[active.stage||0]||'Berjalan')+' · '+pct+'% · '+esc(active.status)+'</span>'
-+'<span class="home-progress" style="display:block"><i style="width:'+pct+'%"></i></span></button>'+h;}
++'<span class="home-progress" style="display:block"><i style="transform:scaleX(\'+((pct)/100)+\')"></i></span></button>'+h;}
 else h='<button type="button" class="card home-card" onclick="missionForm()" aria-label="Buat mission pertama">'
 +'<span class="k">Mission aktif</span><span class="t">Belum ada mission berjalan</span>'
 +'<span class="d">Ketuk untuk membuat mission pertama</span></button>'+h;
@@ -2155,7 +2189,7 @@ window.wcRoomIncoming=function(payload){var data;try{data=typeof payload==='stri
 if(data&&Array.isArray(data.members)){var sig=JSON.stringify(data.members.map(function(m){return [m.name,m.listening?1:0];}));
 if(sig!==window.__wcMemberSig){window.__wcMemberSig=sig;wcRoomMembers=data.members;
 S.agents.forEach(function(a){var mm=data.members.filter(function(x){return x.name===a.name;})[0];
-if(mm&&a.id!=='agt_muse_utama'){a.roomListening=!!mm.listening;}});render();}}
+if(mm&&a.id!=='agt_muse_utama'){a.roomListening=!!mm.listening;}});if(typeof view!=='undefined'&&view==='discussion')render();}}
 var list=data&&data.messages;if(!Array.isArray(list))return;var changed=false;
 list.forEach(function(rm){if(!rm||rm.id==null)return;var roomId=String(rm.id);
 if(rm.from==='Leader'){if(rm.client_id){var local=S.messages.filter(function(x){return x.id===rm.client_id;})[0];
@@ -2169,7 +2203,7 @@ if(Array.isArray(rm.media)&&rm.media.length){m.attachments=rm.media.map(function
 return{name:roomMediaName(md),size:(md&&md.size)||0,type:(md&&md.type)||'',url:(md&&md.data_url)||''};});
 if(!body)m.text='';}
 m.roomMsgId=roomId;if(rm.created_at)m.ts=rm.created_at;changed=true;});
-if(changed){save();render();requestAnimationFrame(function(){scrollChatBottom(true);});}};
+if(changed){save();if(typeof view!=='undefined'&&view==='discussion'){render();requestAnimationFrame(function(){scrollChatBottom(true);});}}};
 var wcProfilesSupported=null;
 window.wcSyncSessions=function(payload){var data;try{data=typeof payload==='string'?JSON.parse(payload):payload;}catch(e){return;}
 if(!data||!Array.isArray(data.agents))return;wcProfilesSupported=data.profilesSupported;
@@ -2312,7 +2346,7 @@ return '<section class="activity-frame" aria-label="Kegiatan realtime">'+head
 +'<span class="activity-now-main"><b>'+esc(ag?ag.name:'Belum ditugaskan')+' · '+esc(OFFICIAL_PIPELINE[idx])+'</b>'
 +'<span>'+esc(active.name)+' · '+esc(missionStageLabel(active))+'</span></span>'
 +'<span class="activity-pct">'+pct+'%</span></div>'
-+'<div class="activity-bar"><i style="width:'+pct+'%"></i></div>'
++'<div class="activity-bar"><i style="transform:scaleX(\'+((pct)/100)+\')"></i></div>'
 +'<div class="activity-log">'+log+'</div></section>';}
 function vMissions(){var active=S.missions.filter(function(m){return ['running','review','paused','draft','revision','upload_failed','qc_failed'].indexOf(m.status)>=0;}).slice(-1)[0]
 ||S.missions.filter(function(m){return m.status==='uploaded';}).slice(-1)[0];
@@ -2324,7 +2358,7 @@ else h+=S.missions.slice().reverse().map(function(m){var ch=S.channels.filter(fu
 return '<button type="button" class="mission-row" onclick="openMission(\''+m.id+'\')" aria-label="Buka detail '+esc(m.name)+'">'
 +'<span class="mission-top"><span class="mission-title">'+esc(m.name)+'</span>'+missionStatusPill(m)+'</span>'
 +'<span class="mission-meta">'+esc(ch?ch.name:'-')+' · '+esc(missionStageLabel(m))+'</span>'
-+'<span class="mission-progress"><i style="width:'+missionPct(m)+'%"></i></span></button>';}).join('');
++'<span class="mission-progress"><i style="transform:scaleX(\'+((missionPct(m))/100)+\')"></i></span></button>';}).join('');
 h+='</div><section class="pipeline-min" aria-label="Pipeline produksi resmi"><h3 class="pipeline-label">Pipeline</h3>'
 +pipelineHtml(missionPipelineIndex(active),active)+'</section>'+activityHtml(active)+'</div>';
 return h;}
@@ -2595,8 +2629,8 @@ window.addEventListener('resize',function(){requestAnimationFrame(markPresenceRu
 function render(){renderNav();var app=document.getElementById('app');
 var map={dashboard:vDashboard,missions:vMissions,missionDetail:vMissionDetail,agents:vAgents,
 discussion:vDiscussion,tasks:vTasks,research:vResearch,memory:vMemory,settings:vSettings};
-document.body.className=document.body.className.replace(/\bview-[a-zA-Z]+\b/g,'').trim();document.body.classList.add('view-'+view);
-app.innerHTML=subNavHtml()+(map[view]||vDashboard)();save();window.scrollTo(0,0);renderYtSync();
+document.body.className=document.body.className.replace(/\bview-[a-zA-Z]+\b/g,'').trim();document.body.classList.add('view-'+view);window.__wcView=view;try{if(window.WaveNative&&WaveNative.setActiveView)WaveNative.setActiveView(view);}catch(e){}
+app.innerHTML=subNavHtml()+(map[view]||vDashboard)();if(window.wcRefreshLang)window.wcRefreshLang();save();window.scrollTo(0,0);renderYtSync();
 if(view==='missions'||view==='missionDetail')requestAnimationFrame(function(){scrollPipeline(document.getElementById('app'));});
 if(view==='discussion'){renderAttachTray();if(replyToId)setReply(replyToId);requestAnimationFrame(function(){markPresenceRun();scrollChatBottom(false);});}}
 function openSheet(html){document.getElementById('sheet').innerHTML='<button type="button" class="sheet-close" onclick="closeSheet()" aria-label="Tutup pop-up">×</button>'+html;
@@ -2661,7 +2695,7 @@ openSheet('<div class="monitor-head">'+avatarHtml(a)
 +'<section class="monitor-sec"><h4>Mission saat ini</h4><div class="monitor-card">'
 +(active?'<div class="monitor-mission">'+esc(active.name)+'</div>'
 +'<div class="monitor-meta">'+esc(missionStageLabel(active))+' · '+pct+'% · '+esc(active.status)+'</div>'
-+'<div class="monitor-progress"><i style="width:'+pct+'%"></i></div>'
++'<div class="monitor-progress"><i style="transform:scaleX(\'+((pct)/100)+\')"></i></div>'
 :'<div class="monitor-empty">'+(waiting?'Menunggu sesi APK — belum ada mission yang dikerjakan.':'Belum ada mission yang sedang dikerjakan agen ini.')+'</div>')
 +'</div></section>'
 +'<section class="monitor-sec"><h4>Task agen ini ('+tasks.length+')</h4><div class="monitor-card">'+taskHtml+'</div></section>'
@@ -2926,7 +2960,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
 
 <script id="wc-smooth-js">
 (function(){
-  function sync(){document.documentElement.classList.toggle('wc-paused',document.hidden)}
+  function sync(){var sheet=document.querySelector('.sheet.open,.overlay.open,.wc-pref-overlay.open,.modal.open');document.documentElement.classList.toggle('wc-paused',document.hidden||!!sheet)}setInterval(sync,800);
   document.addEventListener('visibilitychange',sync);sync();
   function tune(scope){var imgs=(scope||document).querySelectorAll? (scope||document).querySelectorAll('img'):[];
     for(var i=0;i<imgs.length;i++){if(!imgs[i].loading)imgs[i].loading='lazy';imgs[i].decoding='async'}}
@@ -3156,10 +3190,12 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",refresh);else refresh();
   if(window.MutationObserver){
     new MutationObserver(function(muts){
-      for(var i=0;i<muts.length;i++){if(muts[i].addedNodes.length){refresh();return;}}
-    }).observe(document.body,{childList:true,subtree:true});
+      for(var i=0;i<muts.length;i++){var an=muts[i].addedNodes;
+        for(var j=0;j<an.length;j++){var n=an[j];
+          if(n.nodeType===1&&n.matches&&n.matches('.sheet,.overlay,.modal,.wc-pref-overlay,.wc-pref-window,.toast,.mention-pop')){refresh();return;}}}
+    }).observe(document.body,{childList:true,subtree:false});
   }
-  window.wcOpenLang=function(){openPref("lang");};
+  window.wcRefreshLang=refresh;window.wcOpenLang=function(){openPref("lang");};
   window.wcOpenTheme=function(){openPref("theme");};
 })();
 </script>
