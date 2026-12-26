@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.4 - 2026-12-26
+
+- Settings bottom padding so the version row is never cut off by the tab bar.
+
 ## 1.4.3 - 2026-12-26
 
 - Settings frames merged: platform with language, export and import behind one row, danger with audit, honesty label, license and version.
