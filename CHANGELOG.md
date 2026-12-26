@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 - 2026-12-26
+
+- Cookie-only agent sign-in; no login screen on open; agent session bar removed.
+- Realtime public YouTube data by handle; platform analytics; Guest before sign-in.
+- Leader must sign in to social media and uploads after QC.
 
 - Per-platform icons, Leader profile strip, honest per-platform sign-in sheet.
 - Multi-platform targets: YouTube, Instagram, Threads, Facebook.
