@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 - 2026-12-26
+
+- Agent list is now landscape rows with an Awake/Idle mode switch per agent. Session probes run one at a time to stop lag and force closes.
+
 ## 1.3.0 - 2026-12-26
 
 - Agent cards sync profile photo and account name from each agent own session; status badge no longer clips.

@@ -401,11 +401,27 @@ public class MainActivity extends Activity {
 
     /** Verifikasi sesi dari halaman muse.ai di profil agen: form login = ditolak,
      *  kotak chat = terhubung. Belum terbukti = belum masuk. */
+    private boolean probeBusy = false;
+    private final java.util.ArrayDeque<String> probeQueue = new java.util.ArrayDeque<>();
+
     private void probeSession(String agentId) {
+        if (probeBusy) { if (!probeQueue.contains(agentId)) probeQueue.add(agentId); return; }
+        probeBusy = true;
+        probeSessionNow(agentId);
+    }
+
+    private void probeDone() {
+        probeBusy = false;
+        String next = probeQueue.poll();
+        if (next != null) handler.postDelayed(() -> probeSession(next), 600);
+    }
+
+    private void probeSessionNow(String agentId) {
         final android.webkit.WebView probe = new android.webkit.WebView(this);
         if (!SessionEngine.attachProfile(probe, agentId)) {
             probe.destroy();
             cookieResultToHtml(agentId, -1);
+            probeDone();
             return;
         }
         probe.getSettings().setJavaScriptEnabled(true);
@@ -449,7 +465,7 @@ public class MainActivity extends Activity {
                             cookieResultToHtml(agentId, 0);
                         }
                         syncSessionsToHtml();
-                        probe.destroy();
+                        handler.postDelayed(() -> { probe.destroy(); probeDone(); }, 800);
                         return;
                     }
                 }
@@ -460,7 +476,7 @@ public class MainActivity extends Activity {
                             Toast.LENGTH_LONG).show();
                     cookieResultToHtml(agentId, -1);
                     syncSessionsToHtml();
-                    probe.destroy();
+                    probe.destroy(); probeDone();
                 } else {
                     handler.postDelayed(check[0], 1500);
                 }
@@ -476,12 +492,12 @@ public class MainActivity extends Activity {
                 if (req.isForMainFrame() && !done[0]) {
                     done[0] = true;
                     cookieResultToHtml(agentId, -1);
-                    probe.destroy();
+                    probe.destroy(); probeDone();
                 }
             }
         });
         handler.postDelayed(() -> {
-            if (!done[0]) { done[0] = true; cookieResultToHtml(agentId, -1); probe.destroy(); }
+            if (!done[0]) { done[0] = true; cookieResultToHtml(agentId, -1); probe.destroy(); probeDone(); }
         }, 25000);
         probe.loadUrl(SessionEngine.MUSE_URL);
     }
