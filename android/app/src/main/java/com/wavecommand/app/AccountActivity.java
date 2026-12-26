@@ -38,10 +38,11 @@ public class AccountActivity extends Activity {
     private String baseLabel = "Sesi Agen";
     private boolean profileOk = false;
     /** Dibuka sebagai alur login (tambah agen / Leader): kembali otomatis setelah login. */
-    private boolean autoReturn = getIntent().getBooleanExtra("directLogin", false);
+    private boolean autoReturn = false; // set in onCreate; getIntent() is null before attach (force-close cause)
     private boolean pageLoaded = false;
     private boolean captured = false;
     private boolean returning = false;
+    private int stableLoginPolls = 0;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     /**
@@ -65,9 +66,12 @@ public class AccountActivity extends Activity {
                     web.evaluateJavascript(
                         "(function(){try{var pw=!!document.querySelector('input[type=\"password\"]');"
                         + "var c=!!document.querySelector('textarea,[contenteditable=\"true\"]');"
-                        + "return (c&&!pw)?'1':'0';}catch(e){return '0';}})()",
+                        + "return (c&&!pw&&document.readyState==='complete')?'1':'0';}catch(e){return '0';}})()",
                         raw -> {
-                            if (raw != null && raw.contains("1") && !returning
+                            // Wait until post-login page fully rendered: composer
+                            // stable across 2 polls (6s) before closing/clearing.
+                            if (raw != null && raw.contains("1")) stableLoginPolls++; else stableLoginPolls = 0;
+                            if (stableLoginPolls >= 2 && !returning
                                     && engine.captureSessionCookie(agentId)) {
                                 returning = true;
                                 engine.markVerified(agentId);
