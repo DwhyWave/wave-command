@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
     private FirebaseClient firebase;
     private RoomchatClient room;
     private final YouTubeClient youtube = new YouTubeClient();
+    private PlatformAuthClient platformAuth;
     /** Daftar id agen terakhir dari HTML (bridge syncSessions), untuk balas status sesi. */
     private final List<String> lastAgentIds = new ArrayList<>();
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -267,6 +268,24 @@ public class MainActivity extends Activity {
                 }
                 Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
             }));
+        }
+
+        @JavascriptInterface
+        public String platformAuthStatus() { return platformAuth.statusJson(); }
+
+        @JavascriptInterface
+        public void platformLogin(String platform) {
+            runOnUiThread(() -> {
+                String err = platformAuth.startLogin(platform);
+                if (err != null) Toast.makeText(MainActivity.this, err, Toast.LENGTH_LONG).show();
+            });
+        }
+
+        @JavascriptInterface
+        public void platformLogout(String platform) {
+            platformAuth.logout(platform);
+            runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                    "Keluar dari " + platform + ".", Toast.LENGTH_SHORT).show());
         }
 
         // ---- Roomchat (Supabase) ----
@@ -542,10 +561,27 @@ public class MainActivity extends Activity {
     };
 
     @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleOAuthIntent(intent);
+    }
+
+    private void handleOAuthIntent(Intent intent) {
+        if (intent == null || intent.getData() == null || platformAuth == null) return;
+        Uri uri = intent.getData();
+        if (!"wavecommand".equals(uri.getScheme()) || !"oauth".equals(uri.getHost())) return;
+        platformAuth.handleRedirect(uri, (ok, msg) -> runOnUiThread(() ->
+                Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show()));
+    }
+
+    @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         engine = new SessionEngine(this);
         firebase = new FirebaseClient(this);
+        platformAuth = new PlatformAuthClient(this);
+        handleOAuthIntent(getIntent());
         room = new RoomchatClient(this);
         web = new WebView(this);
         WebSettings s = web.getSettings();

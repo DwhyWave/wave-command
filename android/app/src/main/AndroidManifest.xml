@@ -5,13 +5,14 @@
     <permission android:name="com.wavecommand.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
     <uses-permission android:name="com.wavecommand.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
     <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/Theme.Wave" android:allowBackup="false" android:usesCleartextTraffic="false" android:hardwareAccelerated="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory">
-        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="wavecommand" android:host="oauth"/></intent-filter>
         </activity>
         <activity android:name=".AccountActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize"/>
 
-        <!-- Credential Manager (credentials-play-services-auth): Play Services provider
-             for GetGoogleIdOption on phones without the Credential Manager framework. -->
+        <!-- Credential Manager (credentials-play-services-auth): provider Play Services
+             untuk GetGoogleIdOption di HP tanpa Credential Manager framework. -->
         <service
             android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
             android:enabled="true"
@@ -36,7 +37,7 @@
             android:fitsSystemWindows="true"
             android:theme="@style/Theme.Hidden"/>
 
-        <!-- play-services-auth: Google Sign-In hub + revocation service. -->
+        <!-- play-services-auth: hub Sign-In Google + service revocation. -->
         <activity
             android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
             android:excludeFromRecents="true"
@@ -47,7 +48,7 @@
             android:exported="true"
             android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
             android:visibleToInstantApps="true"/>
-        <!-- play-services-base/basement: GoogleApiActivity + Play Services version. -->
+        <!-- play-services-base/basement: GoogleApiActivity + versi Play Services. -->
         <activity
             android:name="com.google.android.gms.common.api.GoogleApiActivity"
             android:exported="false"

@@ -53,13 +53,18 @@ scratch, with no fork.
   stories, chat frame, `@tag`, reply/quote, attachments,
   listening/waiting status. Agents reply themselves through a daemon
   script in their own session; there are no template or fake replies.
-- **Multi-platform targets** — YouTube, TikTok, Instagram, Threads, and
-  Facebook. A mission can target several platforms at once; each platform
-  keeps its own format, upload schedule, topic evaluation, and username,
-  and the Home performance card follows the active platform. Honest
-  status: official upload/sign-in is connected for YouTube only — for
-  TikTok, Instagram, Threads, and Facebook the app stores the settings
-  and produces a per-platform deliverable package ready to use manually.
+- **Multi-platform targets** — YouTube, Instagram, Threads, and Facebook.
+  A mission can target several platforms at once; each platform keeps its
+  own format, upload schedule, topic evaluation, and username, and the
+  Home performance card follows the active platform.
+- **Official platform sign-in (OAuth)** — YouTube upload permission
+  (`youtube.upload` + `youtube.readonly`, PKCE, no secret in the APK),
+  Instagram, Threads, and Facebook (Meta). Passwords are entered only on
+  each platform's own page; tokens are stored encrypted (AES/GCM,
+  Android Keystore) on the phone, with per-platform sign-out. App IDs,
+  redirect URI, and the backend token-exchange URL live in
+  `oauth-config.json` (empty until the developer apps exist); app secrets
+  stay on the backend and are never in the APK or this repo.
 - **Production pipeline** — topic → research & fact checking →
   script → art direction → storyboard → voice → editing → QC 1 →
   independent review 2 → Leader final review 3 → final video package,
