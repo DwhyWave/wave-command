@@ -1407,7 +1407,7 @@ html[data-wc-theme="dark"] .platform-chip input:checked+span{background:var(--bl
 </head><body>
 <div id="splash"><div class="orb"></div><div class="sname">Wave Command</div>
 <div class="ssub">Muse Multi-Platform Command Center</div><div class="sver">Versi 1.1.0</div></div>
-<div class="login-screen" id="login-screen" role="dialog" aria-modal="true" aria-label="Layar awal masuk Leader">
+<div class="login-screen hidden" id="login-screen" role="dialog" aria-modal="true" aria-label="Layar awal masuk Leader">
   <div class="orb" aria-hidden="true"></div>
   <h1>Wave Command</h1>
   <div class="login-sub">Muse Multi-Platform Command Center</div>
@@ -1429,7 +1429,7 @@ html[data-wc-theme="dark"] .platform-chip input:checked+span{background:var(--bl
   </div>
   <div class="login-note">Di HTML cookie langsung dibuang dan tidak disimpan. Di APK cookie terenkripsi Android Keystore hanya di HP ini dan sesinya tersimpan di profil terisolasi. Agen lain juga bisa masuk via cookie.</div>
 </div>
-<script>try{if(localStorage.getItem('waveCommand.leaderLoggedIn')==='1')document.getElementById('login-screen').classList.add('hidden');}catch(e){}</script>
+<script>try{document.getElementById('login-screen').classList.add('hidden');}catch(e){}</script>
 <div class="wrap">
 <header><div class="orb" id="orb" title="Ketuk untuk bicara"></div>
 <div class="grow"><h1>Wave Command</h1><div class="sub">Muse Multi-Platform Command Center</div></div></header>
