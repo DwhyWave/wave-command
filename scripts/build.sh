@@ -6,8 +6,8 @@ set -eo pipefail
 [ -n "$JAVA_HOME" ] && export PATH=$JAVA_HOME/bin:$PATH
 export _JAVA_OPTIONS=-Xmx512m
 SDK=${ANDROID_SDK:?set ANDROID_SDK to the Android SDK folder}; BT=$SDK/build-tools/35.0.0
-ROOT=$(cd "$(dirname "$0")/.." && pwd); APP=$ROOT/app/src/main; M=$ROOT/manual
-# Dependency AARs/JARs go in manual/deps/ (see manual/README.md).
+ROOT=$(cd "$(dirname "$0")/.." && pwd); APP=$ROOT/android/app/src/main; M=$ROOT/scripts
+# Dependency AARs/JARs go in scripts/deps/ (see scripts/README.md).
 OLD_DEPS=${WAVE_DEPS:-$M/deps}
 NEW_DEPS=$M/deps
 

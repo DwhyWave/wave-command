@@ -25,5 +25,5 @@ Firebase (optional) syncs only YouTube data to Firestore at
 `users/{uid}/wave/youtube`. Cookies, passwords, session tokens,
 missions, and agent data are never sent to Firebase.
 
-The UI is a single file, `app/src/main/assets/command-center.html`,
+The UI is a single file, `android/app/src/main/assets/command-center.html`,
 which talks to the native code through the `WaveNative` bridge.

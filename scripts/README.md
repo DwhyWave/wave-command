@@ -8,7 +8,7 @@ apksigner. Serial and memory-light (`-Xmx512m`).
 - JDK 17 (`JAVA_HOME`)
 - Android SDK with build-tools 35.0.0 and platform android-35
   (`ANDROID_SDK`)
-- Dependency files in `manual/deps/` (this folder is ignored by git;
+- Dependency files in `scripts/deps/` (this folder is ignored by git;
   download them from Google Maven / Maven Central at the versions
   below):
 
@@ -37,11 +37,11 @@ apksigner. Serial and memory-light (`-Xmx512m`).
   `concurrent-futures-1.0.0.jar`
 
   A different deps folder can be pointed to with `WAVE_DEPS`.
-- Your own debug keystore at `manual/debug.keystore` (or
+- Your own debug keystore at `scripts/debug.keystore` (or
   `WAVE_KEYSTORE`), for example:
 
   ```bash
-  keytool -genkeypair -keystore manual/debug.keystore -storepass android \
+  keytool -genkeypair -keystore scripts/debug.keystore -storepass android \
     -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
     -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
   ```
@@ -54,7 +54,7 @@ apksigner. Serial and memory-light (`-Xmx512m`).
 ```bash
 export JAVA_HOME=/path/to/jdk17
 export ANDROID_SDK=/path/to/android-sdk
-./manual/build.sh
+./scripts/build.sh
 ```
 
 Output: `wave-command.apk` in the repository root (ignored by git),

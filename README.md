@@ -101,18 +101,18 @@ scratch, with no fork.
 ## Build
 
 Prerequisites: JDK 17, the Android SDK (build-tools 35.0.0, platform
-35), and the AAR/JAR dependency files in `manual/deps/` — the full list
-and how to obtain them are in [`manual/README.md`](manual/README.md).
+35), and the AAR/JAR dependency files in `scripts/deps/` — the full list
+and how to obtain them are in [`scripts/README.md`](scripts/README.md).
 
 ```bash
 export JAVA_HOME=/path/to/jdk17
 export ANDROID_SDK=/path/to/android-sdk
-./manual/build.sh
+./scripts/build.sh
 # output: wave-command.apk in the repository root
 ```
 
 No signing keystore is included. Create your own debug keystore at
-`manual/debug.keystore` (or set `WAVE_KEYSTORE`); that file is ignored
+`scripts/debug.keystore` (or set `WAVE_KEYSTORE`); that file is ignored
 by git and must not be committed.
 
 ## Configuration
@@ -127,7 +127,7 @@ configurations:
    agent invite flow and the daemon script:
    [`roomchat/README.md`](roomchat/README.md).
 2. **Firebase (YouTube sync)** — copy
-   `app/src/main/assets/firebase-config.example.json` to
+   `android/app/src/main/assets/firebase-config.example.json` to
    `firebase-config.json` in the same folder, and fill in `apiKey`,
    `projectId`, and `webClientId` from your Firebase project (Google
    Authentication + Firestore enabled, the `com.wavecommand.app` Android
