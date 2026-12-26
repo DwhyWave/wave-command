@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.9 - 2026-12-26
+
+- Heavy effects removed, remaining blur capped at 5px for low-end phones.
+
 ## 1.4.8 - 2026-12-26
 
 - Room story strip removed, heavy effects off for low-end phones, chat stays on newest.

@@ -31,7 +31,7 @@ box-shadow:0 6px 18px rgba(190,140,220,.30),inset 0 -6px 14px rgba(120,180,255,.
 h1{font-size:28px;margin:0;letter-spacing:-.03em;font-weight:750}
 .sub{color:var(--mut);font-size:13px;margin-top:1px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;
-background:rgba(249,249,251,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+background:rgba(249,249,251,.88);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
 border-top:1px solid rgba(60,60,67,.14);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
 nav .tabs{display:flex;width:100%;max-width:560px}
 nav button{flex:1;border:0;background:none;padding:4px 0 2px;font-size:11px;font-weight:600;color:var(--mut);cursor:pointer;font-family:inherit}
@@ -127,7 +127,7 @@ mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 10px),tra
     background:rgba(255,255,255,.72);
     border:1px solid rgba(255,255,255,.85);
     box-shadow:0 6px 16px rgba(28,28,30,.06);
-    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
+    backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);
     display:flex;align-items:center;justify-content:center}
   .composer .attach-btn:active{transform:scale(.94)}
   .attach-tray{display:none;flex-wrap:wrap;gap:8px;margin:0 2px 8px;max-height:132px;overflow-y:auto;padding:2px}
@@ -136,7 +136,7 @@ mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 10px),tra
     background:rgba(255,255,255,.72);
     border:1px solid rgba(255,255,255,.85);
     box-shadow:0 8px 20px rgba(28,28,30,.06);
-    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
+    backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
   .attach-thumb{width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none;display:block}
   .attach-ic{width:44px;height:44px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;
     font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#fff;position:relative;overflow:hidden;
@@ -314,19 +314,19 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
   .group,.hero-card,.counts,.presence-card,.enter-card,.card,.col,.task,.presence-card{
     background:var(--surface);border:1px solid var(--surface-border);border-radius:22px;
     box-shadow:var(--surface-shadow);
-    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
+    backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);
   }
   .group,.counts{border-radius:20px}
   .chat-frame{
     background:rgba(255,255,255,.72);
     border:1px solid var(--surface-border);border-radius:26px;
     box-shadow:var(--surface-shadow);
-    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
+    backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);
   }
   .msg .bubble,.chat-scroll .msg,.chat-empty{
     background:var(--surface-strong);border:1px solid var(--surface-border);
     box-shadow:0 10px 28px rgba(28,28,30,.06);
-    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
+    backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);
   }
   .msg.me .bubble{background:var(--blue);border-color:var(--blue);
     box-shadow:0 12px 30px rgba(10,132,255,.28)}
@@ -334,27 +334,27 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
     background:rgba(255,255,255,.72);
     border-color:rgba(255,255,255,.78);
     box-shadow:0 -12px 38px rgba(28,28,30,.06);
-    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
+    backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);
   }
   .sheet{
     background:var(--surface-strong);border:1px solid var(--surface-border);
     box-shadow:0 -18px 55px rgba(28,28,30,.06);
-    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
+    backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);
   }
   .composer,.chat-foot .composer,.reply-bar,.chat-foot .reply-bar,.subnav{
     background:var(--surface-strong);border:1px solid var(--surface-border);
     box-shadow:0 12px 32px rgba(28,28,30,.06);
-    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
+    backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);
   }
   .room-popup{background:var(--page-bg)}
   .room-window{background:transparent}
   .room-bar .back{background:var(--surface-strong);border-color:var(--surface-border);box-shadow:var(--surface-shadow);
-    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
+    backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
   .btn-soft,.btn-secondary,.btn.soft,.chip,.example-pill{
     background:rgba(255,255,255,.72);
     border:1px solid rgba(255,255,255,.72);
     box-shadow:0 8px 22px rgba(28,28,30,.06);
-    backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
+    backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);
   }
   input,select,textarea{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.78);
     box-shadow:none}
@@ -367,16 +367,16 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
     .room-window{background:rgba(255,255,255,.72);
       border:1px solid var(--surface-border);
       box-shadow:0 28px 80px rgba(28,28,30,.14);
-      backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
+      backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
   }
-  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  @supports not ((backdrop-filter:blur(5px)) or (-webkit-backdrop-filter:blur(5px))){
     .group,.hero-card,.counts,.presence-card,.enter-card,.card,.col,.task,.chat-frame,.sheet,.tabbar,nav,.composer,.reply-bar,.subnav,.msg .bubble,.chat-scroll .msg{background:rgba(255,255,255,.95)}
   }
 
 .counts{display:flex;gap:0;margin:0 0 14px;overflow:hidden}.counts>div{flex:1;text-align:center;padding:14px 4px 12px;position:relative}.counts>div+div::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--line)}.counts b{display:block;font-size:21px}.counts>div>span:last-child{font-size:12px;color:var(--mut,#6e6e73)}
 
   /* status summary icons: minimalist flat color */
-  .counts .stat-ic{width:38px;height:38px;margin:0 auto 7px;border-radius:13px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);box-shadow:0 6px 14px rgba(31,38,64,.10)}
+  .counts .stat-ic{width:38px;height:38px;margin:0 auto 7px;border-radius:13px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(5px) saturate(160%);-webkit-backdrop-filter:blur(5px) saturate(160%);box-shadow:0 6px 14px rgba(31,38,64,.10)}
   .counts .stat-ic svg{width:19px;height:19px;position:relative;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .counts .ic-working{background:#d9f7e3;color:#14833a}
   .counts .ic-approval{background:#ffedd1;color:#b25e00}
@@ -393,12 +393,12 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
 .home-pop-row .t{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em}
 .home-pop-row .d{display:block;font-size:13px;color:var(--mut);line-height:1.4;margin-top:2px}
 .home-pop-row .chev{margin-left:auto;font-size:22px;color:var(--mut);flex:none}
-.pop-ic{width:40px;height:40px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);box-shadow:0 6px 14px rgba(31,38,64,.10)}
+.pop-ic{width:40px;height:40px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(5px) saturate(160%);-webkit-backdrop-filter:blur(5px) saturate(160%);box-shadow:0 6px 14px rgba(31,38,64,.10)}
 .pop-ic svg{width:20px;height:20px;position:relative;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .pop-decision{background:#ffedd1;color:#b25e00}
 .pop-team{background:#dbeeff;color:#0066cc}
 .sheet{position:relative}
-.sheet-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 6px 16px rgba(28,28,30,.06);font-size:19px;line-height:1;color:var(--mut);cursor:pointer;z-index:2}
+.sheet-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);box-shadow:0 6px 16px rgba(28,28,30,.06);font-size:19px;line-height:1;color:var(--mut);cursor:pointer;z-index:2}
 .sheet h2{padding-right:42px}
 
 /* Beranda satu layar HP: tanpa scroll */
@@ -413,7 +413,7 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
 .qc-pill{flex:none;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(48,209,88,.16);color:#14833a;border:1px solid rgba(255,255,255,.8)}
 .qc-pill.wait{background:rgba(255,159,10,.16);color:#b25e00}
 .quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.quick-actions button{min-height:66px;border-radius:19px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;line-height:1.2;text-align:center;font-family:inherit;color:inherit;cursor:pointer;background:var(--surface-strong);border:1px solid var(--surface-border);box-shadow:var(--surface-shadow);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
+.quick-actions button{min-height:66px;border-radius:19px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;line-height:1.2;text-align:center;font-family:inherit;color:inherit;cursor:pointer;background:var(--surface-strong);border:1px solid var(--surface-border);box-shadow:var(--surface-shadow);backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 .quick-actions button:active{transform:scale(.97)}
 .quick-actions .qic{width:32px;height:32px;border-radius:11px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.85);box-shadow:0 5px 12px rgba(31,38,64,.10)}
 .quick-actions svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -425,9 +425,9 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
 .home-activity .k,.home-channel .k{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
 /* Aktivitas & Performa YouTube: layer frame tersendiri */
 .home-fit .home-activity,.home-fit .home-channel{position:relative;border-radius:22px;overflow:hidden}
-.home-fit .home-activity{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(28,28,30,.08);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
+.home-fit .home-activity{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(28,28,30,.08);backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 .home-fit .home-activity .k{color:#2563eb}
-.home-fit .home-channel{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(28,28,30,.08);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
+.home-fit .home-channel{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(28,28,30,.08);backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 .home-fit .home-channel .k{color:#dc2626}
 .act-row{display:flex;gap:9px;align-items:baseline;font-size:12.5px;line-height:1.35;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .act-dot{flex:none;width:7px;height:7px;border-radius:50%;position:relative;top:-1px}
@@ -439,7 +439,7 @@ html[data-wc-theme="dark"] .topic-eval-line.replace{color:#ffb340}
 .chan-ic{width:34px;height:34px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:#ffe1de;color:#c81e1e;border:1px solid rgba(255,255,255,.85);box-shadow:0 5px 12px rgba(31,38,64,.10)}
 .chan-ic svg{width:18px;height:18px;fill:currentColor}
 button.home-channel,.home-channel[data-home-popup]{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
-  .yt-sync-btn{flex:none;border:1px solid rgba(255,59,48,.28);background:rgba(255,59,48,.10);color:#c81e1e;border-radius:999px;padding:5px 9px;font:inherit;font-size:11px;font-weight:700;line-height:1;cursor:pointer;backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5);transition:transform .18s var(--wc-ease-out, ease)}
+  .yt-sync-btn{flex:none;border:1px solid rgba(255,59,48,.28);background:rgba(255,59,48,.10);color:#c81e1e;border-radius:999px;padding:5px 9px;font:inherit;font-size:11px;font-weight:700;line-height:1;cursor:pointer;backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);transition:transform .18s var(--wc-ease-out, ease)}
   .yt-sync-btn:active{transform:scale(.96)}
   .yt-sync-meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
   .yt-sync-meta b{font-variant-numeric:tabular-nums}
@@ -447,7 +447,7 @@ button.home-channel,.home-channel[data-home-popup]{width:100%;text-align:left;fo
 
 button.home-channel:active{transform:scale(.99)}
 .upload-list{display:flex;flex-direction:column;gap:10px;margin:10px 0 14px}
-.upload-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:18px;text-decoration:none;color:inherit;background:var(--surface-strong);border:1px solid var(--surface-border);box-shadow:var(--surface-shadow);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
+.upload-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:18px;text-decoration:none;color:inherit;background:var(--surface-strong);border:1px solid var(--surface-border);box-shadow:var(--surface-shadow);backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 .upload-thumb{flex:none;width:104px;aspect-ratio:16/9;border-radius:12px;object-fit:cover;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;background:#ff3b30;box-shadow:0 6px 14px rgba(220,38,38,.18)}
 .upload-meta{min-width:0;flex:1}
 .upload-title{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
@@ -600,7 +600,7 @@ button.home-channel:active{transform:scale(.99)}
 .pipeline-step::before{content:"";position:absolute;top:10px;left:-50%;right:50%;height:2px;background:rgba(120,120,128,.20);border-radius:99px}
 .pipeline-step:first-child::before{display:none}
 .pipeline-step.fin::before,.pipeline-step.now::before{background:rgba(48,209,88,.55)}
-.pipeline-dot{position:relative;z-index:1;width:21px;height:21px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.78);border:1px solid rgba(120,120,128,.24);font-size:11px;font-weight:750;box-shadow:0 4px 10px rgba(28,28,30,.06);backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5)}
+.pipeline-dot{position:relative;z-index:1;width:21px;height:21px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.78);border:1px solid rgba(120,120,128,.24);font-size:11px;font-weight:750;box-shadow:0 4px 10px rgba(28,28,30,.06);backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 .pipeline-step.fin{color:#3d7a50}.pipeline-step.fin .pipeline-dot{background:#30d158;border-color:rgba(255,255,255,.85);color:#fff}
 .pipeline-step.now{color:var(--ink);font-weight:700}.pipeline-step.now .pipeline-dot{width:25px;height:25px;margin-top:-2px;background:#0a84ff;border-color:rgba(255,255,255,.9);color:#fff;box-shadow:0 0 0 5px rgba(10,132,255,.13),0 8px 18px rgba(10,132,255,.30)}
 .pipeline-step.loop{color:#b25e00}.pipeline-step.loop .pipeline-dot{background:#ffedd1;border-color:rgba(255,255,255,.85);color:#8a4b00}
@@ -628,7 +628,7 @@ button.home-channel:active{transform:scale(.99)}
 
 
   /* tag @agen realtime ruang obrolan */
-  .mention-pop{display:none;margin:0 2px 8px;padding:6px;border-radius:18px;background:rgba(255,255,255,.97);border:1px solid rgba(60,60,67,.12);box-shadow:0 12px 32px rgba(0,0,0,.14);backdrop-filter:blur(10px)}
+  .mention-pop{display:none;margin:0 2px 8px;padding:6px;border-radius:18px;background:rgba(255,255,255,.97);border:1px solid rgba(60,60,67,.12);box-shadow:0 12px 32px rgba(0,0,0,.14);backdrop-filter:blur(5px)}
   .mention-pop.show{display:block}
   .mention-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:13px;font:inherit;cursor:pointer;color:inherit}
   .mention-opt:active,.mention-opt:hover{background:rgba(10,132,255,.12)}
@@ -661,11 +661,11 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeSpeed}
 .group,.card,.presence-card,.chat-frame,.room-window,.sheet,.tabbar,.composer,
 .bubble,.rowbtn,.home-pop,.mission-list,.home-activity,.home-channel,.upload-row,
 .quick-actions button,.attach-chip,.reply-bar,.quote,.counts>div{
-  -webkit-backdrop-filter:blur(7px) saturate(1.45)!important;
-  backdrop-filter:blur(7px) saturate(1.45)!important}
+  -webkit-backdrop-filter:blur(5px) saturate(1.45)!important;
+  backdrop-filter:blur(5px) saturate(1.45)!important}
 .stat-ic,.qic,.pop-ic,.chan-ic,.attach-ic{
-  -webkit-backdrop-filter:blur(4px) saturate(1.4)!important;
-  backdrop-filter:blur(4px) saturate(1.4)!important}
+  -webkit-backdrop-filter:blur(5px) saturate(1.4)!important;
+  backdrop-filter:blur(5px) saturate(1.4)!important}
 @media (max-width:700px){
   .group,.card,.presence-card,.chat-frame,.room-window,.sheet,.tabbar,.composer,
   .bubble,.rowbtn,.home-pop,.mission-list,.home-activity,.home-channel,.upload-row,
@@ -727,7 +727,7 @@ html.wc-paused .orb,html.wc-paused .orb::before,html.wc-paused .pipeline-agent{a
 .wc-pref-overlay.open{display:flex;opacity:1}
 .wc-pref-window{width:100%;max-width:520px;margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:20px 16px 14px;border-radius:26px;color:var(--ink);
   background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.75);box-shadow:0 -18px 55px rgba(28,28,30,.16);
-  backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5);
+  backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5);
   transform:translateY(24px);transition:transform .30s cubic-bezier(.32,.72,.24,1);will-change:transform}
 .wc-pref-overlay.open .wc-pref-window{transform:none}
 @media(min-width:640px){.wc-pref-overlay{align-items:center}.wc-pref-window{margin:0}}
@@ -762,7 +762,7 @@ html[data-wc-theme="dark"] .home-activity,html[data-wc-theme="dark"] .home-chann
 html[data-wc-theme="dark"] .home-fit .home-activity,html[data-wc-theme="dark"] .home-fit .home-channel,
 html[data-wc-theme="dark"] .upload-row,html[data-wc-theme="dark"] .quick-actions button{
   background:var(--surface);border-color:var(--surface-border);box-shadow:var(--surface-shadow);color:var(--ink);
-  backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5)}
+  backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 html[data-wc-theme="dark"] .sheet,html[data-wc-theme="dark"] .tabbar,html[data-wc-theme="dark"] nav,
 html[data-wc-theme="dark"] .composer,html[data-wc-theme="dark"] .chat-foot .composer,
 html[data-wc-theme="dark"] .reply-bar,html[data-wc-theme="dark"] .chat-foot .reply-bar,
@@ -770,7 +770,7 @@ html[data-wc-theme="dark"] .subnav,html[data-wc-theme="dark"] .msg .bubble,
 html[data-wc-theme="dark"] .chat-scroll .msg,html[data-wc-theme="dark"] .chat-empty,
 html[data-wc-theme="dark"] .attach-chip,html[data-wc-theme="dark"] .wc-pref-window{
   background:var(--surface-strong);border-color:var(--surface-border);color:var(--ink);
-  backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5)}
+  backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 @media(max-width:899px){
   html[data-wc-theme="dark"] .group,html[data-wc-theme="dark"] .card,html[data-wc-theme="dark"] .sheet,
   html[data-wc-theme="dark"] .tabbar,html[data-wc-theme="dark"] nav,html[data-wc-theme="dark"] .chat-frame,
@@ -810,7 +810,7 @@ html[data-wc-theme="dark"] .status.working{color:#30d158}html[data-wc-theme="dar
 html[data-wc-theme="dark"] .tag.orange{color:#ffb340}html[data-wc-theme="dark"] .tag.green{color:#30d158}
 html[data-wc-theme="dark"] .b-disc{background:#2c2c2e;color:#aeaeb2}
 html[data-wc-theme="dark"] .chat-preview-fade{background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.55))}
-html[data-wc-theme="dark"] #screen-beranda .home-activity,html[data-wc-theme="dark"] #screen-beranda .home-channel,html[data-wc-theme="dark"] .home-fit .card.home-activity,html[data-wc-theme="dark"] .home-fit .card.home-channel{background:var(--surface);border-color:var(--surface-border);box-shadow:var(--surface-shadow);color:var(--ink);backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5)}
+html[data-wc-theme="dark"] #screen-beranda .home-activity,html[data-wc-theme="dark"] #screen-beranda .home-channel,html[data-wc-theme="dark"] .home-fit .card.home-activity,html[data-wc-theme="dark"] .home-fit .card.home-channel{background:var(--surface);border-color:var(--surface-border);box-shadow:var(--surface-shadow);color:var(--ink);backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 @media(max-width:899px){html[data-wc-theme="dark"] #screen-beranda .home-activity,html[data-wc-theme="dark"] #screen-beranda .home-channel,html[data-wc-theme="dark"] .home-fit .card.home-activity,html[data-wc-theme="dark"] .home-fit .card.home-channel{backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}}
 html[data-wc-theme="dark"] #screen-beranda .home-activity .k,html[data-wc-theme="dark"] .home-fit .home-activity .k{color:#409cff}
 html[data-wc-theme="dark"] #screen-beranda .home-channel .k,html[data-wc-theme="dark"] .home-fit .home-channel .k{color:#ff6961}
@@ -887,7 +887,7 @@ body.view-tasks .col .task:last-child{margin-bottom:0}
 .pipeline-step.now .pipeline-dot{margin-top:0}
 @media (min-width:900px){.pipeline-steps{padding:16px 12px 18px}}
 @media (prefers-reduced-motion:reduce){.pipeline-steps{scroll-behavior:auto}}
-.activity-frame{flex:1 1 auto;min-height:190px;margin-top:22px;display:flex;flex-direction:column;border-radius:22px;padding:16px;background:var(--surface,rgba(255,255,255,.72));border:1px solid var(--surface-border,rgba(255,255,255,.75));box-shadow:var(--surface-shadow,0 8px 24px rgba(28,28,30,.08));backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5)}
+.activity-frame{flex:1 1 auto;min-height:190px;margin-top:22px;display:flex;flex-direction:column;border-radius:22px;padding:16px;background:var(--surface,rgba(255,255,255,.72));border:1px solid var(--surface-border,rgba(255,255,255,.75));box-shadow:var(--surface-shadow,0 8px 24px rgba(28,28,30,.08));backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 .activity-head{display:flex;align-items:center;gap:10px}
 .activity-head h2,.activity-head h3{font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:0}
 .activity-live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:750;color:#14833a;background:rgba(48,209,88,.14);padding:4px 10px;border-radius:999px}
@@ -928,7 +928,7 @@ button.pipeline-agent{padding:0;font:inherit;cursor:pointer}
 .monitor-status{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 11px;border-radius:999px;background:rgba(120,120,128,.13);font-size:12.5px;font-weight:700}
 .monitor-sec{margin-top:14px}
 .monitor-sec>h4{font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.55;margin:0 4px 8px}
-.monitor-card{border-radius:20px;padding:14px 16px;background:var(--surface,rgba(255,255,255,.72));border:1px solid var(--surface-border,rgba(255,255,255,.75));box-shadow:var(--surface-shadow,0 8px 24px rgba(28,28,30,.08));backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5)}
+.monitor-card{border-radius:20px;padding:14px 16px;background:var(--surface,rgba(255,255,255,.72));border:1px solid var(--surface-border,rgba(255,255,255,.75));box-shadow:var(--surface-shadow,0 8px 24px rgba(28,28,30,.08));backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 .monitor-mission{font-size:16px;font-weight:750;line-height:1.3}
 .monitor-meta{font-size:13px;opacity:.62;line-height:1.4;margin-top:2px}
 .monitor-progress{height:6px;border-radius:99px;background:rgba(120,120,128,.18);margin-top:11px;overflow:hidden}
@@ -985,7 +985,7 @@ html[data-wc-theme="dark"] .usage-live{color:#63e68b}
 .login-screen .orb{width:118px;height:118px}
 .login-screen h1{font-size:32px;font-weight:780;letter-spacing:-.03em;margin:6px 0 0}
 .login-screen .login-sub{color:var(--sub,#6e6e73);font-size:15px;margin-top:-8px}
-.login-card{width:min(360px,100%);padding:18px;border-radius:22px;background:var(--surface,rgba(255,255,255,.72));border:1px solid var(--surface-border,rgba(255,255,255,.75));box-shadow:var(--surface-shadow,0 8px 24px rgba(28,28,30,.08));backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5)}
+.login-card{width:min(360px,100%);padding:18px;border-radius:22px;background:var(--surface,rgba(255,255,255,.72));border:1px solid var(--surface-border,rgba(255,255,255,.75));box-shadow:var(--surface-shadow,0 8px 24px rgba(28,28,30,.08));backdrop-filter:blur(5px) saturate(1.5);-webkit-backdrop-filter:blur(5px) saturate(1.5)}
 .login-card p{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--sub,#6e6e73)}
 .login-card p b{color:var(--ink,#1c1c1e)}
 .login-btn{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--blue,#0a84ff);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .24s ease,opacity .24s ease}
@@ -1151,10 +1151,10 @@ body.view-agents .agent-box .agent-sleep{display:flex;align-items:center;justify
 .settings-profile{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;margin-bottom:12px;
  background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.58);
  box-shadow:0 14px 36px rgba(28,28,30,.10),inset 0 1px 0 rgba(255,255,255,.72);
- backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45)}
+ backdrop-filter:blur(5px) saturate(1.45);-webkit-backdrop-filter:blur(5px) saturate(1.45)}
 .settings-profile::before{content:"";position:absolute;inset:-28px;z-index:0;
  background-image:var(--leader-profile-background,none);background-size:cover;background-position:center;
- filter:blur(18px) saturate(1.35);transform:scale(1.08);opacity:.92;pointer-events:none}
+ filter:blur(5px) saturate(1.35);transform:scale(1.08);opacity:.92;pointer-events:none}
 .settings-profile::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.58));
  box-shadow:inset 0 1px 0 rgba(255,255,255,.72)}
@@ -1168,9 +1168,9 @@ html[data-wc-theme="dark"] .settings-profile::after{background:linear-gradient(1
 .settings-gap-lg{flex:0 0 14px!important;height:14px;min-height:14px}
 .profile-edit-preview{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;
  min-height:118px;margin:0 0 16px;border-radius:22px;background:#ffffff;
- border:1px solid rgba(255,255,255,.58);backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45)}
+ border:1px solid rgba(255,255,255,.58);backdrop-filter:blur(5px) saturate(1.45);-webkit-backdrop-filter:blur(5px) saturate(1.45)}
 .profile-edit-preview::before{content:"";position:absolute;inset:-24px;z-index:0;background-image:var(--leader-profile-background,none);
- background-size:cover;background-position:center;filter:blur(18px) saturate(1.35);transform:scale(1.08)}
+ background-size:cover;background-position:center;filter:blur(5px) saturate(1.35);transform:scale(1.08)}
 .profile-edit-preview::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.52))}
 .profile-edit-preview .avatar{position:relative;z-index:2;width:76px;height:76px;font-size:26px;border:3px solid rgba(255,255,255,.9);
  box-shadow:0 10px 28px rgba(28,28,30,.18)}
@@ -1237,8 +1237,8 @@ body.view-agents .agen-head h2{margin:0;font-size:24px;letter-spacing:-.02em}
 
 <style id="wc-fix-0314">
 /* Sheet solid blur: teks belakang tidak tembus */
-.modal,.overlay,.wc-pref-overlay{background:rgba(28,28,30,.44)!important;-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35)}
-.sheet,.wc-pref-window{background:rgba(248,248,250,.985)!important;-webkit-backdrop-filter:blur(24px) saturate(1.45)!important;backdrop-filter:blur(24px) saturate(1.45)!important;box-shadow:0 -18px 55px rgba(28,28,30,.22)}
+.modal,.overlay,.wc-pref-overlay{background:rgba(28,28,30,.44)!important;-webkit-backdrop-filter:blur(5px) saturate(1.35);backdrop-filter:blur(5px) saturate(1.35)}
+.sheet,.wc-pref-window{background:rgba(248,248,250,.985)!important;-webkit-backdrop-filter:blur(5px) saturate(1.45)!important;backdrop-filter:blur(5px) saturate(1.45)!important;box-shadow:0 -18px 55px rgba(28,28,30,.22)}
 .sheet input,.sheet select,.sheet textarea,.wc-pref-window input,.wc-pref-window select,.wc-pref-window textarea{background:#fff!important}
 html[data-wc-theme="dark"] .sheet,html[data-wc-theme="dark"] .wc-pref-window{background:rgba(30,30,32,.985)!important}
 html[data-wc-theme="dark"] .sheet input,html[data-wc-theme="dark"] .sheet select,html[data-wc-theme="dark"] .sheet textarea{background:#2c2c2e!important}
@@ -1247,7 +1247,7 @@ html[data-wc-theme="dark"] .sheet input,html[data-wc-theme="dark"] .sheet select
 .presence figure.story .avatar{border-radius:50%!important;overflow:visible}
 .presence figure.story .avatar img{border-radius:50%!important}
 /* Ruang: cukup tombol Masuk Obrolan, chat tampil setelah diklik */
-.room-enter{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--surface-border,rgba(60,60,67,.10));background:var(--surface-strong,rgba(255,255,255,.86));border-radius:20px;padding:16px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--surface-shadow,0 8px 24px rgba(28,28,30,.06));-webkit-backdrop-filter:blur(7px) saturate(1.45);backdrop-filter:blur(7px) saturate(1.45)}
+.room-enter{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--surface-border,rgba(60,60,67,.10));background:var(--surface-strong,rgba(255,255,255,.86));border-radius:20px;padding:16px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--surface-shadow,0 8px 24px rgba(28,28,30,.06));-webkit-backdrop-filter:blur(5px) saturate(1.45);backdrop-filter:blur(5px) saturate(1.45)}
 .room-enter:active{transform:scale(.985)}
 .room-enter .re-ic{flex:none;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:rgba(10,132,255,.13);color:#0a84ff}
 .room-enter .re-ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -1321,9 +1321,9 @@ html[data-wc-theme="dark"] .agent-menu-item{background:rgba(44,44,46,.92)}
 @media(max-width:899px){
   *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   nav,.tabbar,.sheet,.wc-pref-window,.toast,.mention-pop,.composer,.reply-bar,.sheet-close,.wc-dd-pop,.wc-dd-btn,.room-popup{
-    -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+    -webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important}
   .modal,.overlay,.wc-pref-overlay{
-    -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
+    -webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important}
   .group,.card,.hero-card,.counts,.presence-card,.enter-card,.col,.task,.chat-frame,
   .room-window,.monitor-card,.activity-frame,.login-card,.quick-actions button,
   .upload-row,.room-enter,.home-activity,.home-channel,.subnav,.msg .bubble{
@@ -1355,7 +1355,7 @@ html.wc-paused .modal,html.wc-paused .modal .sheet,html.wc-paused .wc-pref-overl
    backdrop blur on cards), compact rows so a phone fits one screen. */
 .settings-groups{display:flex;flex-direction:column;gap:8px}
 .settings-groups .set-group.leader-card{position:relative;overflow:hidden;border:0}
-.settings-groups .set-group.leader-card::before{content:"";position:absolute;inset:0;background:var(--leader-bg,#ffffff);background-size:cover;background-position:center;filter:blur(14px) saturate(1.4);transform:scale(1.15);opacity:.55}
+.settings-groups .set-group.leader-card::before{content:"";position:absolute;inset:0;background:var(--leader-bg,#ffffff);background-size:cover;background-position:center;filter:blur(5px) saturate(1.4);transform:scale(1.15);opacity:.55}
 .leader-strip{position:relative;z-index:1}
 .settings-groups .set-group{margin:0}
 .settings-groups .set-row{min-height:48px;padding-top:8px;padding-bottom:8px}
@@ -1447,7 +1447,7 @@ html[data-wc-theme="dark"] .mention-dock{background:rgba(44,44,46,.94)}
 <style id="wc-smooth-theme">
 /* No custom background: leader card follows app theme */
 .settings-groups .set-group.leader-card::before{background:transparent;filter:none;opacity:1}
-.settings-groups .set-group.leader-card[style*="--leader-bg"]::before{background:var(--leader-bg);background-size:cover;background-position:center;filter:blur(14px) saturate(1.4);opacity:.55}
+.settings-groups .set-group.leader-card[style*="--leader-bg"]::before{background:var(--leader-bg);background-size:cover;background-position:center;filter:blur(5px) saturate(1.4);opacity:.55}
 html[data-wc-theme="dark"] .settings-groups .set-group,
 html[data-wc-theme="dark"] .settings-groups .set-row{border-color:rgba(255,255,255,.08)!important}
 html[data-wc-theme="dark"] .leader-strip .ls-status{color:#aeaeb2}
@@ -1483,7 +1483,7 @@ body.wc-typing *{backdrop-filter:none!important;animation-play-state:paused!impo
 </style>
 <style id="wc-soft-premium">
 .card,.set-group{backdrop-filter:none!important}
-.tabbar,.sheet,.toast{backdrop-filter:blur(12px)}
+.tabbar,.sheet,.toast{backdrop-filter:blur(5px)}
 *{box-shadow:none}
 .card,.set-group{box-shadow:0 2px 10px rgba(0,0,0,.05)!important}
 </style>
@@ -1493,7 +1493,7 @@ body.wc-typing *{backdrop-filter:none!important;animation-play-state:paused!impo
 </style>
 </head><body>
 <div id="splash"><div class="orb"></div><div class="sname">Wave Command</div>
-<div class="ssub">Muse Multi-Platform Command Center</div><div class="sver">Versi 1.4.8</div></div>
+<div class="ssub">Muse Multi-Platform Command Center</div><div class="sver">Versi 1.4.9</div></div>
 <div class="login-screen hidden" id="login-screen" role="dialog" aria-modal="true" aria-label="Layar awal masuk Leader">
   <div class="orb" aria-hidden="true"></div>
   <h1>Wave Command</h1>
@@ -2778,7 +2778,7 @@ h+='<div class="card set-group">'
 +row('onclick="openAboutLabels()"',SET_IC.info,'set-gray','Label Kejujuran','')
 +row('onclick="openLicenseCredits()"',SET_IC.info,'set-gray','Lisensi &amp; Kredit','MIT')
 +'<button type="button" class="set-row" onclick="openUpdateNotes()" aria-label="Lihat update terbaru Wave Command"><span class="orb settings-orb" aria-hidden="true"></span>'
-+'<span class="grow"><span class="t">Wave Command</span></span><span class="set-val">Versi 1.4.8</span><span class="chev">›</span></button>'
++'<span class="grow"><span class="t">Wave Command</span></span><span class="set-val">Versi 1.4.9</span><span class="chev">›</span></button>'
 +'</div></div>';
 return h;}
 function openExportImport(){openSheet('<h2>Ekspor &amp; Impor Data</h2>'
@@ -2797,7 +2797,7 @@ function openAudit(){openSheet('<h2>Audit Trail</h2>'
 +(S.audit.length?S.audit.slice(-30).reverse().map(function(x){
 return '<p class="small">'+new Date(x.ts).toLocaleString('id-ID')+' · <b>'+esc(x.action)+'</b> '+esc(x.detail)+'</p>';}).join('')
 :'<p class="mut">Belum ada aktivitas tercatat.</p>'));}
-function openUpdateNotes(){openSheet('<h2>Update Terbaru</h2><p class="mut">Versi 1.4.8 · 26 Des 2026</p>'+'<p class="mut"><b>Leader akun pertama</b> — Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.</p>'+'<p class="mut"><b>Satu agen awal</b> — Awalnya hanya Leader. Agen lain kamu masukkan sendiri via cookie.</p>'+'<p class="mut"><b>Ruang obrolan</b> — Frame chat tetap terlihat, klik untuk ngobrol di pop-up, reply mengutip, dan lampiran file apa saja.</p>'+'<p class="mut"><b>Pipeline mission</b> — Ikon agen tampil di tiap tahap yang dicentang dan tahap aktif.</p>'+'<p class="mut"><b>Pengaturan clean</b> — Satu kartu tanpa header, Bahasa Indonesia / English, Tampilan Gelap / Terang / Sistem.</p>'+'<p class="mut"><b>Channel Dwhy Wave saja</b> — Tombol Channel Dwhy Wave ada di Lisensi & Kredit, masuk ke youtube.com/@dwhywave.</p>'+'<p class="mut"><b>Beranda satu layar</b> — Di HP pas satu layar, tidak perlu scroll.</p>'+'<p class="mut"><b>Blur glossy smooth</b> — Efek blur glossy ringan, gerakan halus, pop-up tidak numpuk lintas tab.</p>'+'<p class="mut"><b>Dibangun dari nol</b> — Wave Command aplikasi sendiri, bukan fork Muse Deck, tanpa sisa tampilan fork.</p>'+'<p class="mut"><b>Panduan ambil cookie</b> — Cara ambil cookie dari Chrome laptop ada di layar Leader dan Tambah Agen. Salin utuh, jangan screenshot atau tempel di chat.</p>'+'<p class="mut"><b>Login cookie saja</b> — Leader dan agen masuk hanya lewat cookie.</p>');}
+function openUpdateNotes(){openSheet('<h2>Update Terbaru</h2><p class="mut">Versi 1.4.9 · 26 Des 2026</p>'+'<p class="mut"><b>Leader akun pertama</b> — Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.</p>'+'<p class="mut"><b>Satu agen awal</b> — Awalnya hanya Leader. Agen lain kamu masukkan sendiri via cookie.</p>'+'<p class="mut"><b>Ruang obrolan</b> — Frame chat tetap terlihat, klik untuk ngobrol di pop-up, reply mengutip, dan lampiran file apa saja.</p>'+'<p class="mut"><b>Pipeline mission</b> — Ikon agen tampil di tiap tahap yang dicentang dan tahap aktif.</p>'+'<p class="mut"><b>Pengaturan clean</b> — Satu kartu tanpa header, Bahasa Indonesia / English, Tampilan Gelap / Terang / Sistem.</p>'+'<p class="mut"><b>Channel Dwhy Wave saja</b> — Tombol Channel Dwhy Wave ada di Lisensi & Kredit, masuk ke youtube.com/@dwhywave.</p>'+'<p class="mut"><b>Beranda satu layar</b> — Di HP pas satu layar, tidak perlu scroll.</p>'+'<p class="mut"><b>Blur glossy smooth</b> — Efek blur glossy ringan, gerakan halus, pop-up tidak numpuk lintas tab.</p>'+'<p class="mut"><b>Dibangun dari nol</b> — Wave Command aplikasi sendiri, bukan fork Muse Deck, tanpa sisa tampilan fork.</p>'+'<p class="mut"><b>Panduan ambil cookie</b> — Cara ambil cookie dari Chrome laptop ada di layar Leader dan Tambah Agen. Salin utuh, jangan screenshot atau tempel di chat.</p>'+'<p class="mut"><b>Login cookie saja</b> — Leader dan agen masuk hanya lewat cookie.</p>');}
 function showLoginScreen(){var ls=document.getElementById('login-screen');if(ls)ls.classList.remove('hidden');
 var box=document.getElementById('leader-cookie');if(box)requestAnimationFrame(function(){box.focus();});}
 function hideLoginScreen(){var ls=document.getElementById('login-screen');if(ls)ls.classList.add('hidden');}
@@ -3290,7 +3290,7 @@ setTimeout(function(){try{if(window.WaveNative&&WaveNative.syncSessions)WaveNati
     "Agen & Cookie":"Agents & Cookie","Hapus Sesi Akun":"Delete Account Session",
     "Koneksi Agen":"Agent Connections","Channel YouTube":"YouTube Channel",
     "+ Tambah Channel":"+ Add Channel","Ekspor Data":"Export Data","Impor Data":"Import Data",
-    "Update Terbaru":"Latest Updates","Versi 1.4.8 · 26 Des 2026":"Version 1.4.8 · Dec 26, 2026","Leader akun pertama":"Leader, the first account","Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.":"Leader signs in with its account cookie . Profile and Usage synced from that session in the APK.","Satu agen awal":"One initial agent","Awalnya hanya Leader. Agen lain kamu masukkan sendiri via cookie.":"Only Leader at first. Add other agents yourself via cookie.","Frame chat tetap terlihat, klik untuk ngobrol di pop-up, reply mengutip, dan lampiran file apa saja.":"Chat frame stays visible, click to chat in a pop-up, quoted replies, and attachments of any file.","Pipeline mission":"Mission pipeline","Ikon agen tampil di tiap tahap yang dicentang dan tahap aktif.":"Agent icons appear on every checked and active stage.","Pengaturan clean":"Clean Settings","Satu kartu tanpa header, Bahasa Indonesia / English, Tampilan Gelap / Terang / Sistem.":"One card with no headers, Indonesian / English language, Dark / Light / System appearance.","Channel Dwhy Wave saja":"Dwhy Wave channel only","Tombol Channel Dwhy Wave ada di Lisensi & Kredit, masuk ke youtube.com/@dwhywave.":"The Dwhy Wave channel button is in License & Credits and opens youtube.com/@dwhywave.","Beranda satu layar":"One-screen Home","Di HP pas satu layar, tidak perlu scroll.":"Fits one phone screen, no scrolling needed.","Blur glossy smooth":"Smooth glossy blur","Efek blur glossy ringan, gerakan halus, pop-up tidak numpuk lintas tab.":"Light glossy blur, smooth motion, pop-ups never stack across tabs.","Leader adalah akun pertama":"Leader is the first account","yang masuk di aplikasi ini.":"to enter this app.","Leader wajib pakai cookie akunnya.":"Leader must use its account cookie.","Profil dan Usage-nya tersinkron dari sesi cookie itu di APK.":"Its profile and Usage sync from that cookie session in the APK.","Cookie Leader":"Leader Cookie","Tempel cookie Leader di sini":"Paste the Leader cookie here","Cookie Leader wajib diisi untuk masuk.":"The Leader cookie is required to enter.","Masuk sebagai Leader":"Enter as Leader","Di HTML cookie langsung dibuang dan tidak disimpan. Di APK cookie Leader terenkripsi Android Keystore hanya di HP ini dan sesinya tersimpan di profil terisolasi. Agen lain juga masuk via cookie.":"In HTML the cookie is discarded immediately and never stored. In the APK the Leader cookie is encrypted with Android Keystore only on this phone and its session stays in an isolated profile. Other agents also enter via cookie.","Layar awal masuk Leader":"Leader entry start screen","Layar Awal Cookie Leader":"Leader Cookie Start Screen","Profil Leader, akun pertama yang masuk dengan cookie, profil dan Usage tersinkron dari sesi cookie":"Leader profile, the first account entering with a cookie, profile and Usage synced from the cookie session","Profil dan Usage tersinkron":"Leader · first account · enters with a cookie · profile and Usage synced","Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.":"Leader signs in with its account cookie . Profile and Usage synced from that session in the APK.","Hapus sesi dan keluar?":"Delete the session and sign out?","Cookie Leader akan dihapus dan kamu keluar ke layar awal. Untuk masuk lagi, wajib memasukkan cookie Leader lagi.":"The Leader cookie will be deleted and you will return to the start screen. To enter again, you must enter the Leader cookie again.","Agen cookie yang masih menunggu sesi APK ikut dibersihkan dari daftar.":"Cookie agents still waiting for an APK session will also be removed from the list.","Tidak ada agen cookie yang menunggu sesi APK.":"No cookie agents are waiting for an APK session.","Data mission dan username channel tetap tersimpan.":"Mission data and the channel username stay saved.","Di APK, sesi WebView tiap akun juga dihapus dari perangkat ini.":"In the APK, each account's WebView session is also deleted from this device.","Hapus Sesi & Keluar":"Delete Session & Sign Out","Sesi akun dihapus. Leader keluar.":"Account session deleted. Leader signed out.","Pilih akun yang sesinya dihapus":"Choose accounts whose sessions to delete","Centang akun yang mau dihapus sesinya. Akun yang tidak dicentang tetap aman.":"Check the accounts whose sessions you want to delete. Unchecked accounts stay safe.","akun dipilih":"accounts selected","Hapus Sesi Terpilih":"Delete Selected Sessions","Kembali":"Back","Sesi akun terpilih dihapus.":"Selected account sessions deleted.","Leader tetap masuk.":"Leader stays signed in.","Akun pertama · cookie Leader":"First account · Leader cookie","Agen cookie":"Cookie agent","Hapus sesi akun terpilih?":"Delete the selected account sessions?","Leader masuk sebagai akun pertama.":"Leader entered as the first account.","YouTube @dwhywave — data publik realtime":"YouTube @dwhywave — realtime public data","Username / handle YouTube":"YouTube username / handle","Sinkron tiap 5 menit":"Syncs every 5 minutes","Sinkronkan sekarang":"Sync now","Sinkronkan":"Sync","Terakhir":"Last","Berikutnya":"Next","Data publik dicari by username ini secara realtime tanpa login. Boleh ditulis dengan atau tanpa @.":"Public data is looked up by this username in realtime without signing in. The @ is optional.","Username YouTube tidak boleh kosong. Isi handle 3–30 karakter (huruf, angka, titik, garis bawah, atau strip), boleh tanpa @.":"YouTube username cannot be empty. Enter a 3–30 character handle (letters, numbers, dots, underscores, or hyphens); the @ is optional.","Tentang":"About","Versi 1.4.8":"Version 1.4.8","Lisensi & Kredit":"License & Credits","Channel Dwhy Wave":"Dwhy Wave Channel","Buka channel YouTube":"Open YouTube channel","ketuk untuk membuka channel":"tap to open the channel",
+    "Update Terbaru":"Latest Updates","Versi 1.4.9 · 26 Des 2026":"Version 1.4.9 · Dec 26, 2026","Leader akun pertama":"Leader, the first account","Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.":"Leader signs in with its account cookie . Profile and Usage synced from that session in the APK.","Satu agen awal":"One initial agent","Awalnya hanya Leader. Agen lain kamu masukkan sendiri via cookie.":"Only Leader at first. Add other agents yourself via cookie.","Frame chat tetap terlihat, klik untuk ngobrol di pop-up, reply mengutip, dan lampiran file apa saja.":"Chat frame stays visible, click to chat in a pop-up, quoted replies, and attachments of any file.","Pipeline mission":"Mission pipeline","Ikon agen tampil di tiap tahap yang dicentang dan tahap aktif.":"Agent icons appear on every checked and active stage.","Pengaturan clean":"Clean Settings","Satu kartu tanpa header, Bahasa Indonesia / English, Tampilan Gelap / Terang / Sistem.":"One card with no headers, Indonesian / English language, Dark / Light / System appearance.","Channel Dwhy Wave saja":"Dwhy Wave channel only","Tombol Channel Dwhy Wave ada di Lisensi & Kredit, masuk ke youtube.com/@dwhywave.":"The Dwhy Wave channel button is in License & Credits and opens youtube.com/@dwhywave.","Beranda satu layar":"One-screen Home","Di HP pas satu layar, tidak perlu scroll.":"Fits one phone screen, no scrolling needed.","Blur glossy smooth":"Smooth glossy blur","Efek blur glossy ringan, gerakan halus, pop-up tidak numpuk lintas tab.":"Light glossy blur, smooth motion, pop-ups never stack across tabs.","Leader adalah akun pertama":"Leader is the first account","yang masuk di aplikasi ini.":"to enter this app.","Leader wajib pakai cookie akunnya.":"Leader must use its account cookie.","Profil dan Usage-nya tersinkron dari sesi cookie itu di APK.":"Its profile and Usage sync from that cookie session in the APK.","Cookie Leader":"Leader Cookie","Tempel cookie Leader di sini":"Paste the Leader cookie here","Cookie Leader wajib diisi untuk masuk.":"The Leader cookie is required to enter.","Masuk sebagai Leader":"Enter as Leader","Di HTML cookie langsung dibuang dan tidak disimpan. Di APK cookie Leader terenkripsi Android Keystore hanya di HP ini dan sesinya tersimpan di profil terisolasi. Agen lain juga masuk via cookie.":"In HTML the cookie is discarded immediately and never stored. In the APK the Leader cookie is encrypted with Android Keystore only on this phone and its session stays in an isolated profile. Other agents also enter via cookie.","Layar awal masuk Leader":"Leader entry start screen","Layar Awal Cookie Leader":"Leader Cookie Start Screen","Profil Leader, akun pertama yang masuk dengan cookie, profil dan Usage tersinkron dari sesi cookie":"Leader profile, the first account entering with a cookie, profile and Usage synced from the cookie session","Profil dan Usage tersinkron":"Leader · first account · enters with a cookie · profile and Usage synced","Leader masuk pakai cookie akunnya. Profil dan Usage tersinkron dari sesi itu di APK.":"Leader signs in with its account cookie . Profile and Usage synced from that session in the APK.","Hapus sesi dan keluar?":"Delete the session and sign out?","Cookie Leader akan dihapus dan kamu keluar ke layar awal. Untuk masuk lagi, wajib memasukkan cookie Leader lagi.":"The Leader cookie will be deleted and you will return to the start screen. To enter again, you must enter the Leader cookie again.","Agen cookie yang masih menunggu sesi APK ikut dibersihkan dari daftar.":"Cookie agents still waiting for an APK session will also be removed from the list.","Tidak ada agen cookie yang menunggu sesi APK.":"No cookie agents are waiting for an APK session.","Data mission dan username channel tetap tersimpan.":"Mission data and the channel username stay saved.","Di APK, sesi WebView tiap akun juga dihapus dari perangkat ini.":"In the APK, each account's WebView session is also deleted from this device.","Hapus Sesi & Keluar":"Delete Session & Sign Out","Sesi akun dihapus. Leader keluar.":"Account session deleted. Leader signed out.","Pilih akun yang sesinya dihapus":"Choose accounts whose sessions to delete","Centang akun yang mau dihapus sesinya. Akun yang tidak dicentang tetap aman.":"Check the accounts whose sessions you want to delete. Unchecked accounts stay safe.","akun dipilih":"accounts selected","Hapus Sesi Terpilih":"Delete Selected Sessions","Kembali":"Back","Sesi akun terpilih dihapus.":"Selected account sessions deleted.","Leader tetap masuk.":"Leader stays signed in.","Akun pertama · cookie Leader":"First account · Leader cookie","Agen cookie":"Cookie agent","Hapus sesi akun terpilih?":"Delete the selected account sessions?","Leader masuk sebagai akun pertama.":"Leader entered as the first account.","YouTube @dwhywave — data publik realtime":"YouTube @dwhywave — realtime public data","Username / handle YouTube":"YouTube username / handle","Sinkron tiap 5 menit":"Syncs every 5 minutes","Sinkronkan sekarang":"Sync now","Sinkronkan":"Sync","Terakhir":"Last","Berikutnya":"Next","Data publik dicari by username ini secara realtime tanpa login. Boleh ditulis dengan atau tanpa @.":"Public data is looked up by this username in realtime without signing in. The @ is optional.","Username YouTube tidak boleh kosong. Isi handle 3–30 karakter (huruf, angka, titik, garis bawah, atau strip), boleh tanpa @.":"YouTube username cannot be empty. Enter a 3–30 character handle (letters, numbers, dots, underscores, or hyphens); the @ is optional.","Tentang":"About","Versi 1.4.9":"Version 1.4.9","Lisensi & Kredit":"License & Credits","Channel Dwhy Wave":"Dwhy Wave Channel","Buka channel YouTube":"Open YouTube channel","ketuk untuk membuka channel":"tap to open the channel",
     "Label Kejujuran":"Honesty Labels","Reset Semua Data":"Reset All Data",
     "Tutup":"Close","Simpan":"Save","Batal":"Cancel","Setujui":"Approve",
     "Minta Revisi":"Request Revision","Buka Mission":"Open Mission","Konten Terupload":"Uploaded Content",
@@ -3518,14 +3518,14 @@ toast('Format cookie valid. Login dan verifikasi sesi hanya bisa di APK.');});})
 .wc-dd-native{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
 .wc-dd-btn{width:100%;min-height:38px;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:11px;cursor:pointer;text-align:left;font:inherit;color:inherit;
  background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 14px rgba(28,28,30,.06);
- backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35);transition:transform .16s ease,background .16s ease}
+ backdrop-filter:blur(5px) saturate(1.35);-webkit-backdrop-filter:blur(5px) saturate(1.35);transition:transform .16s ease,background .16s ease}
 .wc-dd-btn:active{transform:scale(.985)}
 .wc-dd-btn .wc-dd-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wc-dd-btn .wc-dd-chev{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#636366;background:rgba(120,120,128,.13)}
 .wc-dd-pop{position:fixed;z-index:99999;box-sizing:border-box;max-height:min(58dvh,430px);overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:18px;
  color:#1c1c1e;background:rgba(250,250,252,.97);border:1px solid rgba(255,255,255,.78);
  box-shadow:0 22px 55px rgba(28,28,30,.22),inset 0 1px 0 rgba(255,255,255,.85);
- backdrop-filter:blur(22px) saturate(1.55);-webkit-backdrop-filter:blur(22px) saturate(1.55);
+ backdrop-filter:blur(5px) saturate(1.55);-webkit-backdrop-filter:blur(5px) saturate(1.55);
  opacity:0;transform:translateY(-5px) scale(.985);transform-origin:top center;transition:opacity .16s ease,transform .16s ease}
 .wc-dd-pop.show{opacity:1;transform:none}
 .wc-dd-opt{width:100%;display:flex;align-items:center;gap:10px;padding:11px 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer}
