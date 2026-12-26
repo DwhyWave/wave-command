@@ -109,16 +109,46 @@ final class SessionEngine {
                 && v.matches("[A-Za-z0-9._~%+/=\\-]+");
     }
 
+    static java.util.List<String[]> parseCookiePairs(String raw) {
+        java.util.List<String[]> out = new java.util.ArrayList<>();
+        if (raw == null) return out;
+        String v = raw.replaceAll("\\s+", "");
+        if (v.indexOf(';') < 0) {
+            out.add(new String[]{"hatch_sess", extractHatch(raw)});
+            return out;
+        }
+        for (String part : v.split(";")) {
+            int eq = part.indexOf('=');
+            if (eq <= 0) continue;
+            String name = part.substring(0, eq);
+            String value = part.substring(eq + 1);
+            String low = name.toLowerCase();
+            if (low.equals("domain") || low.equals("path") || low.equals("expires")
+                    || low.equals("max-age") || low.equals("secure")
+                    || low.equals("httponly") || low.equals("samesite")
+                    || low.equals("partitioned")) continue;
+            if (!name.matches("[!#$%&'*+\\-.^_`|~0-9A-Za-z]+") || value.isEmpty()) continue;
+            out.add(new String[]{name, value});
+        }
+        if (out.isEmpty()) out.add(new String[]{"hatch_sess", extractHatch(raw)});
+        return out;
+    }
+
     boolean loginWithCookie(String agentId, String raw) {
         if (!validCookieFormat(raw)) return false;
         CookieManager cm = cookieManager(agentId);
         if (cm == null) return false;
         secrets.remove(agentId + "__verified");
-        String value = extractHatch(raw);
         cm.setAcceptCookie(true);
-        cm.setCookie(MUSE_URL, "hatch_sess=" + value + "; Domain=.muse.ai; Path=/; Secure; HttpOnly");
+        StringBuilder stored = new StringBuilder();
+        for (String[] pair : parseCookiePairs(raw)) {
+            String domain = pair[0].startsWith("__Host-") ? "" : "; Domain=.muse.ai";
+            cm.setCookie(MUSE_URL, pair[0] + "=" + pair[1] + domain + "; Path=/; Secure; Max-Age=2592000");
+            if (stored.length() > 0) stored.append("; ");
+            stored.append(pair[0]).append("=").append(pair[1]);
+        }
         cm.flush();
-        secrets.put(agentId, value);
+        secrets.put(agentId, stored.toString());
         return true;
     }
 

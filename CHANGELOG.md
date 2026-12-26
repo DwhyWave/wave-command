@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.6 - 2026-12-26
+
+- Cookie sign-in imports the full cookie header with a persistent Max-Age, so Android WebView no longer ignores the imported session cookie.
+
 ## 1.2.5 - 2026-12-26
 
 - Cookie sign-in installs the pasted session value under the real hatch_sess cookie name, so a valid cookie copied from Chrome is no longer rejected as the wrong cookie.
