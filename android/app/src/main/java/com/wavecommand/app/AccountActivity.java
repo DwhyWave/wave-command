@@ -22,12 +22,12 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 /**
- * Session screen for one Muse account in this agent's isolated WebView profile.
- * Email & password login / code / forgot password happen on the muse.ai page
- * inside the app; the password is never stored by the app.
+ * Layar sesi satu akun Muse di profil WebView terisolasi agen ini.
+ * Login email & password / kode / lupa password terjadi di halaman muse.ai
+ * di dalam aplikasi; password tidak pernah disimpan aplikasi.
  *
- * Fail-closed: if the isolated profile cannot be attached, muse.ai is NOT
- * loaded at all — a message screen + Back button, so accounts never get mixed up.
+ * Fail-closed: bila profil terisolasi tidak bisa dipasang, muse.ai TIDAK
+ * dimuat sama sekali — layar pesan + tombol Kembali, agar akun tidak tercampur.
  */
 public class AccountActivity extends Activity {
     private WebView web;
@@ -35,9 +35,9 @@ public class AccountActivity extends Activity {
     private SessionEngine engine;
     private TextView label;
     private String agentId = "agt_muse_utama";
-    private String baseLabel = "Agent Session";
+    private String baseLabel = "Sesi Agen";
     private boolean profileOk = false;
-    /** Opened as a login flow (add agent / Leader): returns automatically after login. */
+    /** Dibuka sebagai alur login (tambah agen / Leader): kembali otomatis setelah login. */
     private boolean autoReturn = false;
     private boolean pageLoaded = false;
     private boolean captured = false;
@@ -45,26 +45,22 @@ public class AccountActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     /**
-     * Light polling: as soon as the hatch= cookie appears in this isolated
-     * profile (email/password login succeeded), the cookie is captured
-     * automatically + stored Keystore-encrypted. The login flow then returns
-     * to the main app on its own so the agent status rises to Real Connected;
-     * Open Session stays here.
+     * Polling ringan: begitu cookie hatch= muncul di profil terisolasi ini
+     * (login email/password berhasil), cookie otomatis diambil + disimpan
+     * terenkripsi Keystore. Alur login lalu kembali sendiri ke aplikasi
+     * utama agar status agen naik Terhubung Nyata; Buka Sesi tetap di sini.
      */
     private final Runnable sessionPoll = new Runnable() {
         @Override
         public void run() {
-            if (profileOk && label != null && engine != null) {
+            if (profileOk && engine != null) {
                 boolean present = engine.captureSessionCookie(agentId);
                 if (present && !captured) {
                     captured = true;
                     Toast.makeText(AccountActivity.this,
-                            "Login detected; session cookie saved automatically, encrypted.",
+                            "Login terdeteksi, cookie sesi tersimpan otomatis terenkripsi.",
                             Toast.LENGTH_SHORT).show();
                 }
-                label.setText(baseLabel + (present
-                        ? " · session detected · cookie saved automatically"
-                        : " · not logged in yet"));
                 if (present && autoReturn && pageLoaded && !returning) {
                     returning = true;
                     handler.postDelayed(AccountActivity.this::finishWithResult, 1200);
@@ -95,30 +91,6 @@ public class AccountActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.parseColor("#f2f2f7"));
-
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        int pad = (int) (12 * getResources().getDisplayMetrics().density);
-        bar.setPadding(pad, pad / 2, pad, pad / 2);
-        Button back = new Button(this);
-        back.setText("‹ Back");
-        back.setOnClickListener(v -> finishWithResult());
-        label = new TextView(this);
-        label.setText(baseLabel);
-        label.setTextSize(15);
-        label.setTextColor(Color.parseColor("#1c1c1e"));
-        label.setSingleLine(true);
-        label.setEllipsize(TextUtils.TruncateAt.END);
-        Button logout = new Button(this);
-        logout.setText("Log out & switch account");
-        logout.setOnClickListener(v -> logoutAndReload());
-        bar.addView(back);
-        bar.addView(label, new LinearLayout.LayoutParams(0,
-                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        bar.addView(logout);
-        root.addView(bar, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         web = new WebView(this);
         profileOk = SessionEngine.attachProfile(web, agentId);
@@ -157,7 +129,7 @@ public class AccountActivity extends Activity {
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.setType("*/*");
                 i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
-                startActivityForResult(Intent.createChooser(i, "Choose file"), 77);
+                startActivityForResult(Intent.createChooser(i, "Pilih file"), 77);
                 return true;
             }
         });
@@ -173,12 +145,12 @@ public class AccountActivity extends Activity {
         String name = agentName != null && !agentName.trim().isEmpty() ? agentName.trim() : null;
         String mail = email != null && !email.trim().isEmpty() ? email.trim() : null;
         if (name != null && mail != null) return "Login " + name + " · " + mail;
-        if (name != null) return "Login " + name + " · isolated session";
+        if (name != null) return "Login " + name + " · sesi terisolasi";
         if (mail != null) return "Login · " + mail;
-        return (title != null && !title.isEmpty() ? title : "Agent Session") + " · isolated session";
+        return (title != null && !title.isEmpty() ? title : "Sesi Agen") + " · sesi terisolasi";
     }
 
-    /** Isolated profile unavailable: do not load muse.ai, do not touch global cookies. */
+    /** Profil terisolasi tidak tersedia: jangan load muse.ai, jangan sentuh cookie global. */
     private void showUnsupported() {
         profileOk = false;
         LinearLayout root = new LinearLayout(this);
@@ -188,13 +160,13 @@ public class AccountActivity extends Activity {
         int pad = (int) (24 * getResources().getDisplayMetrics().density);
         root.setPadding(pad, pad, pad, pad);
         TextView msg = new TextView(this);
-        msg.setText("This phone's WebView does not support isolated profiles. "
-                + "Login cancelled so accounts do not get mixed up.");
+        msg.setText("WebView HP ini tidak mendukung profil terisolasi. "
+                + "Login dibatalkan agar akun tidak tercampur.");
         msg.setTextSize(16);
         msg.setTextColor(Color.parseColor("#1c1c1e"));
         msg.setGravity(Gravity.CENTER);
         Button back = new Button(this);
-        back.setText("Back");
+        back.setText("Kembali");
         back.setOnClickListener(v -> {
             Intent data = new Intent();
             data.putExtra("agentId", agentId);
@@ -207,7 +179,7 @@ public class AccountActivity extends Activity {
         setContentView(root);
     }
 
-    /** Delete only this agent's profile session, then reload muse.ai to log in to another account. */
+    /** Hapus sesi profil agen ini saja, lalu muat ulang muse.ai untuk login akun lain. */
     private void logoutAndReload() {
         if (!profileOk || web == null) return;
         web.stopLoading();
@@ -216,18 +188,18 @@ public class AccountActivity extends Activity {
         returning = false;
         pageLoaded = false;
         engine.deleteSession(agentId);
-        // A new profile with the same name so the WebView stays isolated for this agent.
+        // Profil baru dengan nama sama agar WebView tetap terisolasi untuk agen ini.
         profileOk = SessionEngine.attachProfile(web, agentId);
         if (!profileOk) {
             Toast.makeText(this,
-                    "Isolated profile could not be re-attached. Login cancelled so accounts do not get mixed up.",
+                    "Profil terisolasi gagal dipasang ulang. Login dibatalkan agar akun tidak tercampur.",
                     Toast.LENGTH_LONG).show();
             showUnsupported();
             return;
         }
         web.clearHistory();
         web.clearCache(true);
-        Toast.makeText(this, "This agent's session has been deleted. Log in again with the target account.",
+        Toast.makeText(this, "Sesi agen ini dihapus. Login lagi dengan akun tujuan.",
                 Toast.LENGTH_SHORT).show();
         web.loadUrl(SessionEngine.MUSE_URL);
     }
@@ -239,7 +211,7 @@ public class AccountActivity extends Activity {
     }
 
     private void finishWithResult() {
-        // Capture this profile's session cookie automatically before returning to the HTML.
+        // Ambil cookie sesi profil ini otomatis sebelum kembali ke HTML.
         boolean present = profileOk && engine.captureSessionCookie(agentId);
         flushProfileCookies();
         Intent data = new Intent();
